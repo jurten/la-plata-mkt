@@ -1,19 +1,21 @@
-// Run before the first paint so a document reload never exposes a bare frame.
+// Start with the same centered curtain on initial visits, reloads and page changes.
 (() => {
   const root = document.documentElement;
-  root.dataset.navVariant = 'circle';
+  root.dataset.navVariant = 'curtain';
   try {
-    sessionStorage.removeItem('lpm-nav-variant');
-    const pending = JSON.parse(sessionStorage.getItem('lpm-nav-pending') || 'null');
-    sessionStorage.removeItem('lpm-nav-pending');
-    const destination = pending && new URL(pending.href, location.href);
-    if (!destination || destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search || Date.now() - pending.created > 15000) return;
+    const key = 'lpm-native-navigation';
+    const native = JSON.parse(sessionStorage.getItem(key) || 'null');
+    sessionStorage.removeItem(key);
+    const type = performance.getEntriesByType('navigation')[0]?.type;
+    if (type === 'back_forward') return;
+    if (type === 'navigate' && native?.href === location.href && Date.now() - native.created < 15000) return;
     if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
     root.dataset.navArrival = 'pending';
-    // Leave the page readable even if the enhancement bundle fails to load.
+    // Let the page through even if the enhancement bundle fails to load.
     window.setTimeout(() => {
       if (!root.dataset.navArrival) return;
       delete root.dataset.navArrival;
+      delete root.dataset.navigationPhase;
       document.querySelector('[data-page-transition]')?.setAttribute('hidden', '');
     }, 4000);
   } catch { /* Storage-disabled browsers retain ordinary document navigation. */ }

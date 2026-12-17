@@ -1,9 +1,30 @@
-html[data-nav-arrival='pending']::before { content: ''; position: fixed; inset: 0; z-index: 10001; background: #020307; }
-.page-transition { position: fixed; inset: 0; z-index: 10000; background: #020307; overflow: hidden; pointer-events: auto; contain: strict; }
+/* Both documents paint the same uninterrupted field and centered brand mark. */
+html[data-nav-arrival='pending']::before,
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: auto;
+}
 .page-transition[hidden] { display: none; }
-.page-transition .tv-tuning { opacity: .16; }
-.page-transition .tv-osd { top: 50%; left: 50%; width: max-content; max-width: calc(100% - 48px); transform: translate(-50%, -50%); text-align: center; align-items: center; }
-.page-transition .tv-osd > span:last-child { font-size: 14px; }
+html[data-nav-arrival='pending']::before { content: ''; z-index: 10001; }
+html[data-nav-arrival='pending']::before,
+.curtain-sheet { background: #0b1123; }
+.curtain-sheet { position: absolute; inset: 0; }
+.curtain-mark,
+html[data-nav-arrival='pending']::after {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(clamp(180px, 25vw, 360px), 52vw, 66svh);
+  aspect-ratio: 1154 / 752;
+  background: #fff;
+  mask: url('/brand/lpm-logo.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+html[data-nav-arrival='pending']::after { content: ''; z-index: 10002; }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  html[data-nav-arrival]::before, .page-transition { display: none; }
+  html[data-nav-arrival]::before, html[data-nav-arrival]::after, .page-transition { display: none; }
 }

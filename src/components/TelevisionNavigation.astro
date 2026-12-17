@@ -68,21 +68,14 @@ const channels = [
     </div>
     <div class="station-menu-footer">
       <a class="station-contact" href="https://wa.me/5491158861954">{t("Hablemos por WhatsApp")} <Icon /></a>
-      <button type="button" class="power-replay" data-power-replay><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8m-5.4-6a8 8 0 1 0 10.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg><span>{t("Repetir encendido")}</span></button>
+      <button type="button" class="power-replay" data-power-replay><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v8m-5.4-6a8 8 0 1 0 10.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg><span>{t("Repetir transición")}</span></button>
     </div>
   </div>
 </div>
 
-<div class="tv-transition" data-tv-transition aria-hidden="true" hidden>
-  <div class="tv-shutter" data-tv-shutter></div>
-  <div class="tv-tuning" data-tv-tuning></div>
-  <div class="tv-phosphor" data-tv-phosphor></div>
-  <div class="tv-osd" data-tv-osd><span data-tv-osd-number>CH 01</span><span data-tv-osd-label>{t("INICIO")}</span></div>
-</div>
 <span class="tv-channel-announcement" role="status" aria-live="polite" data-channel-announcement></span>
 <div class="page-transition" data-page-transition aria-hidden="true" hidden>
-  <div class="tv-tuning"></div>
-  <div class="tv-osd"><span data-page-channel>CH 01</span><span data-page-label>LPM</span></div>
+  <div class="curtain-sheet"><span class="curtain-mark"></span></div>
 </div>
 <script>
   import '../scripts/tv-navigation';

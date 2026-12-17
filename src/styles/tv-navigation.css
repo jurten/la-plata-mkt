@@ -37,7 +37,7 @@ html[data-station-open='true'] .site-home .topbar.television-nav { background: #
 .station-menu :focus-visible { outline: 2px solid #b7d7ee; outline-offset: 5px; box-shadow: none; }
 
 .station-menu { position: fixed; inset: 0; z-index: 80; overflow-y: auto; overscroll-behavior: contain; background: #080e1d; color: #eef3ff; }
-.station-menu[hidden], .tv-transition[hidden] { display: none; }
+.station-menu[hidden] { display: none; }
 html[data-station-open='true'] { overflow: hidden; }
 html[data-station-open='true'] [data-floating-whatsapp] { visibility: hidden; }
 html[data-station-open='true'] .television-nav { background: #080e1d; }
@@ -74,13 +74,6 @@ html[data-station-open='true'] .television-nav { background: #080e1d; }
 html[data-tv-motion='static'] .station-menu-grid { animation: none; }
 @keyframes station-lock { from { clip-path: inset(48% 0); } to { clip-path: inset(0); } }
 
-.tv-transition { position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden; contain: strict; }
-.tv-shutter, .tv-tuning { position: absolute; inset: 0; }
-.tv-shutter { background: #020307; }
-.tv-tuning { background: repeating-linear-gradient(0deg, transparent 0 3px, #b7d7ee40 3px 4px), linear-gradient(0deg, transparent 15%, #1536f150 46%, #b7d7ee88 50%, #1536f150 54%, transparent 85%); }
-.tv-phosphor { position: absolute; top: calc(50% - 1px); left: 5%; width: 90%; height: 2px; background: #eef3ff; box-shadow: 0 0 8px #eef3ff, 0 0 20px #b7d7ee, 0 0 38px #1536f1; opacity: 0; transform-origin: center; }
-.tv-osd { position: absolute; top: 124px; left: var(--page-gutter); display: flex; flex-direction: column; gap: 4px; color: #b7d7ee; font: 400 clamp(18px, 2.2vw, 30px)/1.3 'IBM Plex Mono', monospace; text-shadow: 2px 0 #1536f1; }
-.tv-osd > span:last-child { font-size: 12px; letter-spacing: .08em; }
 .tv-channel-announcement { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (min-width: 1001px) { .television-nav .primary-nav { position: static; } .television-nav .station-toggle { display: none; } }
@@ -112,7 +105,6 @@ html[data-tv-motion='static'] .station-menu-grid { animation: none; }
   .station-menu-footer { flex-wrap: wrap; gap: 4px 24px; }
   .station-contact { font-size: 15px; gap: 16px; }
   .power-replay { font-size: 12px; }
-  .tv-osd { top: 106px; left: 24px; }
 }
 @media (max-width: 380px) {
   .television-nav .nav { padding-inline: 16px; gap: 8px; }
@@ -120,7 +112,6 @@ html[data-tv-motion='static'] .station-menu-grid { animation: none; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .site-home .topbar.television-nav { transition: none; }
-  .tv-transition { display: none; }
   .station-menu:not([hidden]) .station-menu-grid { animation: none; }
   .station-links a > span:nth-child(2), .station-links a > .icon { transform: none !important; }
 }

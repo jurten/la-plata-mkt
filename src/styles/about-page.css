@@ -5,11 +5,18 @@
 .about-values__header h1 { font: 700 clamp(32px, 3.5vw, 48px)/1.05 var(--display); letter-spacing: -.025em; }
 .about-values__header > p { max-width: 30ch; font: 400 clamp(23px, 2.6vw, 36px)/1.2 var(--body); letter-spacing: -.025em; color: var(--muted); }
 .about-values__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .about-value__canvas { display: none; }
+  .about-value__visual[data-value-warp-ready] .about-value__still { visibility: visible; }
+}
 .about-value { min-width: 0; }
 .about-value__visual { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.25; background: #080e24; border-radius: 4px; }
 .about-value__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .about-value__still { position: absolute; inset: 0; width: 100%; height: 100%; }
 .about-value__visual[data-value-warp-ready] .about-value__still { visibility: hidden; }
+/* Branded hand, matching retro-cursor.css, over finished scenes that replay on click. */
+.about-value__visual[data-value-warp-ready][data-value-replayable],
+.about-value__visual[data-value-warp-ready][data-value-replayable] * { cursor: url('/cursors/retro-hand.png') 14 1, pointer; }
 .about-value__caption { display: grid; grid-template-columns: 1fr 1.7fr; align-items: baseline; gap: 24px; margin-top: 26px; }
 .about-value h3 { font: 600 18px/1.25 var(--body); letter-spacing: -.015em; text-wrap: pretty; }
 .about-value__caption p { color: var(--muted); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
