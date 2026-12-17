@@ -51,7 +51,7 @@ function lightPath(kind: string) {
       <div class="about-team__portraits">
         {teamMembers.map(member => <article id={`team-${member.id}`} class="team-profile about-person" aria-labelledby={`name-${member.id}`}>
           <div class="about-person__portrait">
-            <img src={member.portrait!} alt={t('Retrato de {name}', { name: member.name })} width="960" height={member.id === 'joaquin-laumann' ? 720 : member.id === 'santiago-laumann' ? 1248 : 1011} loading="lazy" decoding="async" style={{ 'object-position': member.portraitPosition ?? '50% 35%' }} />
+            <img data-skeleton src={member.portrait!} alt={t('Retrato de {name}', { name: member.name })} width="960" height={member.id === 'joaquin-laumann' ? 720 : member.id === 'santiago-laumann' ? 1248 : 1011} loading="lazy" decoding="async" style={{ 'object-position': member.portraitPosition ?? '50% 35%' }} />
           </div>
           <div class="about-person__caption"><h3 id={`name-${member.id}`}>{member.name}</h3><p>{t(member.role)}</p>{member.description && <p>{t(member.description)}</p>}</div>
         </article>)}

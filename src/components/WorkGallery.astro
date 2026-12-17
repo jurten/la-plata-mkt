@@ -23,7 +23,7 @@ const locale = getLocale(Astro.url.pathname);
         const detail = projectDetails[project.type];
         return <article id={project.id} class="work-index-item" data-work-item data-services={detail.filters.join(' ')}>
           <a class="work-project-link" href={projectPath(project, locale)} data-work-link data-no-transition>
-            <div class="work-project-image" style={`view-transition-name: work-${project.type}`}><img src={`/work/${project.type}${locale === 'en' ? '.en' : ''}.png`} alt={t(project.title)} width="1440" height="1080" loading="eager" data-work-media /></div>
+            <div class="work-project-image" style={`view-transition-name: work-${project.type}`}><img data-skeleton src={`/work/${project.type}${locale === 'en' ? '.en' : ''}.png`} alt={t(project.title)} width="1440" height="1080" loading="eager" data-work-media /></div>
             <div class="work-project-caption"><h3>{t(project.category)}</h3><Icon name="arrow" /></div>
             <p class="work-project-title">{t(project.title)}</p>
             <dl class="work-project-meta"><div><dt>{t('Rubro')}</dt><dd>{t(detail.industry)}</dd></div><div><dt>{t('Servicios')}</dt><dd>{detail.services.map(service => t(service)).join(' · ')}</dd></div></dl>

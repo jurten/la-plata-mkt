@@ -30,7 +30,7 @@ import '../styles/team-roster.css';
                 <div class="flowing-team__part" data-team-part>
                   <span class="flowing-team__marquee-name">{member.name}</span>
                   <span class="flowing-team__portrait">
-                    <img class:list={{ 'flowing-team__portrait-placeholder': !member.portrait }} src={member.portrait ?? portraitPlaceholder.src} alt="" width="300" height="200" loading="lazy" decoding="async" style={{ 'object-position': member.portraitPosition ?? (member.portrait ? '50% 35%' : 'right'), '--team-portrait-scale': member.portraitScale }} />
+                    <img data-skeleton class:list={{ 'flowing-team__portrait-placeholder': !member.portrait }} src={member.portrait ?? portraitPlaceholder.src} alt="" width="300" height="200" loading="lazy" decoding="async" style={{ 'object-position': member.portraitPosition ?? (member.portrait ? '50% 35%' : 'right'), '--team-portrait-scale': member.portraitScale }} />
                     {!member.portrait && <span class="flowing-team__placeholder">{t("Retrato provisorio")}</span>}
                   </span>
                   <span class="flowing-team__marquee-role">{t(member.role)}</span>
@@ -48,7 +48,7 @@ import '../styles/team-roster.css';
   <div class="team-roster__profiles">
     {teamMembers.map(member => (
       <figure id={`team-${member.id}`} data-team-profile aria-label={`${member.name}, ${t(member.role)}`}>
-        <img src={member.portrait ?? portraitPlaceholder.src} alt={member.portrait ? t("Retrato de {name}", { name: member.name }) : t('Retrato alienígena de relleno, provisorio')} width="640" height="760" loading="lazy" decoding="async" />
+        <img data-skeleton src={member.portrait ?? portraitPlaceholder.src} alt={member.portrait ? t("Retrato de {name}", { name: member.name }) : t('Retrato alienígena de relleno, provisorio')} width="640" height="760" loading="lazy" decoding="async" />
         <figcaption>{member.name}<span>{t(member.role)}</span>{!member.portrait && <small>{t("Retrato provisorio")}</small>}{member.description && <p>{t(member.description)}</p>}</figcaption>
       </figure>
     ))}

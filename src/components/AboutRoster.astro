@@ -32,7 +32,7 @@ import '../styles/team-roster.css';
                 <div class="flowing-team__part" data-team-part>
                   <span class="flowing-team__marquee-name">{member.name}</span>
                   <span class="flowing-team__portrait">
-                    <img class:list={{ 'flowing-team__portrait-placeholder': !member.portrait }} src={member.portrait ?? portraitPlaceholder.src} alt="" width="300" height="200" loading="lazy" decoding="async" style={{ 'object-position': member.portraitPosition ?? (member.portrait ? '50% 35%' : 'right'), '--team-portrait-scale': member.portraitScale }} />
+                    <img data-skeleton class:list={{ 'flowing-team__portrait-placeholder': !member.portrait }} src={member.portrait ?? portraitPlaceholder.src} alt="" width="300" height="200" loading="lazy" decoding="async" style={{ 'object-position': member.portraitPosition ?? (member.portrait ? '50% 35%' : 'right'), '--team-portrait-scale': member.portraitScale }} />
                     {!member.portrait && <span class="flowing-team__placeholder">{t("Retrato provisorio")}</span>}
                   </span>
                   <span class="flowing-team__marquee-role">{t(member.role)}</span>
