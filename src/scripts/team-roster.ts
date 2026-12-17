@@ -21,7 +21,6 @@ export function initTeamRosters() {
     const settings = { speed: 60, duration: .5, stretch: .6, magnet: .25, followCursor: .4, inset: 18 };
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const forced = matchMedia('(forced-colors: active)');
-    const touchInput = matchMedia('(hover: none), (pointer: coarse)');
     let scrollProgress: number | null = null;
     let scrollDriven = false;
     const events = new AbortController();
@@ -149,7 +148,7 @@ export function initTeamRosters() {
       mark();kick();
     };
     const syncScrollSelection = () => {
-      if (!touchInput.matches || reduced.matches || scrollProgress === null) {
+      if (reduced.matches || scrollProgress === null) {
         if (scrollDriven) reset();
         scrollDriven = false;
         return;
@@ -236,7 +235,6 @@ export function initTeamRosters() {
       scrollProgress = detail.progress;
       syncScrollSelection();
     }, {signal});
-    touchInput.addEventListener('change', syncScrollSelection, {signal});
     if(gate)gateObserver.observe(gate,{attributes:true,attributeFilter:['data-team-locked']});
     if(main)gateObserver.observe(main,{attributes:true,attributeFilter:['inert']});
     const visibility=new IntersectionObserver(entries=>{
