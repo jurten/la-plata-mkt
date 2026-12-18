@@ -109,7 +109,12 @@ function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void)
     host.removeAttribute('data-value-warp-ready');
     if (canvas) canvas.hidden = true;
   };
-  const onContextLost = () => { failed = true; fallback(); onFailure(); };
+  const onContextLost = () => {
+    failed = true;
+    host.setAttribute('data-value-failed', '');
+    fallback();
+    onFailure();
+  };
   function updateStage() {
     const phase = sceneTime / 11;
     const stages = kind === 0 ? ['separate', 'merging', 'created'] : kind === 1 ? ['blurred', 'revealing', 'clear'] : ['parts', 'connecting', 'whole'];
