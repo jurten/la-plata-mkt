@@ -1,4 +1,5 @@
 import { getTranslator } from '../lib/i18n';
+import { sceneHeight } from './scene-height';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -29,9 +30,11 @@ function enhanceApproach(root: HTMLElement) {
     if (paused) return;
     media.add({
       motion: '(prefers-reduced-motion: no-preference) and (forced-colors: none)',
-      room: '(min-width: 701px) and (min-height: 620px), (max-width: 700px) and (min-height: 740px)',
+      phone: '(max-width: 700px) and (pointer: coarse)',
+      room: '(min-width: 701px) and (min-height: 620px), (max-width: 700px) and (pointer: fine) and (min-height: 740px)',
     }, context => {
-      if (!context.conditions?.motion || !context.conditions.room) return;
+      if (!context.conditions?.motion) return;
+      if (context.conditions.phone ? sceneHeight() < 740 : !context.conditions.room) return;
       root.dataset.approachEnabled = '';
       const mobile = () => stage.clientWidth <= 700;
       let start = 0;
@@ -164,7 +167,7 @@ function enhanceApproach(root: HTMLElement) {
         const rect = stage.getBoundingClientRect();
         const focused = document.activeElement;
         return alive && !autoplayPaused && !document.hidden && !navigation &&
-          !root.closest('[inert]') && rect.top <= 128 && rect.bottom >= innerHeight * .85 &&
+          !root.closest('[inert]') && rect.top <= 128 && rect.bottom >= sceneHeight() * .85 &&
           scrollY <= start + distance &&
           !(focused instanceof HTMLElement && focused !== playback && stage.contains(focused) &&
             (focused.closest('[data-approach-panel]') || focused.matches(':focus-visible')));
@@ -245,7 +248,7 @@ function enhanceApproach(root: HTMLElement) {
         event.preventDefault();
         event.stopPropagation();
         const index = steps.indexOf(link);
-        history.pushState(null, '', link.hash);
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
         travelTo(stops[index], 1.6);
       };
       stage.addEventListener('click', navigate);

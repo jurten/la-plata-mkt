@@ -1,3 +1,4 @@
+import { sceneHeight } from './scene-height';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Swiper from 'swiper';
@@ -236,7 +237,13 @@ async function initializePortfolio() {
   });
 
   // The existing independent team hold also applies to tablet layouts.
-  media.add('((max-width: 1250px) or (hover: none) or (pointer: coarse)) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)', () => {
+  media.add({
+    motion: '(prefers-reduced-motion: no-preference) and (forced-colors: none)',
+    phone: '(max-width: 700px) and (pointer: coarse)',
+    room: '((min-width: 701px) or (pointer: fine)) and ((max-width: 1250px) or (hover: none) or (pointer: coarse)) and (min-height: 600px)',
+  }, context => {
+    if (!context.conditions?.motion) return;
+    if (context.conditions.phone ? sceneHeight() < 600 : !context.conditions.room) return;
     root.setAttribute('data-team-scroll-mobile', '');
     const render = (progress: number) => {
       aboutContent.style.setProperty('--team-scroll-progress', String(progress));

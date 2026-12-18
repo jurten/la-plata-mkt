@@ -1,3 +1,4 @@
+import { sceneHeight } from './scene-height';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -91,8 +92,7 @@ function enhanceReveal(root: HTMLElement) {
       function measure() {
         width = hero.clientWidth;
         height = hero.offsetHeight;
-        // clientHeight stays stable as mobile browser chrome changes.
-        viewport = document.documentElement.clientHeight;
+        viewport = sceneHeight();
         lead = Math.max(0, height - viewport);
         distance = Math.round(viewport * (width <= 700 ? 1.08 : 1.25));
         centerY = lead + Math.min(viewport, height) / 2;
