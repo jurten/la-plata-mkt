@@ -57,7 +57,6 @@ const english: Record<string, string> = {
   'Valores': 'Values',
   'Equipo': 'Team',
   'Lo que nos mueve': 'What drives us',
-  'Combinar miradas para entender mejor y construir soluciones integrales': 'Combining perspectives to understand more deeply and build integrated solutions',
   'Combinar miradas': 'Combining perspectives',
   'Entender el problema': 'Understanding the problem',
   'Articular soluciones': 'Connecting solutions',
