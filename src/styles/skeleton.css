@@ -1,9 +1,18 @@
+:root {
+  --skeleton-highlight: linear-gradient(100deg,
+    transparent 30%, color-mix(in srgb, var(--surface) 9%, transparent) 35%,
+    color-mix(in srgb, var(--surface) 51%, transparent) 45%,
+    color-mix(in srgb, var(--surface) 60%, transparent) 50%,
+    color-mix(in srgb, var(--surface) 51%, transparent) 55%,
+    color-mix(in srgb, var(--surface) 9%, transparent) 65%, transparent 70%);
+}
+
 /* Images opt in with data-skeleton. The init script marks the ones still
    loading, and the box shimmers until load or error clears the mark. */
 img[data-skeleton-loading] {
   color: transparent;
   background-color: color-mix(in srgb, var(--ink) 8%, transparent);
-  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 60%, transparent) 50%, transparent 70%);
+  background-image: var(--skeleton-highlight);
   background-size: 250% 100%;
   background-repeat: no-repeat;
   animation: lpm-skeleton-shimmer 1.5s linear infinite;

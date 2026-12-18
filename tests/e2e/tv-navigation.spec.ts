@@ -196,3 +196,31 @@ test('sin JavaScript siguen disponibles las páginas, los perfiles y los canales
   await expect(page.locator('.contact-intro a[href^="https://wa.me/"]').first()).toBeVisible();
   await context.close();
 });
+
+test.describe('mobile touch navigation', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('menu stays in place through small scroll reversals and taps', async ({ page }) => {
+    await page.goto('/nosotros/');
+    const header = page.locator('[data-tv-navigation]');
+    const toggle = page.locator('.station-toggle');
+    await expect(toggle).toBeVisible();
+    const move = (top: number) => page.evaluate(async y => {
+      scrollTo({ top: y, behavior: 'instant' });
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    }, top);
+    await move(400);
+    await expect(header).not.toBeInViewport();
+    for (const y of [390, 403, 394, 407, 395]) {
+      await move(y);
+      await expect(header).toHaveAttribute('data-scroll-hidden', 'true');
+    }
+    await move(330);
+    await expect(header).toHaveCSS('transform', 'none');
+    for (const expanded of ['true', 'false']) {
+      await toggle.tap();
+      await expect(toggle).toHaveAttribute('aria-expanded', expanded);
+      expect(await page.evaluate(() => scrollY)).toBe(330);
+    }
+  });
+});

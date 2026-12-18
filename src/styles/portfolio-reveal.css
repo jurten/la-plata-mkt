@@ -50,7 +50,7 @@
 .automation-flow > span { display: grid; gap: 8px; flex: 1; padding-block: 12px; border-block: 1px solid #a9bbd9; }
 .automation-flow b { color: #1536f1; font-size: 12px; }
 /* Follow the visible viewport when tablet browser controls collapse or expand. */
-.portfolio-reveal[data-enhanced] { --featured-viewport-height: 100dvh; }
+.portfolio-reveal[data-enhanced] { --featured-viewport-height: 100svh; }
 .portfolio-reveal[data-enhanced] .featured-work { height: calc(var(--featured-viewport-height) + var(--featured-distance)); position: relative; z-index: 2; pointer-events: none; }
 .portfolio-reveal[data-enhanced] .featured-stage { position: sticky; top: 0; height: var(--featured-viewport-height); pointer-events: auto; }
 .portfolio-reveal[data-enhanced] .featured-belt { display: flex; width: max-content; height: 100%; }
