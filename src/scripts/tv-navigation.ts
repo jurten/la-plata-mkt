@@ -110,6 +110,8 @@ function enhanceNavigation(header: HTMLElement) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.hash === '#contenido') return;
+    // Enfoque owns its animated stops, including the history entry for each tap.
+    if (link.matches('[data-approach-enabled] [data-approach-step]')) return;
     const url = new URL(link.href);
     if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
     let id: string;

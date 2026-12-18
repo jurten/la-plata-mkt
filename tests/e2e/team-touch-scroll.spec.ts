@@ -4,14 +4,15 @@ for (const [width, height] of [[390, 844], [768, 1024], [1024, 768]]) {
   test(`el indicador activa las bandas por scroll en una pantalla táctil de ${width}px`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: true });
     const page = await context.newPage();
-    await page.goto('/nosotros/#nosotros');
+    await page.goto('/');
+    await expect(page.locator('[data-team-scroll-mobile]')).toHaveCount(1);
     const roster = page.locator('[data-team-roster]');
     await expect(roster).toHaveAttribute('data-team-ready');
     await page.evaluate(() => document.fonts.ready);
 
     const range = await page.evaluate(() => {
-      const about = document.querySelector<HTMLElement>('[data-team-hold]')!;
-      const content = about.querySelector<HTMLElement>('#nosotros')!;
+      const about = document.querySelector<HTMLElement>('.featured-about')!;
+      const content = about.querySelector<HTMLElement>('.featured-about__content')!;
       return { start: about.getBoundingClientRect().top + scrollY, length: about.offsetHeight - content.offsetHeight };
     });
     expect(range.length).toBeGreaterThan(height * 2);

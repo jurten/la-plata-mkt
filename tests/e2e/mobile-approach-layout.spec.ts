@@ -73,3 +73,43 @@ test('mobile atmosphere remains continuous and falls back cleanly after graphics
   await expect(page.locator('#inicio a[href^="https://wa.me/"]')).toBeVisible();
   await context.close();
 });
+
+test.describe('phone toolbar changes during Enfoque', () => {
+  test.use({ isMobile: true, hasTouch: true });
+
+  for (const initial of [700, 785]) {
+    test(`keeps the same layout in both directions from ${initial}px`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: initial });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      const root = page.locator('[data-approach]');
+      await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-enabled', '');
+      if (initial >= 740) await expect(root).toHaveAttribute('data-approach-enabled', '');
+      const layout = () => page.evaluate(() => {
+        const approach = document.querySelector('[data-approach]')!;
+        return {
+          height: document.documentElement.scrollHeight,
+          pinned: approach.hasAttribute('data-approach-enabled'),
+          positions: ['#soluciones', '#sistema', '.featured-work'].map(selector =>
+            Math.round(document.querySelector(selector)!.getBoundingClientRect().top + scrollY)),
+        };
+      });
+      const before = await layout();
+      expect(before.pinned).toBe(initial >= 740);
+      const middle = before.positions[0] + 900;
+      for (const direction of [1, -1]) {
+        await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), middle - direction * 200);
+        await page.setViewportSize({ width: 390, height: direction === 1 ? 785 : 700 });
+        await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), middle);
+        // Let GSAP's debounced resize refresh run before comparing document coordinates.
+        await page.waitForTimeout(400);
+        expect(await layout()).toEqual(before);
+        expect(await page.evaluate(() => scrollY)).toBe(middle);
+      }
+      await page.setViewportSize({ width: 844, height: 390 });
+      await expect(root).not.toHaveAttribute('data-approach-enabled');
+      await page.setViewportSize({ width: 390, height: 785 });
+      await expect(root).toHaveAttribute('data-approach-enabled', '');
+    });
+  }
+});

@@ -54,7 +54,7 @@
 .system-circular-gallery { display: none; }
 /* Supplied CircularGallery, with native semantic cards behind its WebGL view. */
 [data-gallery-ready] { --gallery-gutter: var(--page-gutter); }
-[data-gallery-ready] .system-circular-gallery { position: relative; display: block; width: calc(100% + 2 * var(--gallery-gutter)); height: clamp(500px, 70svh, 620px); margin-inline: calc(-1 * var(--gallery-gutter)); overflow: hidden; }
+[data-gallery-ready] .system-circular-gallery { position: relative; display: block; width: calc(100% + 2 * var(--gallery-gutter)); height: clamp(500px, calc(var(--scene-height, 100svh) * .7), 620px); margin-inline: calc(-1 * var(--gallery-gutter)); overflow: hidden; }
 .system-gallery-view { position: relative; height: 100%; touch-action: pan-y pinch-zoom; user-select: none; cursor: grab; }
 [data-gallery-ready] .system-orbit-center { margin-bottom: 0; }
 [data-gallery-ready] .system-orbit-path { display: none; }

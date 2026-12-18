@@ -1,8 +1,8 @@
 /* Supplied React Bits FlowingMenu, adapted to the existing LPM reading field. */
 .site-home .about-section { padding-block: 0; }
-.about-section[data-team-layout] { height: 100svh; }
+.about-section[data-team-layout] { height: var(--scene-height, 100svh); }
 .about-section[data-team-layout] > .wrap { height: 100%; }
-.team-roster { position: relative; min-width: 0; min-height: 100svh; padding-block: clamp(112px, 14svh, 160px) clamp(24px, 5svh, 56px); color: var(--ink); }
+.team-roster { position: relative; min-width: 0; min-height: var(--scene-height, 100svh); padding-block: clamp(112px, 14svh, 160px) clamp(24px, 5svh, 56px); color: var(--ink); }
 .team-roster__header, .team-roster__footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .team-roster__header h2 { font: 500 clamp(24px, 2.2vw, 32px)/1.1 var(--display); letter-spacing: -.025em; }
 .team-roster__stage { position: relative; min-height: 0; margin-block: 40px; }
@@ -67,8 +67,8 @@
   .team-roster__profiles { grid-template-columns: 1fr; }
 }
 @media (max-height: 600px) {
-  .about-section[data-team-layout] { height: auto; min-height: 100svh; }
-  .team-roster[data-team-ready] { min-height: 100svh; }
+  .about-section[data-team-layout] { height: auto; min-height: var(--scene-height, 100svh); }
+  .team-roster[data-team-ready] { min-height: var(--scene-height, 100svh); }
   .team-roster[data-team-ready] .team-roster__stage { min-height: 330px; }
 }
 @media (forced-colors: active) {
