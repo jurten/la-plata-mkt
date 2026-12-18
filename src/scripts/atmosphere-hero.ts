@@ -114,7 +114,13 @@ if (hero) {
   const elapsed=Math.max(.001,(now-last)/1000); last=now;
   time+=Math.min(elapsed,.05); updateFlow(Math.min(elapsed,.25));
   for (let i=0;i<16;i+=4) if(clicks[i+3]>0) { clicks[i+2]+=Math.min(elapsed,.05); if(clicks[i+2]>1.6) clicks[i+3]=0; }
-  if (now-lastDraw>(flow.energy>.0001 || hasClicks() ? 16 : 40)) { lastDraw=now; draw(); }
+  // Carry fractional frames forward so the idle rate stays near 30 fps across refresh rates.
+  const interval = 1000 / (flow.energy > .0001 || hasClicks() ? 60 : 30);
+  const sinceDraw = now - lastDraw;
+  if (sinceDraw >= interval - .5) {
+   lastDraw = sinceDraw > 2 * interval ? now : lastDraw + interval;
+   draw();
+  }
   frame=requestAnimationFrame(animate);
  }
  function resume() { cancelAnimationFrame(frame); frame=0; last=performance.now(); if (!visible || document.hidden || reduced.matches || forced.matches) { releasePointer(); flow.clear(); clicks.fill(0); } if (visible && !document.hidden && !reduced.matches && !forced.matches && program) frame=requestAnimationFrame(animate); else draw(); }

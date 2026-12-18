@@ -7,7 +7,7 @@
 .work-index-heading :is(h1,h2) { margin: 0; font: 700 clamp(56px, 7.2vw, 96px)/1 var(--display); letter-spacing: -.035em; }
 .work-filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
 .work-filters[hidden] { display: none; }
-.work-filters button { min-height: 46px; padding: 10px 23px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; transition: background-color 180ms, color 180ms; }
+.work-filters button { white-space: nowrap; min-height: 46px; padding: 10px 23px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; transition: background-color var(--control-time), color var(--control-time); }
 .work-filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .work-filters button:hover { background: var(--surface); }
 .work-filters button[aria-pressed="true"]:hover { background: var(--ink); }
