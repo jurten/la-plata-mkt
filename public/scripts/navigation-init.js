@@ -1,6 +1,11 @@
 // Start with the same centered curtain on initial visits, reloads and page changes.
 (() => {
   const root = document.documentElement;
+  // Reserve one mobile header row before deferred navigation scripts arrive.
+  root.dataset.menuState = 'pending';
+  window.setTimeout(() => {
+    if (root.dataset.menuState === 'pending') delete root.dataset.menuState;
+  }, 4000);
   root.dataset.navVariant = 'curtain';
   try {
     const key = 'lpm-native-navigation';

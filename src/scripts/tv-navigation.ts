@@ -23,6 +23,7 @@ function enhanceNavigation(header: HTMLElement) {
   type Channel = typeof channels[number];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
+  const mobile = matchMedia('(max-width: 1000px)');
   let paused = false;
   let isOpen = false;
   const active = channels.find(channel => channel.id === header.dataset.pageChannel) ?? channels[0];
@@ -88,8 +89,10 @@ function enhanceNavigation(header: HTMLElement) {
     }
     if (!delta) return;
     scrollDelta = Math.sign(delta) === Math.sign(scrollDelta) ? scrollDelta + delta : delta;
-    // Accumulate small movements while ignoring trackpad jitter.
-    if (Math.abs(scrollDelta) >= 8) header.dataset.scrollHidden = String(scrollDelta > 0);
+    // A reversing thumb or a settling fling can move several pixels both ways.
+    // Reveal promptly on an upward swipe, but require more travel to hide again.
+    const threshold = mobile.matches ? (scrollDelta > 0 ? 40 : 20) : 8;
+    if (Math.abs(scrollDelta) >= threshold) header.dataset.scrollHidden = String(scrollDelta > 0);
   }
 
   toggle.hidden = false;

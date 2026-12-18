@@ -80,9 +80,12 @@ html[data-tv-motion='static'] .station-menu-grid { animation: none; }
 @media (min-width: 1001px) { .television-nav .primary-nav { position: static; } .television-nav .station-toggle { display: none; } }
 @media (max-width: 1100px) { .television-nav .nav { padding-inline: 32px; gap: 18px; } .television-nav .primary-nav { gap: 18px; } .nav-channel-number { display: none; } }
 @media (max-width: 1000px) {
+  /* Keep WebKit's focus scrolling and sticky positioning out of the menu transition. */
+  html[data-menu-state] .site-home:has(> .television-nav) { padding-top: 92px; }
+  html[data-menu-state] .site-home > .television-nav { position: fixed; inset-inline: 0; }
   .television-nav .nav { min-height: 92px; }
   .site-home .alien-hero { margin-top: -92px; }
-  html[data-menu-state='ready'] .television-nav .primary-nav { display: none; }
+  html[data-menu-state] .television-nav .primary-nav { display: none; }
   html[data-menu-state='ready'] .television-nav .station-toggle { display: inline-flex; padding: 10px 0 10px 18px; }
   .station-menu-inner { padding-inline: 32px; }
   .station-menu-grid { grid-template-columns: 1.1fr 1fr; gap: 40px; }
@@ -91,6 +94,7 @@ html[data-tv-motion='static'] .station-menu-grid { animation: none; }
   html:not([data-menu-state]) .television-nav .primary-nav { position: static; display: flex; flex-basis: 100%; padding: 8px 0; border-radius: 0; background: #020307; flex-direction: row; flex-wrap: wrap; gap: 8px 24px; }
 }
 @media (max-width: 700px) {
+  html[data-menu-state] .site-home:has(> .television-nav) { padding-top: 80px; }
   .television-nav .nav { min-height: 80px; padding: 14px 20px; gap: 14px; }
   .site-home .alien-hero { margin-top: -80px; }
   .television-nav .brand-mark { width: 32px; height: 32px; }
