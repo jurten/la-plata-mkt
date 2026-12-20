@@ -54,6 +54,13 @@ export function projectImage(project: Project, locale: 'es' | 'en', variant: 'co
 export function projectMotion(project: Project) {
   return project.motion ? { video: `${project.motion}.mp4`, poster: `${project.motion}.webp` } : null;
 }
+// 3D puzzle pieces (generated with Higgsfield), one per entry in `pieces`, in order.
+// Every piece shares one outline (socket left, tab right), so they chain at a fixed pitch.
+const projectPuzzles: Partial<Record<Project['type'], string>> = { veterinary: '/work/veterinary-pieces' };
+export function projectPuzzle(project: Project) {
+  const base = projectPuzzles[project.type];
+  return base ? projectDetails[project.type].pieces.map((_, index) => `${base}/piece-${index + 1}.webp`) : null;
+}
 export function projectLabel(project: Project) {
   return project.kind === 'client' ? 'Caso de cliente' : 'Estudio conceptual';
 }
