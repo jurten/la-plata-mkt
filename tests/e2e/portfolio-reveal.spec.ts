@@ -59,6 +59,13 @@ test('client cases are labelled as delivered work without the concept disclaimer
   await expect(page.locator('.work-case .work-disclosure')).toHaveCount(0);
   await expect(page.locator('.work-case')).not.toContainText('sin representar un encargo');
   await expect(page.locator('.work-case-cover img')).toHaveAttribute('src', /veterinary.webp$/);
+  await expect(page.locator('video[data-work-motion]')).toHaveAttribute('src', /veterinary-transition.mp4$/);
+  await expect(page.locator('#propuesta')).toHaveCount(0);
+  await expect(page.locator('.work-piece-list li')).toHaveCount(5);
+  await expect(page.locator('.work-piece-list .icon')).toHaveCount(0);
+  for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 150); await page.waitForTimeout(40); }
+  await expect(page.locator('.television-nav')).toHaveAttribute('data-scroll-hidden', 'true');
+  await expect.poll(() => page.locator('.work-chapters').evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
   await page.goto('/en/work/brios-veterinaria/');
   await expect(page.locator('.work-case-toolbar')).toContainText('Client case');
   await expect(page.locator('[data-language-switcher] a[lang="es-AR"]')).toHaveAttribute('href', /\/trabajos\/brios-veterinaria\//);
