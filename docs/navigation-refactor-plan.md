@@ -175,7 +175,7 @@ El detalle de capacidades existente se conserva mediante desplegables simples ba
 
 La sección conserva el fondo oscuro de estrellas y sus límites orgánicos superior e inferior. El cambio de superficie marca el paso de las disciplinas a la relación entre las piezas. El título El sistema completo sigue siendo el centro visual.
 
-En escritorio se mantiene la órbita con Publicidad, Web, Consulta, Comunicación, CRM, Proceso y Venta. Cada concepto conserva su explicación y sus puntos de aplicación. Seleccionar una pieza la trae al frente y permite leerla con estabilidad. El movimiento dispone de pausa y se suspende fuera de pantalla.
+En escritorio se mantiene la órbita con Publicidad, Web, Consulta, Comunicación, CRM, Proceso y Venta. Cada concepto conserva su explicación y sus puntos de aplicación. Seleccionar una pieza la trae al frente y permite leerla con estabilidad. El movimiento no tiene botón de pausa; se suspende fuera de pantalla, con la pausa global y con movimiento reducido.
 
 En móvil y tablet se mantiene la Circular Gallery ya elegida, con su arco y el contenido legible. El gesto lateral explora conceptos; el gesto vertical permite seguir leyendo la página. Se conserva la ausencia de flechas, contador e indicaciones decorativas. El teclado y la alternativa de lectura normal cubren los contextos que no utilizan el gesto.
 

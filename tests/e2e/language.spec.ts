@@ -41,10 +41,10 @@ test('las versiones completas y sus metadatos funcionan sin JavaScript', async (
   }
 });
 
-test('English animation controls describe the orbit and services have no timer', async ({ page }) => {
+test('English home has no orbit or services playback buttons', async ({ page }) => {
   await page.goto('/en/#que-hacemos');
   await expect(page.locator('[data-approach-playback-toggle]')).toHaveCount(0);
-  await expect(page.locator('[data-orbit-toggle-label]')).toHaveText('Pause orbit');
+  await expect(page.locator('[data-orbit-toggle]')).toHaveCount(0);
 });
 
 test('conserva la apariencia del sistema y una preferencia guardada entre idiomas', async ({ page }) => {

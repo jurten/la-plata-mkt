@@ -1,19 +1,14 @@
-import { getTranslator } from '../lib/i18n';
 import { createEngine } from '../lib/orbit-images-engine.js';
 import { createSystemGallery } from './system-circular-gallery';
-
-const t = getTranslator(window.location.pathname);
 
 function initialize(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>('[data-orbit-stage]')!;
   const path = stage.querySelector<SVGPathElement>('[data-orbit-path]')!;
-  const toggle = root.querySelector<HTMLButtonElement>('[data-orbit-toggle]')!;
-  const toggleLabel = toggle.querySelector<HTMLElement>('[data-orbit-toggle-label]')!;
   const compact = matchMedia('(max-width: 1250px)');
   const forced = matchMedia('(forced-colors: active)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const config = { current: {
-    baseWidth: 1400, rotation: -8, duration: 30, itemSize: 110,
+    baseWidth: 1400, rotation: -8, duration: 30, itemSize: 124, itemAspect: 360 / 460,
     direction: 'normal', fill: true, pathWidth: 1, pathDash: 0,
     easing: 'linear', paused: false, depth: .05, hoverScale: 1.01,
     hoverSpeed: 1, draggable: true, clickToFront: true,
@@ -22,16 +17,10 @@ function initialize(root: HTMLElement) {
   let engine: ReturnType<typeof createEngine> | undefined;
   let gallery: ReturnType<typeof createSystemGallery>;
   let generation = 0;
-  let paused = false;
   let sharedPause = false;
   function controls() {
-    config.current.paused = paused || sharedPause;
+    config.current.paused = sharedPause;
     root.dataset.orbitPaused = String(config.current.paused);
-    toggle.hidden = reduced.matches || forced.matches || compact.matches;
-    toggleLabel.textContent = compact.matches
-      ? (paused ? t("Reanudar recorrido") : t("Pausar recorrido"))
-      : (paused ? t('Reanudar órbita') : t('Pausar órbita'));
-    toggle.setAttribute('aria-pressed', String(paused));
     engine?.wake();
     gallery?.pause(config.current.paused);
   }
@@ -57,7 +46,7 @@ function initialize(root: HTMLElement) {
       return;
     }
     const rx = 340;
-    const ry = 110;
+    const ry = 185;
     path.setAttribute('d', `M ${700-rx} 700 A ${rx} ${ry} 0 1 0 ${700+rx} 700 A ${rx} ${ry} 0 1 0 ${700-rx} 700`);
     path.setAttribute('transform', 'rotate(-8 700 700)');
     stage.querySelectorAll<SVGPathElement>('[data-orbit-stroke]').forEach(stroke => {
@@ -74,10 +63,8 @@ function initialize(root: HTMLElement) {
     engine.refresh();
     controls();
   }
-  const click = () => { paused = !paused; controls(); };
   const pause = (event: Event) => { sharedPause = (event as CustomEvent<boolean>).detail; controls(); };
   const motion = () => { if (compact.matches) configure(); else controls(); };
-  toggle.addEventListener('click', click);
   compact.addEventListener('change', configure);
   forced.addEventListener('change', configure);
   reduced.addEventListener('change', motion);
@@ -87,7 +74,6 @@ function initialize(root: HTMLElement) {
     generation++;
     gallery?.destroy();
     engine?.destroy();
-    toggle.removeEventListener('click', click);
     compact.removeEventListener('change', configure);
     forced.removeEventListener('change', configure);
     reduced.removeEventListener('change', motion);

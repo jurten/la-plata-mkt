@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const edge of ['top', 'bottom']) {
-test(`la escena ocupa todo el ancho y el borde ${edge} respeta pausa y movimiento reducido`, async ({ page }) => {
+test(`la escena ocupa todo el ancho y el borde ${edge} respeta la pausa global y movimiento reducido`, async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/#sistema');
@@ -16,8 +16,8 @@ test(`la escena ocupa todo el ancho y el borde ${edge} respeta pausa y movimient
   await expect(scene.locator('.system-orbit-stars span')).toHaveCount(170);
   const initial = await blob.getAttribute('d');
   await expect.poll(() => blob.getAttribute('d')).not.toBe(initial);
-  await scene.locator('[data-orbit-toggle]').focus();
-  await page.keyboard.press('Enter');
+  await expect(scene.locator('[data-orbit-toggle]')).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('lpm:transmission-pause', { detail: true })));
   await transition.scrollIntoViewIfNeeded();
   const frozen = await blob.getAttribute('d');
   await page.waitForTimeout(180);
@@ -87,7 +87,7 @@ test('arrastre horizontal con inercia y clic para traer un concepto al frente', 
   await target.click({ force: true });
   const crm = orbit.locator('[data-orbit-item="4"]');
   await expect.poll(() => crm.evaluate(el => Number(el.style.zIndex))).toBeGreaterThanOrEqual(180);
-  await expect(orbit.locator('[data-orbit-toggle]')).toBeHidden();
+  await expect(orbit.locator('[data-orbit-toggle]')).toHaveCount(0);
 });
 
 for (const width of [320, 390, 701, 768, 820, 1024, 1250, 1280, 1440, 1920]) {
@@ -121,8 +121,7 @@ test('las tarjetas no se superponen entre sí ni con el título durante una vuel
     const overlaps = await orbit.evaluate(root => {
       const cards = Array.from(root.querySelectorAll('.system-orbit-card'));
       const centerParts = Array.from(root.querySelectorAll('#system-title, [data-orbit-detail] > *'));
-      const toggle = root.querySelector('[data-orbit-toggle]')!;
-      const rects = [...cards, ...centerParts, toggle].map(el => el.getBoundingClientRect());
+      const rects = [...cards, ...centerParts].map(el => el.getBoundingClientRect());
       const collisions: string[] = [];
       cards.forEach((card, i) => {
         if (card.scrollHeight > card.clientHeight + 1) collisions.push(`texto ${i}`);
@@ -145,7 +144,7 @@ test('el título queda centrado y cada tarjeta conserva su información', async 
   const orbit = page.locator('[data-system-orbit]');
   await expect(orbit.locator('[data-orbit-stage] #system-title')).toBeVisible();
   await expect(orbit.locator('[data-orbit-detail]')).toHaveCount(0);
-  await expect(orbit.locator('[data-orbit-path]')).toHaveAttribute('d', 'M 360 700 A 340 110 0 1 0 1040 700 A 340 110 0 1 0 360 700');
+  await expect(orbit.locator('[data-orbit-path]')).toHaveAttribute('d', 'M 360 700 A 340 185 0 1 0 1040 700 A 340 185 0 1 0 360 700');
   const stageBox = (await orbit.locator('[data-orbit-stage]').boundingBox())!;
   const titleBox = (await orbit.locator('#system-title').boundingBox())!;
   expect(Math.abs(titleBox.x + titleBox.width / 2 - stageBox.x - stageBox.width / 2)).toBeLessThan(1);
@@ -164,6 +163,6 @@ test('sin JavaScript conserva el recorrido completo en orden', async ({ browser 
   const orbit = page.locator('[data-system-orbit]');
   await expect(orbit.locator('li')).toHaveCount(7);
   for (const item of await orbit.locator('strong').all()) await expect(item).toBeVisible();
-  await expect(orbit.locator('[data-orbit-toggle]')).toBeHidden();
+  await expect(orbit.locator('[data-orbit-toggle]')).toHaveCount(0);
   await context.close();
 });

@@ -15,7 +15,7 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     await expect(gallery.locator('[data-gallery-list] > li')).toHaveCount(7);
     await expect(stage.locator('#system-title')).toBeVisible();
     await expect(gallery.locator('.system-gallery-controls')).toHaveCount(0);
-    await expect(page.locator('[data-orbit-toggle]')).toBeHidden();
+    await expect(page.locator('[data-orbit-toggle]')).toHaveCount(0);
     await gallery.locator('.system-orbit-card[tabindex="0"]').focus();
     await page.keyboard.press('Home');
     await expect(gallery).toHaveAttribute('data-gallery-active', '0');
