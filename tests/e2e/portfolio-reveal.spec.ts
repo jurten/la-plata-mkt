@@ -58,8 +58,10 @@ test('client cases are labelled as delivered work without the concept disclaimer
   await expect(page.locator('.work-case-toolbar')).toContainText('Caso de cliente');
   await expect(page.locator('.work-case .work-disclosure')).toHaveCount(0);
   await expect(page.locator('.work-case')).not.toContainText('sin representar un encargo');
-  await expect(page.locator('.work-case-cover img')).toHaveAttribute('src', /veterinary.webp$/);
-  await expect(page.locator('video[data-work-motion]')).toHaveAttribute('src', /veterinary-transition.mp4$/);
+  await expect(page.locator('.work-case > .work-case-reel:first-child video[data-work-motion]')).toHaveAttribute('src', /veterinary-transition.mp4$/);
+  await expect(page.locator('.work-case-cover')).toHaveCount(0);
+  await expect(page.locator('.work-case-media-pair img').first()).toHaveAttribute('src', /veterinary.webp$/);
+  await expect.poll(() => page.locator('.work-case-reel video').evaluate(v => !(v as HTMLVideoElement).paused)).toBe(true);
   await expect(page.locator('#propuesta')).toHaveCount(0);
   await expect(page.locator('.work-piece-list li')).toHaveCount(5);
   await expect(page.locator('.work-piece-list .icon')).toHaveCount(0);
