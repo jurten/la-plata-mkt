@@ -1,8 +1,8 @@
 # Circular Gallery para teléfono y tablet
 
-En anchos de hasta 1250 px, «El sistema completo» usa el CircularGallery de React Bits suministrado por el usuario. Las tarjetas recorren un arco abierto: entran por la derecha, atraviesan el centro y salen por la izquierda. En escritorio se conserva la órbita existente.
+En anchos de hasta 1250 px, «El sistema completo» usa el CircularGallery de React Bits suministrado por el usuario. Las tarjetas recorren un arco abierto: entran por la derecha, atraviesan el centro y salen por la izquierda.
 
-En escritorio, las tarjetas de la órbita usan las mismas proporciones verticales (360 × 460) y la misma escala tipográfica que las del CircularGallery. La elipse mide 340 × 185 unidades para que las tarjetas verticales no se superpongan durante una vuelta completa. Se eliminó el botón «Pausar órbita»: el movimiento se detiene con la pausa global, el componente fuera de pantalla o el movimiento reducido.
+En escritorio, las tarjetas recorren un cilindro 3D horizontal más ancho que la pantalla (ver `DESIGN.md`, `src/lib/system-cylinder.ts`). No hay botón de pausa: el movimiento se detiene con la pausa global, el componente fuera de pantalla o el movimiento reducido.
 
 `src/lib/circular-gallery-engine.js` conserva los shaders WebGL2, la geometría del arco, el recorrido infinito, la inercia, el ajuste al centro y los gestos del código recibido. `src/scripts/system-circular-gallery.ts` adapta el montaje a Astro y produce texturas locales de las siete tarjetas actuales usando las fuentes de la marca. El HTML original conserva títulos, descripciones y acciones para lectores de pantalla. No se descargan fotografías, fuentes externas ni nuevas dependencias.
 
