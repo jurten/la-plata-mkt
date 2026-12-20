@@ -27,30 +27,20 @@
 .system-orbit-item:last-child .system-orbit-card { background: #1536f1; }
 .system-orbit-item:last-child .system-orbit-number, .system-orbit-item:last-child .system-orbit-copy > span { color: #eef3ff; }
 .system-orbit-card:focus-visible { outline: 2px solid #b7d7ee; outline-offset: 3px; }
-[data-orbit-ready] .system-orbit-card { padding: 5cqi; gap: 2cqi; }
-[data-orbit-ready] .system-orbit-number { font-size: 14cqi; }
-[data-orbit-ready] .system-orbit-copy { gap: 2cqi; }
-[data-orbit-ready] .system-orbit-copy strong { font-size: clamp(15px, 8cqi, 20px); }
-[data-orbit-ready] .system-orbit-description { font-size: 12px; line-height: 1.3; }
-[data-orbit-ready] .system-orbit-points { font-size: 11px; line-height: 1.25; gap: 3px; }
+/* Desktop orbit cards share the portrait proportions and type scale of the mobile gallery. */
+[data-orbit-ready] .system-orbit-card { padding: 7.8cqi; gap: 4cqi; border-radius: 3.5cqi; }
+[data-orbit-ready] .system-orbit-number { font-size: 17.8cqi; }
+[data-orbit-ready] .system-orbit-copy { gap: 3.4cqi; }
+[data-orbit-ready] .system-orbit-copy strong { font-size: 8.9cqi; line-height: 1.12; }
+[data-orbit-ready] .system-orbit-description { font-size: max(12px, 6.1cqi); line-height: 1.32; }
+[data-orbit-ready] .system-orbit-points { margin-top: 2.6cqi; gap: 1.2cqi; font-size: max(11px, 5.3cqi); line-height: 1.37; }
+[data-orbit-ready] .system-orbit-points > span { gap: 2.5cqi; }
 [data-orbit-ready] .system-orbit-center { position: absolute; top: 50%; left: 50%; margin: 0; transform: translate(-50%, -50%); z-index: 100; }
 [data-orbit-ready] .system-orbit-center h2 { font-size: clamp(28px, 2.5vw, 38px); }
 [data-orbit-ready] .system-orbit-concepts { display: contents; }
 [data-orbit-ready] .system-orbit-item { position: absolute; top: 0; left: 0; will-change: transform, opacity; }
 [data-intro] .system-orbit-item { opacity: 0; }
 [data-orbit-ready] .system-orbit-card:hover, [data-orbit-ready] .system-orbit-card:focus-visible { transform: scale(1.01); }
-.system-orbit-footer { display: flex; align-items: center; justify-content: flex-end; max-width: 1440px; margin-inline: auto; padding-top: 24px; }
-/* Codrops ButtonHoverStyles, example 7 (Janus), MIT: /licenses/codrops-button-hover-styles.txt */
-.system-orbit-footer button { position: relative; isolation: isolate; flex-shrink: 0; width: 175px; height: 120px; padding: 0 12px; border: 0; background: transparent; color: #0b1430; font-size: 14px; font-weight: 600; }
-.system-orbit-footer button::before, .system-orbit-footer button::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
-.system-orbit-footer button::before { background: #b7d7ee; clip-path: path("M154.5,88.5 C131,113.5 62.5,110 30,89.5 C-2.5,69 -3.5,42 4.5,25.5 C12.5,9 33.5,-6 85,3.5 C136.5,13 178,63.5 154.5,88.5 Z"); transition: clip-path .5s cubic-bezier(.585,2.5,.645,.55), background .5s ease; }
-.system-orbit-footer button::after { width: 97%; height: 86%; top: 5%; border: 1px solid #b7d7ee; border-radius: 58% 42% 55% 45% / 56% 45% 55% 44%; transform: rotate(-20deg); z-index: -1; transition: transform .5s cubic-bezier(.585,2.5,.645,.55); }
-.system-orbit-footer button > span { position: relative; display: block; transition: transform .3s ease, color .3s ease; }
-[data-orbit-paused='true'] .system-orbit-footer button::before { background: #1536f1; clip-path: path("M143,77 C117,96 74,100.5 45.5,91.5 C17,82.5 -10.5,57 5.5,31.5 C21.5,6 79,-5.5 130.5,4 C182,13.5 169,58 143,77 Z"); }
-[data-orbit-paused='true'] .system-orbit-footer button::after { transform: translate3d(0,-5px,0); }
-[data-orbit-paused='true'] .system-orbit-footer button > span { color: #eef3ff; transform: translate3d(0,-10px,0); }
-.system-orbit-footer button:focus-visible { outline: 2px solid #b7d7ee; outline-offset: 4px; }
-.system-orbit-footer button[hidden] { display: none; }
 .system-circular-gallery { display: none; }
 /* Supplied CircularGallery, with native semantic cards behind its WebGL view. */
 [data-gallery-ready] { --gallery-gutter: var(--page-gutter); }
@@ -65,7 +55,6 @@
 [data-gallery-ready] .system-orbit-concepts { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 1250px) {
   .system-orbit-path { display: none; }
-  [data-system-orbit]:has([data-gallery-ready]) .system-orbit-footer { display: none; }
 }
 @media (max-width: 700px) {
   [data-gallery-ready] { --gallery-gutter: 20px; }
@@ -88,5 +77,4 @@
   .system-orbit-concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .system-orbit-card { transition: none; } }
-@media (prefers-reduced-motion: reduce) { .system-orbit-footer button::before, .system-orbit-footer button::after, .system-orbit-footer button > span { transition: none; } }
 @media (forced-colors: active) { .system-orbit-path, .system-orbit-stars, .system-orbit-transition { display: none; } .system-orbit-card { border: 1px solid CanvasText; } }

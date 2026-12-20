@@ -120,9 +120,11 @@ export const createEngine = (root, config, setAspect) => {
     st.yMid = (y0 + y1) / 2;
     st.yHalf = Math.max(1e-3, (y1 - y0) / 2);
     const depth = clamp(cfg.depth, 0, 1);
-    const margin = (cfg.itemSize / 2) * (1 + depth * FRONT_GROW) * Math.max(1, cfg.hoverScale) + 2;
-    st.bbox = [x0 - margin, y0 - margin, x1 + margin, y1 + margin];
-    setAspect((x1 - x0 + margin * 2) / (y1 - y0 + margin * 2));
+    const grow = (1 + depth * FRONT_GROW) * Math.max(1, cfg.hoverScale);
+    const marginX = (cfg.itemSize / 2) * grow + 2;
+    const marginY = (cfg.itemSize / (cfg.itemAspect || 1) / 2) * grow + 2;
+    st.bbox = [x0 - marginX, y0 - marginY, x1 + marginX, y1 + marginY];
+    setAspect((x1 - x0 + marginX * 2) / (y1 - y0 + marginY * 2));
   };
 
   const layout = () => {
@@ -134,9 +136,10 @@ export const createEngine = (root, config, setAspect) => {
     const scale = Math.min(st.width / (bx1 - bx0), st.height / (by1 - by0));
     st.scale = scale > 0 && isFinite(scale) ? scale : 0;
     st.size = cfg.itemSize * st.scale;
+    st.sizeY = st.size / (cfg.itemAspect || 1);
     for (const it of st.items) {
       it.el.style.width = `${st.size}px`;
-      it.el.style.height = `${st.size}px`;
+      it.el.style.height = `${st.sizeY}px`;
     }
     if (!st.scale) return;
     const vw = st.width / st.scale;
@@ -220,6 +223,7 @@ export const createEngine = (root, config, setAspect) => {
     const cx = (bx0 + bx1) / 2;
     const cy = (by0 + by1) / 2;
     const half = st.size / 2;
+    const halfY = st.sizeY / 2;
     const introRunning = st.introStart >= 0;
     const elapsed = introRunning ? (now - st.introStart) / 1000 : 0;
     const spread = introRunning ? easeOutQuint(clamp(elapsed / INTRO_SPREAD, 0, 1)) : 1;
@@ -238,7 +242,7 @@ export const createEngine = (root, config, setAspect) => {
         opacity *= appear * appear * (3 - 2 * appear);
       }
       const sx = (x - cx) * st.scale + st.width / 2 - half;
-      const sy = (y - cy) * st.scale + st.height / 2 - half;
+      const sy = (y - cy) * st.scale + st.height / 2 - halfY;
       const rot = cfg.alignToPath ? heading(u) : 0;
       let z = depth > 0 ? (d <= 0 ? 10 + Math.round((d + 1) * 80) : 110 + Math.round(d * 80)) : 1;
       if (i === st.hoverIndex) z += 200;
