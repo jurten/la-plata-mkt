@@ -18,7 +18,7 @@ for (const route of ['/', '/en/']) {
     await expect(page.locator('.primary-nav a[data-channel-id="trabajo"]')).toHaveAttribute('href', work);
     await page.locator('.primary-nav a[data-channel-id="trabajo"]').click();
     await expect(page).toHaveURL(work);
-    await expect(page.locator('.work-showcase--standalone [data-work-item]')).toHaveCount(3);
+    await expect(page.locator('.work-showcase--standalone [data-work-item]')).toHaveCount(4);
     expect(errors).toEqual([]);
   });
 }

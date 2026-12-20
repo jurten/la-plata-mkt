@@ -3,7 +3,7 @@ test('a visitor can explore work and the team before opening contact', async ({ 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('.primary-nav a[href="/trabajos/"]').click();
-  await expect(page.locator('[data-work-item]')).toHaveCount(3);
+  await expect(page.locator('[data-work-item]')).toHaveCount(4);
   await page.locator('.primary-nav a[href="/nosotros/"]').click();
   await expect(page.locator('.team-profile')).toHaveCount(3);
   await page.locator('.primary-nav a[href="/contacto/"]').click();

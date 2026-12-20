@@ -6,7 +6,7 @@ export function getLocale(pathname: string): Locale {
 }
 
 export function localizedPath(pathname: string, locale: Locale): string {
-  const detail = pathname.match(/^\/(?:en\/work|trabajos)\/(proyecto-(?:inmobiliario|juridico|sistema))\/?$/);
+  const detail = pathname.match(/^\/(?:en\/work|trabajos)\/(proyecto-(?:inmobiliario|juridico|sistema)|brios-veterinaria)\/?$/);
   if (detail) return `${locale === 'en' ? '/en/work' : '/trabajos'}/${detail[1]}/`;
   return pagePath(pageId(pathname) ?? 'home', locale);
 }
@@ -255,6 +255,21 @@ const english: Record<string, string> = {
   'Son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.': 'These are illustrative examples, not client projects or achieved results.',
   'Explorá los ejemplos': 'Explore the examples',
   'Estudio conceptual': 'Concept study',
+  'Caso de cliente': 'Client case',
+  'Los estudios conceptuales son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.': 'Concept studies are illustrative examples, not client projects or achieved results.',
+  'Detalle visual del sitio entregado': 'Visual detail of the delivered site',
+  'Cuidado cercano, a un mensaje': 'Close care, one message away',
+  'Brios Clínica Veterinaria': 'Brios Veterinary Clinic',
+  'Un sitio para una clínica veterinaria de La Plata que presenta la atención en consultorio, a domicilio y de urgencia, y lleva cada visita a una consulta directa por WhatsApp o teléfono.': 'A website for a veterinary clinic in La Plata that presents in-clinic, home and emergency care, and turns every visit into a direct inquiry by WhatsApp or phone.',
+  'Sitio web, contenidos, galería de pacientes, catálogo de alimentos y contacto por WhatsApp.': 'Website, content, patient gallery, pet food catalogue and WhatsApp contact.',
+  'Salud animal': 'Animal health',
+  'Cómo mostrar a las familias de La Plata que su mascota puede atenderse sin traslados y que una urgencia se resuelve con un mensaje o una llamada.': 'How to show families in La Plata that their pet can be cared for without travelling, and that an emergency starts with a message or a call.',
+  'Brios atiende perros, gatos y mascotas exóticas en consultorio y a domicilio, con urgencias las 24 horas en el Gran La Plata.': 'Brios cares for dogs, cats and exotic pets at the clinic and at home, with 24-hour emergency care across Greater La Plata.',
+  'Servicios y atención a domicilio': 'Services and home visits',
+  'Urgencias 24 h': '24-hour emergencies',
+  'Galería de pacientes': 'Patient gallery',
+  'Catálogo de alimentos': 'Pet food catalogue',
+  'Contacto por WhatsApp': 'WhatsApp contact',
   'Tengo un proyecto parecido': 'I have a similar project',
   'Cada negocio necesita': 'Every business needs',
   'una conexión distinta': 'a different connection',
