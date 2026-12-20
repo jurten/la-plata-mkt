@@ -259,7 +259,7 @@ const english: Record<string, string> = {
   'Los estudios conceptuales son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.': 'Concept studies are illustrative examples, not client projects or achieved results.',
   'Detalle visual del sitio entregado': 'Visual detail of the delivered site',
   'Transición de entrada del sitio entregado': 'Opening transition of the delivered site',
-  'Cuidado cercano, a un mensaje': 'Close care, one message away',
+  'Cuidado cercano, a un mensaje de distancia': 'Close care, one message away',
   'Brios Clínica Veterinaria': 'Brios Veterinary Clinic',
   'Un sitio para una clínica veterinaria de La Plata que presenta la atención en consultorio, a domicilio y de urgencia, y lleva cada visita a una consulta directa por WhatsApp o teléfono.': 'A website for a veterinary clinic in La Plata that presents in-clinic, home and emergency care, and turns every visit into a direct inquiry by WhatsApp or phone.',
   'Sitio web, contenidos, galería de pacientes, catálogo de alimentos y contacto por WhatsApp.': 'Website, content, patient gallery, pet food catalogue and WhatsApp contact.',
