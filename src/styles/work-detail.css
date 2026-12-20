@@ -36,6 +36,17 @@ body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :f
 .work-piece-list { list-style: none; padding: 0; margin-top: 32px; }
 .work-piece-list li { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--line); padding-block: 22px; font-size: clamp(20px,2.2vw,30px); }
 .work-piece-list .icon { flex-shrink: 0; width: 22px; height: 22px; }
+/* 3D puzzle: all pieces share one outline. The body spans 3.9%–77.4% of each image, so
+   pieces chain at a 73.53% pitch: 5 pieces = 4 pitches + 1 width, i.e. 25.37% of the row each.
+   Earlier pieces sit on top so each tab shows over its neighbour's socket. */
+.work-case-section--puzzle > div { grid-column: 2 / -1; }
+.work-puzzle-board { display: flex; margin-top: 40px; }
+.work-puzzle-board img { display: block; width: 25.37%; height: auto; flex: none; position: relative; filter: drop-shadow(0 18px 22px rgb(48 33 63 / .18)); will-change: transform; }
+.work-puzzle-board img + img { margin-left: -6.715%; }
+.work-puzzle-board img:nth-child(1) { z-index: 5; } .work-puzzle-board img:nth-child(2) { z-index: 4; } .work-puzzle-board img:nth-child(3) { z-index: 3; } .work-puzzle-board img:nth-child(4) { z-index: 2; } .work-puzzle-board img:nth-child(5) { z-index: 1; }
+.work-puzzle-labels { display: grid; grid-template-columns: repeat(5, 18.66%); padding: 0 0 0 1%; margin: 28px 0 0; list-style: none; counter-reset: piece; }
+.work-puzzle-labels li { counter-increment: piece; padding-inline: 8px; text-align: center; font-size: 16px; line-height: 1.35; text-wrap: balance; }
+.work-puzzle-labels li::before { content: counter(piece, decimal-leading-zero); display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .work-external-links { display: flex; flex-wrap: wrap; gap: 24px; }
 .work-external-links a { display: inline-flex; gap: 16px; align-items: center; min-height: 44px; }
 .work-case-end { padding: 72px var(--page-gutter) 96px; border-top: 1px solid var(--line); }
@@ -70,6 +81,10 @@ body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :f
   .work-case-section > div { grid-column: auto; }
   .work-case-section .work-case-statement { font-size: 29px; }
   .work-case-media-pair { grid-template-columns: 1fr; gap: 6px; padding: 6px; }
+  .work-puzzle-board { margin-top: 8px; }
+  .work-puzzle-labels { grid-template-columns: 1fr; padding: 0; margin-top: 24px; }
+  .work-puzzle-labels li { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); text-align: left; font-size: 18px; }
+  .work-puzzle-labels li::before { margin: 0; }
   .work-case-end { padding-block: 56px 64px; }
   .work-case-end > div { flex-direction: column; margin-top: 64px; gap: 24px; }
   .work-case-end > div a:last-child { justify-content: start; text-align: left; }

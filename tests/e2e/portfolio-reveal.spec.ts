@@ -63,8 +63,14 @@ test('client cases are labelled as delivered work without the concept disclaimer
   await expect(page.locator('.work-case-media-pair img').first()).toHaveAttribute('src', /veterinary.webp$/);
   await expect.poll(() => page.locator('.work-case-reel video').evaluate(v => !(v as HTMLVideoElement).paused)).toBe(true);
   await expect(page.locator('#propuesta')).toHaveCount(0);
-  await expect(page.locator('.work-piece-list li')).toHaveCount(5);
-  await expect(page.locator('.work-piece-list .icon')).toHaveCount(0);
+  // The pieces are a 3D puzzle that locks together on scroll; the labels stay plain text.
+  await expect(page.locator('[data-work-puzzle-piece]')).toHaveCount(5);
+  await expect(page.locator('.work-puzzle-labels li')).toHaveCount(5);
+  await expect(page.locator('.work-puzzle-labels a, .work-puzzle-labels .icon')).toHaveCount(0);
+  await page.locator('#alcance').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy(0, 200));
+  await expect.poll(() => page.locator('[data-work-puzzle-piece]').evaluateAll(pieces => pieces.every(p => (p as HTMLImageElement).naturalWidth > 0 && getComputedStyle(p).opacity === '1'))).toBe(true);
+  await page.evaluate(() => scrollTo(0, 0));
   for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 150); await page.waitForTimeout(40); }
   await expect(page.locator('.television-nav')).toHaveAttribute('data-scroll-hidden', 'true');
   await expect.poll(() => page.locator('.work-chapters').evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
