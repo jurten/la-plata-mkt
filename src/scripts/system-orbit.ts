@@ -1,40 +1,28 @@
-import { createEngine } from '../lib/orbit-images-engine.js';
+import { createCylinder } from '../lib/system-cylinder';
 import { createSystemGallery } from './system-circular-gallery';
 
 function initialize(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>('[data-orbit-stage]')!;
-  const path = stage.querySelector<SVGPathElement>('[data-orbit-path]')!;
   const compact = matchMedia('(max-width: 1250px)');
   const forced = matchMedia('(forced-colors: active)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const config = { current: {
-    baseWidth: 1400, rotation: -8, duration: 30, itemSize: 124, itemAspect: 360 / 460,
-    direction: 'normal', fill: true, pathWidth: 1, pathDash: 0,
-    easing: 'linear', paused: false, depth: .05, hoverScale: 1.01,
-    hoverSpeed: 1, draggable: true, clickToFront: true,
-    alignToPath: false, intro: true, sources: [] as string[],
-  } };
-  let engine: ReturnType<typeof createEngine> | undefined;
+  let cylinder: ReturnType<typeof createCylinder> | undefined;
   let gallery: ReturnType<typeof createSystemGallery>;
   let generation = 0;
   let sharedPause = false;
+  let visible = true;
+  const paused = () => sharedPause || !visible || document.hidden;
   function controls() {
-    config.current.paused = sharedPause;
-    root.dataset.orbitPaused = String(config.current.paused);
-    engine?.wake();
-    gallery?.pause(config.current.paused);
+    root.dataset.orbitPaused = String(sharedPause);
+    cylinder?.wake();
+    gallery?.pause(sharedPause);
   }
   function configure() {
     const current = ++generation;
     gallery?.destroy();
     gallery = null;
-    engine?.destroy();
-    engine = undefined;
-    delete stage.dataset.orbitReady;
-    stage.removeAttribute('data-intro');
-    stage.removeAttribute('data-dragging');
-    stage.style.removeProperty('aspect-ratio');
-    stage.querySelectorAll<HTMLElement>('[data-orbit-item]').forEach(item => item.removeAttribute('style'));
+    cylinder?.destroy();
+    cylinder = undefined;
     if (forced.matches) { controls(); return; }
     if (compact.matches) {
       controls();
@@ -45,38 +33,29 @@ function initialize(root: HTMLElement) {
       });
       return;
     }
-    const rx = 340;
-    const ry = 185;
-    path.setAttribute('d', `M ${700-rx} 700 A ${rx} ${ry} 0 1 0 ${700+rx} 700 A ${rx} ${ry} 0 1 0 ${700-rx} 700`);
-    path.setAttribute('transform', 'rotate(-8 700 700)');
-    stage.querySelectorAll<SVGPathElement>('[data-orbit-stroke]').forEach(stroke => {
-      stroke.setAttribute('d', path.getAttribute('d')!);
-      stroke.setAttribute('transform', 'rotate(-8 700 700)');
-    });
-    // Start in the spaced layout; the fan-out intro stacks these text cards.
-    config.current.intro = false;
-    stage.dataset.orbitReady = '';
-    if (config.current.intro) stage.dataset.intro = '';
-    // The supplied engine measures the rotated path plus its item margins.
-    stage.style.aspectRatio = '2.4';
-    engine = createEngine(stage, config, (aspect: number) => { stage.style.aspectRatio = String(aspect); });
-    engine.refresh();
+    cylinder = createCylinder(stage, { motion: () => !reduced.matches, paused });
     controls();
   }
   const pause = (event: Event) => { sharedPause = (event as CustomEvent<boolean>).detail; controls(); };
   const motion = () => { if (compact.matches) configure(); else controls(); };
+  // Entries can arrive batched (off-screen, then on-screen); only the latest one counts.
+  const observer = new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; controls(); }, { rootMargin: '200px 0px' });
+  observer.observe(root);
   compact.addEventListener('change', configure);
   forced.addEventListener('change', configure);
   reduced.addEventListener('change', motion);
+  document.addEventListener('visibilitychange', controls);
   window.addEventListener('lpm:transmission-pause', pause);
   configure();
   document.addEventListener('astro:before-swap', () => {
     generation++;
     gallery?.destroy();
-    engine?.destroy();
+    cylinder?.destroy();
+    observer.disconnect();
     compact.removeEventListener('change', configure);
     forced.removeEventListener('change', configure);
     reduced.removeEventListener('change', motion);
+    document.removeEventListener('visibilitychange', controls);
     window.removeEventListener('lpm:transmission-pause', pause);
   }, { once: true });
 }
