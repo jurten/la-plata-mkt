@@ -54,7 +54,7 @@ test('client cases are labelled as delivered work without the concept disclaimer
   await expect(page.locator('#proyecto-juridico .work-concept-label')).toHaveText('Estudio conceptual');
   await page.locator('#brios-veterinaria [data-work-link]').click();
   await expect(page).toHaveURL('/trabajos/brios-veterinaria/');
-  await expect(page.locator('h1')).toHaveText('Cuidado cercano, a un mensaje');
+  await expect(page.locator('h1')).toHaveText('Cuidado cercano, a un mensaje de distancia');
   await expect(page.locator('.work-case-toolbar')).toContainText('Caso de cliente');
   await expect(page.locator('.work-case .work-disclosure')).toHaveCount(0);
   await expect(page.locator('.work-case')).not.toContainText('sin representar un encargo');
