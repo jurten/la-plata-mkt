@@ -18,4 +18,15 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-15% 0px -65% 0px' });
 chapterLinks.forEach(link => { const target = document.querySelector(link.hash); if (target) observer.observe(target); });
-document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+
+// Site captures in motion play only while on screen, and never with reduced motion (the poster stays).
+const motions = [...document.querySelectorAll<HTMLVideoElement>('video[data-work-motion]')];
+const motionObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const video = entry.target as HTMLVideoElement;
+    if (entry.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+    else video.pause();
+  }
+}, { threshold: 0.25 });
+motions.forEach(video => motionObserver.observe(video));
+document.addEventListener('astro:before-swap', () => { observer.disconnect(); motionObserver.disconnect(); }, { once: true });
