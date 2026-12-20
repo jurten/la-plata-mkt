@@ -20,19 +20,18 @@ const links = [...detail.links, ...(project.url ? [{ label: 'Ver demo', url: pro
 ---
 <SiteLayout title={`${t(project.category)} | La Plata Marketing`} description={t(project.summary)}>
   <article class="work-case" data-work-case>
+    {motion && <div class="work-case-reel" style={`view-transition-name: work-${project.type}`}><video src={motion.video} poster={motion.poster} width="1440" height="810" muted loop playsinline preload="auto" aria-label={t('Transición de entrada del sitio entregado')} data-work-motion></video></div>}
     <header class="work-case-opening">
       <div class="work-case-toolbar"><a href={indexHref} class="work-back" data-work-back data-no-transition><Icon name="right" />{t('Volver a trabajos')}</a><span>{t(projectLabel(project))}</span></div>
       <h1>{t(project.title)}</h1>
       <div class="work-case-intro"><p>{t(project.summary)}</p><dl><div><dt>{t('Proyecto')}</dt><dd>{t(project.category)}</dd></div><div><dt>{t('Rubro')}</dt><dd>{t(detail.industry)}</dd></div><div><dt>{t('Servicios')}</dt><dd>{detail.services.map(service => t(service)).join(' · ')}</dd></div></dl></div>
       {!isClient && <p class="work-disclosure">{t('Son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.')}</p>}
     </header>
-    <div class="work-case-cover" style={`view-transition-name: work-${project.type}`}><img data-skeleton src={imageSrc} alt={t(project.title)} width="1440" height={isClient ? 810 : 1080} data-work-media fetchpriority="high" /></div>
+    {!motion && <div class="work-case-cover" style={`view-transition-name: work-${project.type}`}><img data-skeleton src={imageSrc} alt={t(project.title)} width="1440" height={isClient ? 810 : 1080} data-work-media fetchpriority="high" /></div>}
     <nav class="work-chapters" aria-label={t('En este proyecto')}><a href="#problema">{t('El problema')}</a><a href="#alcance">{t('Las piezas')}</a>{links.length > 0 && <a href="#enlaces">{t('Ver el trabajo')}</a>}</nav>
     <section class="work-case-section" id="problema"><h2>{t('El problema')}</h2><div><p class="work-case-statement">{t(detail.problem)}</p><p>{detail.context ? t(detail.context) : t('Este estudio conceptual explora una posible respuesta, sin representar un encargo ni resultados de un cliente.')}</p></div></section>
     <div class:list={['work-case-media-pair', { 'work-case-media-pair--wide': isClient }]}>
-      <div>{motion
-        ? <video src={motion.video} poster={motion.poster} width="1440" height="810" muted loop playsinline preload="none" aria-label={t('Transición de entrada del sitio entregado')} data-work-motion></video>
-        : <img data-skeleton src={imageSrc} alt={t(isClient ? 'Detalle visual del sitio entregado' : 'Detalle visual del estudio conceptual')} width="1440" height="1080" loading="lazy" data-work-media />}</div>
+      <div><img data-skeleton src={imageSrc} alt={t(isClient ? 'Detalle visual del sitio entregado' : 'Detalle visual del estudio conceptual')} width="1440" height={isClient ? 810 : 1080} loading="lazy" data-work-media /></div>
       <div><img data-skeleton src={projectImage(project, locale, 'type')} alt={t(isClient ? 'Detalle visual del sitio entregado' : project.title)} width="1440" height={isClient ? 810 : 1440} loading="lazy" data-work-media /></div>
     </div>
     <section class="work-case-section" id="alcance"><h2>{t('Las piezas')}</h2><div><ul class="work-piece-list">{detail.pieces.map(piece => <li>{t(piece)}</li>)}</ul></div></section>
