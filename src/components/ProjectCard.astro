@@ -2,7 +2,7 @@
 import { getTranslator } from '../lib/i18n';
 import { projects } from '../lib/projects';
 import ConceptPreview from './ConceptPreview.astro';
-interface Props { project: typeof projects[number] }
+interface Props { project: typeof projects[number] & { type: 'real-estate' | 'legal' | 'automation' } }
 const { project } = Astro.props;
 const t = getTranslator(Astro.url.pathname);
 ---
