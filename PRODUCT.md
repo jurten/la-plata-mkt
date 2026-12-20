@@ -33,6 +33,7 @@ The third pillar must explain the connected offering; it must not be presented a
 - WhatsApp and direct email remain available throughout. Contact includes the form using the existing API, Turnstile and Resend, with company and phone optional. Demo delivery must never claim that an email was sent. The working method remains on the original landing and is also available in About; no FAQ is restored.
 - Existing implementation: Astro, TypeScript, original CSS, Fontsource, Cloudflare Workers, Turnstile, and Resend.
 - Preserve working contact handling and publication controls during a visual redesign.
+- On 2026-12-20 the user approved a pilot program to earn real, publishable results before any results guarantee. `/piloto/` and `/en/pilot/` offer limited places, a 90-day engagement at a pilot price and a process guarantee (measurement and first campaign live in 14 days or the first month is free). The page states that no client results are published yet. A results guarantee ("+X% in Y time or your money back") needs measured pilot data and written client consent first. The landing is not linked to the pilot without explicit authorization.
 
 ## Capabilities and Constraints
 

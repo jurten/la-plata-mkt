@@ -141,3 +141,23 @@
 @media (max-width: 700px) { .contact-intro .contact-location { display: none; } .contact-location-mobile { display: block; color: var(--muted); font-size: 15px; } }
 @media (max-width: 700px) { .closing-footer .footer-direct { order: 0; } .closing-footer .footer-explore { order: 1; } .closing-footer .footer-location { order: 2; } }
 @media (max-width: 700px) { .standalone-work .project-card:first-child { display: block; } .standalone-work .project-card:first-child .concept-preview { height: 300px; } }
+/* Pilot program */
+.pilot-eyebrow { margin-bottom: 20px; font: 500 14px/1.4 var(--mono); color: var(--blue-text); }
+.pilot-opening .pilot-cta { margin-top: 32px; }
+.pilot-guarantee { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 64px; align-items: end; padding: 56px clamp(24px, 4vw, 56px); border-radius: 8px; background: #1536f1; color: #fff; }
+.pilot-guarantee .pilot-eyebrow { grid-column: 1 / -1; margin: 0; color: #fff; }
+.pilot-guarantee h2 { max-width: 22ch; font: 700 clamp(30px, 3.6vw, 52px)/1.08 var(--display); letter-spacing: -.03em; }
+.pilot-guarantee p:last-child { max-width: 46ch; color: #fff; }
+.pilot-grid, .pilot-timeline, .pilot-conditions { list-style: none; margin: 40px 0 0; padding: 0; }
+.pilot-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px; }
+.pilot-grid li, .pilot-timeline li { border-top: 1px solid var(--line); padding-top: 20px; }
+.pilot-index, .pilot-when { display: block; font: 500 13px/1.4 var(--mono); color: var(--blue-text); }
+.pilot-grid h3, .pilot-timeline h3 { margin-top: 16px; font: 700 clamp(20px, 1.8vw, 26px)/1.15 var(--display); letter-spacing: -.02em; }
+.pilot-grid p, .pilot-timeline p { margin-top: 12px; color: var(--muted); }
+.pilot-timeline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px; }
+.pilot-timeline li { border-top-width: 2px; border-top-color: var(--blue-text); }
+.pilot-conditions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 48px; max-width: 1100px; }
+.pilot-conditions li { padding-block: 20px; border-top: 1px solid var(--line); }
+.page-chapter:has(.pilot-grid, .pilot-timeline) { padding-bottom: 0; }
+@media (max-width: 1000px) { .pilot-grid, .pilot-timeline { grid-template-columns: repeat(2, minmax(0,1fr)); } .pilot-guarantee { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .pilot-grid, .pilot-timeline, .pilot-conditions { grid-template-columns: 1fr; gap: 24px; } .pilot-conditions { gap: 0; } .pilot-guarantee { padding: 40px 24px; } .pilot-opening + .pilot-guarantee ~ .page-chapter { padding-top: 64px; } }

@@ -29,7 +29,7 @@ const { whatsappHref, whatsappDisplay, contactEmail } = Astro.props;
       </div>
       <nav class="footer-explore" aria-label={t("Explorá La Plata Marketing")}>
         <h2>{t("Navegá")}</h2>
-        {(['home', 'work', 'about', 'contact', 'privacy'] as PageId[]).map(id => <a href={pagePath(id, locale)}>{t(pages[id].label)}</a>)}
+        {(['home', 'work', 'about', 'pilot', 'contact', 'privacy'] as PageId[]).map(id => <a href={pagePath(id, locale)}>{t(pages[id].label)}</a>)}
         <a href={`${pagePath('home', locale)}#que-hacemos`}>{t("Qu\u00e9 hacemos")}</a>
         <a href={`${pagePath('home', locale)}#como-trabajamos`}>{t("C\u00f3mo trabajamos")}</a>
       </nav>

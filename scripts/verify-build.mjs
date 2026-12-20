@@ -8,7 +8,7 @@ const pageFiles = [
   { path: 'dist/client/privacidad/index.html', pathname: '/privacidad/' },
   { path: 'dist/client/en/index.html', pathname: '/en/' },
   { path: 'dist/client/en/privacy/index.html', pathname: '/en/privacy/' },
-  ...['trabajos', 'nosotros', 'contacto', 'en/work', 'en/about', 'en/contact'].map(route => ({ path: `dist/client/${route}/index.html`, pathname: `/${route}/` })),
+  ...['trabajos', 'nosotros', 'contacto', 'piloto', 'en/work', 'en/about', 'en/contact', 'en/pilot'].map(route => ({ path: `dist/client/${route}/index.html`, pathname: `/${route}/` })),
   ...['trabajos', 'en/work'].flatMap(prefix => ['proyecto-inmobiliario', 'proyecto-juridico', 'proyecto-sistema'].map(slug => ({ path: `dist/client/${prefix}/${slug}/index.html`, pathname: `/${prefix}/${slug}/` }))),
 ];
 const localHosts = new Set(['localhost', '127.0.0.1', '[::1]']);

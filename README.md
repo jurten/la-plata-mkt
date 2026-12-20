@@ -4,7 +4,7 @@ Sitio one-page en español para conectar marketing, tecnología y ventas, presen
 
 La landing original se conserva completa, con su diseño, textos, secciones y animaciones. Trabajos, Nosotros y Contacto tienen además páginas propias. Toda la web utiliza la navbar original mediante un único componente: mismos enlaces, tipografía, logo, idioma, indicador y menú móvil. En las páginas interiores, Enfoque vuelve a su sección en Inicio. El contenido y las escenas de las páginas nuevas se mantienen separados.
 
-Rutas: `/`, `/trabajos/`, `/nosotros/`, `/contacto/` y `/privacidad/`. Sus equivalentes son `/en/`, `/en/work/`, `/en/about/`, `/en/contact/` y `/en/privacy/`. Los fragmentos originales de Inicio siguen llevando a sus secciones, sin redirecciones. El selector de idioma conserva la página y los fragmentos válidos; en Contacto traslada un borrador temporal dentro de la pestaña.
+Rutas: `/`, `/trabajos/`, `/nosotros/`, `/piloto/`, `/contacto/` y `/privacidad/`. Sus equivalentes son `/en/`, `/en/work/`, `/en/about/`, `/en/pilot/`, `/en/contact/` y `/en/privacy/`. Los valores comerciales del programa piloto (lugares, duración y plazo garantizado) viven en `src/lib/pilot.ts`. Los fragmentos originales de Inicio siguen llevando a sus secciones, sin redirecciones. El selector de idioma conserva la página y los fragmentos válidos; en Contacto traslada un borrador temporal dentro de la pestaña.
 
 El refactor y sus pendientes de contenido se documentan en `docs/navigation-refactor-implementation.md`. Para comprobarlo: `npx playwright test tests/e2e/tv-navigation.spec.ts --project=chromium`. Para generar capturas: `node scripts/navigation-audit.mjs` con el servidor local activo.
 

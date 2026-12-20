@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const routes = ['/', '/trabajos/', '/nosotros/', '/contacto/', '/privacidad/', '/en/', '/en/work/', '/en/about/', '/en/contact/', '/en/privacy/'];
+const routes = ['/', '/trabajos/', '/nosotros/', '/contacto/', '/piloto/', '/privacidad/', '/en/', '/en/work/', '/en/about/', '/en/contact/', '/en/pilot/', '/en/privacy/'];
 test.beforeEach(async ({ page }) => {
   await page.route(/hubspot|hs-scripts|hs-analytics|hs-banner|hscollectedforms/, route => route.abort());
 });

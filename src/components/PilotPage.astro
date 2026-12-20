@@ -1,0 +1,72 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import Icon from './Icon.astro';
+import { getTranslator } from '../lib/i18n';
+import { contact } from '../lib/navigation';
+import { pilot } from '../lib/pilot';
+const t = getTranslator(Astro.url.pathname);
+const whatsappHref = `${contact.whatsappHref}?text=${encodeURIComponent(t('Hola, quiero sumarme al programa piloto de La Plata Marketing'))}`;
+const included = [
+  [t('Medición completa'), t('Píxel de Meta, eventos de conversión, Google Analytics y registro de cada consulta por WhatsApp o formulario.')],
+  [t('Campañas en Meta Ads'), t('Estrategia, piezas, segmentación y optimización semanal durante los {days} días.', { days: pilot.days })],
+  [t('Seguimiento de consultas'), t('Un circuito simple para que ninguna consulta quede sin respuesta, conectado a tu WhatsApp o CRM.')],
+  [t('Informe abierto'), t('Un tablero compartido desde el primer día y un informe final con la línea de base, el resultado y lo que aprendimos.')],
+];
+const timeline = [
+  [t('Semana 0'), t('Diagnóstico'), t('Conversamos, revisamos tu situación actual y definimos juntos qué consulta cuenta como resultado.')],
+  [t('Días 1 a {days}', { days: pilot.setupDays }), t('Medición y lanzamiento'), t('Instalamos la medición, registramos la línea de base y activamos la primera campaña.')],
+  [t('Días {from} a {to}', { from: pilot.setupDays + 1, to: pilot.days }), t('Optimización'), t('Ajustamos piezas, públicos y presupuesto cada semana según lo que muestran los datos.')],
+  [t('Día {days}', { days: pilot.days }), t('Resultados'), t('Te entregamos el informe final. Con tu consentimiento por escrito, publicamos el caso con tu nombre o de forma anónima.')],
+];
+const conditions = [
+  t('La inversión publicitaria la pagás directamente a Meta y no forma parte del fee. Te recomendamos un mínimo antes de empezar.'),
+  t('Nos das acceso a tu cuenta publicitaria, tu sitio y tu WhatsApp comercial durante el piloto.'),
+  t('Aprobás las piezas dentro de las 48 horas y respondés las consultas que llegan.'),
+  t('Nos autorizás a medir y, solo si das tu consentimiento por escrito al final, a publicar los resultados.'),
+];
+---
+<SiteLayout title={`${t('Programa piloto')} | La Plata Marketing`} description={t('{spots} lugares para medir resultados reales en {days} días, con precio de piloto y medición activa en {setup} días o el primer mes no se cobra.', { spots: pilot.spots, days: pilot.days, setup: pilot.setupDays })}>
+  <section class="page-opening pilot-opening wrap" aria-labelledby="pilot-title">
+    <div>
+      <p class="pilot-eyebrow">{t('Programa piloto · {spots} lugares', { spots: pilot.spots })}</p>
+      <h1 id="pilot-title">{t('Medimos resultados reales, con vos')}</h1>
+    </div>
+    <div>
+      <p>{t('Buscamos {spots} negocios para trabajar {days} días con precio de piloto. Vos tenés un equipo dedicado a tus consultas; nosotros, casos medidos con datos verificables.', { spots: pilot.spots, days: pilot.days })}</p>
+      <p class="content-disclosure">{t('Todavía no publicamos resultados de clientes. Este programa existe para medirlos con transparencia.')}</p>
+      <a class="button button-primary pilot-cta" href={whatsappHref}><span>{t('Quiero un lugar en el piloto')}</span><Icon /></a>
+    </div>
+  </section>
+
+  <section class="pilot-guarantee wrap" aria-labelledby="pilot-guarantee-title">
+    <p class="pilot-eyebrow">{t('Nuestra garantía')}</p>
+    <h2 id="pilot-guarantee-title">{t('Medición instalada y primera campaña activa en {setup} días, o el primer mes no se cobra', { setup: pilot.setupDays })}</h2>
+    <p>{t('Es lo que depende solo de nosotros, y por eso lo garantizamos desde hoy. Al terminar el piloto vamos a tener datos propios para ofrecer una garantía sobre resultados.')}</p>
+  </section>
+
+  <section class="page-chapter wrap" aria-labelledby="pilot-included-title">
+    <h2 id="pilot-included-title">{t('Qué incluye')}</h2>
+    <ul class="pilot-grid">
+      {included.map(([title, body], index) => <li><span class="pilot-index">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{body}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="page-chapter wrap" aria-labelledby="pilot-timeline-title">
+    <h2 id="pilot-timeline-title">{t('Cómo funcionan los {days} días', { days: pilot.days })}</h2>
+    <ol class="pilot-timeline">
+      {timeline.map(([when, title, body]) => <li><span class="pilot-when">{when}</span><h3>{title}</h3><p>{body}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="page-chapter wrap" aria-labelledby="pilot-conditions-title">
+    <h2 id="pilot-conditions-title">{t('Qué te pedimos')}</h2>
+    <ul class="pilot-conditions">
+      {conditions.map(condition => <li>{condition}</li>)}
+    </ul>
+  </section>
+
+  <section class="conversation-cta wrap" aria-labelledby="pilot-final-title">
+    <div><h2 id="pilot-final-title">{t('Quedan {spots} lugares', { spots: pilot.spots })}</h2><p>{t('Escribinos por WhatsApp y en la primera conversación vemos si tu negocio encaja con el piloto. La primera reunión es gratuita.')}</p></div>
+    <div class="conversation-actions"><a class="button button-primary" href={whatsappHref}>{t('Quiero un lugar en el piloto')}</a><a class="inline-link" href={`mailto:${contact.contactEmail}`}>{contact.contactEmail}</a></div>
+  </section>
+</SiteLayout>

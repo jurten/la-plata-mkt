@@ -4,6 +4,7 @@ export const pages = {
   home: { es: '/', en: '/en/', label: 'Inicio' },
   work: { es: '/trabajos/', en: '/en/work/', label: 'Trabajos' },
   about: { es: '/nosotros/', en: '/en/about/', label: 'Nosotros' },
+  pilot: { es: '/piloto/', en: '/en/pilot/', label: 'Programa piloto' },
   contact: { es: '/contacto/', en: '/en/contact/', label: 'Contacto' },
   privacy: { es: '/privacidad/', en: '/en/privacy/', label: 'Privacidad' },
 } as const;
