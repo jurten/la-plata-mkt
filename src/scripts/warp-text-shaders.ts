@@ -25,6 +25,7 @@ uniform float uPointerInfluence;
 uniform float uPointerStrength;
 uniform float uRefraction;
 uniform float uChromatic;
+uniform float uLensSplit;
 uniform float uRipple;
 uniform float uMotion;
 uniform float uLens;
@@ -117,7 +118,7 @@ void main() {
   vec2 splitDir = ambient + bend;
   float splitLen = length(splitDir);
   splitDir = splitLen > 0.00001 ? splitDir / splitLen : vec2(0.7071, 0.7071);
-  vec2 split = splitDir * uRefraction * 0.16 * (0.35 + lens * 1.65 + uIntro * 3.0);
+  vec2 split = splitDir * uRefraction * 0.16 * (0.35 + lens * uLensSplit + uIntro * 3.0);
   float dispersion = uChromatic * 0.5;
 
   vec3 ink = vec3(0.0);
