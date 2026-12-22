@@ -1,0 +1,64 @@
+/* iOS liquid glass link. Layers: frost (fallback blur), lens (SVG refraction), rim (light), label */
+.liquid-glass-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(5, 10, 30, .35);
+  transition: transform .3s cubic-bezier(.3, 1, .8, 1), color .3s ease;
+}
+.liquid-glass-button > [aria-hidden='true']:not(svg) {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.liquid-glass-frost {
+  z-index: -3;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
+  -webkit-backdrop-filter: blur(6px) saturate(170%);
+  backdrop-filter: blur(6px) saturate(170%);
+}
+.liquid-glass-lens { z-index: -2; overflow: hidden; }
+.liquid-glass-rim {
+  z-index: -1;
+  box-shadow:
+    0 0 8px rgba(0, 0, 0, .03),
+    0 2px 6px rgba(0, 0, 0, .08),
+    inset 3px 3px .5px -3.5px rgba(255, 255, 255, .09),
+    inset -3px -3px .5px -3.5px rgba(255, 255, 255, .85),
+    inset 1px 1px 1px -.5px rgba(255, 255, 255, .6),
+    inset -1px -1px 1px -.5px rgba(255, 255, 255, .6),
+    inset 0 0 6px 6px rgba(255, 255, 255, .12),
+    inset 0 0 2px 2px rgba(255, 255, 255, .06),
+    0 0 12px rgba(0, 0, 0, .15);
+  transition: box-shadow .3s ease, background-color .3s ease;
+}
+.liquid-glass-label { position: relative; display: inline-flex; align-items: center; gap: inherit; }
+.liquid-glass-label .icon { width: 18px; height: 18px; flex: 0 0 auto; }
+.liquid-glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.liquid-glass-button:hover { transform: scale(1.05); }
+.liquid-glass-button:hover .liquid-glass-rim { background-color: rgba(255, 255, 255, .06); }
+.liquid-glass-button:active { transform: scale(.97); }
+.liquid-glass-button:focus-visible { outline: 2px solid #b7d7ee; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-button, .liquid-glass-rim { transition: none; }
+  .liquid-glass-button:is(:hover, :active) { transform: none; }
+}
+@media (forced-colors: active) {
+  .liquid-glass-button { border: 1px solid LinkText; }
+  .liquid-glass-button > [aria-hidden='true'] { display: none; }
+}

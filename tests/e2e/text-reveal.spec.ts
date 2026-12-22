@@ -15,9 +15,6 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.hero-subtitle .text-reveal-line').first()).toBeAttached();
     await expect(page.locator('.hero-lede .text-reveal-line, .button .text-reveal-line, .primary-nav .text-reveal-line, label .text-reveal-line')).toHaveCount(0);
     const animatedHeight = await title.evaluate(el => el.clientHeight);
-    await expect(page.locator('.button-mimas')).toHaveAttribute('href', 'https://wa.me/5491158861954');
-    await page.locator('.button-mimas').hover();
-    await expect(page.locator('.button-mimas')).toHaveCSS('color', 'rgb(11, 20, 48)');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });

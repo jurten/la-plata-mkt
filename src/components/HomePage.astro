@@ -15,6 +15,7 @@ import TeamRoster from '../components/TeamRoster.astro';
 import ServicesSection from '../components/ServicesSection.astro';
 import ContactFooter from '../components/ContactFooter.astro';
 import HeroReveal from '../components/HeroReveal.astro';
+import LiquidGlassButton from '../components/LiquidGlassButton';
 import '../styles/global.css';
 import '../styles/alien.css';
 import '../styles/system-orbit.css';
@@ -121,7 +122,7 @@ const structuredData = {
             <div class="optical-heading" data-warp-text>
               <h1 id="hero-title"><span>{t("Somos un equipo")} </span><span>{t("con ideas de")} </span><span>{t("otro planeta")}</span></h1>
             </div>
-            <div class="actions"><a class="button button-primary button-mimas" href={whatsappHref}><span>{t("Hablemos por WhatsApp")}</span><Icon /></a></div>
+            <div class="actions"><LiquidGlassButton href={whatsappHref}><span>{t("Hablemos por WhatsApp")}</span><Icon /></LiquidGlassButton></div>
           </div>
         </div>
         <div class="hero-footer wrap">

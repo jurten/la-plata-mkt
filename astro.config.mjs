@@ -1,4 +1,5 @@
 import cloudflare from '@astrojs/cloudflare';
+import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
 
 const workersCiPublicDefaults =
@@ -29,6 +30,7 @@ export default defineConfig({
   output: 'server',
   trailingSlash: 'always',
   adapter: cloudflare({ imageService: 'compile' }),
+  integrations: [react()],
   session: false,
   devToolbar: { enabled: false },
   server: { host: '127.0.0.1' },
