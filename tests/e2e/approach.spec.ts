@@ -57,6 +57,35 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 1440, height: 62
   });
 }
 
+for (const path of ['/', '/en/']) {
+  for (const viewport of [{ width: 1920, height: 947 }, { width: 1366, height: 650 }, { width: 768, height: 1024 }]) {
+    test(`metal y texto llenan mitades iguales a ${viewport.width}×${viewport.height} en ${path}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      const root = await open(page, path);
+      const stage = (await root.locator('[data-approach-stage]').boundingBox())!;
+      const metal = (await root.locator('[data-approach-metal]').boundingBox())!;
+      const nav = (await root.locator('.approach-nav').boundingBox())!;
+      const middle = stage.x + stage.width / 2;
+      expect(stage.height).toBeLessThanOrEqual(viewport.height);
+      expect(metal.x + metal.width * .95).toBeLessThanOrEqual(middle);
+      expect(metal.width * .9).toBeGreaterThan(stage.width / 2 * .75);
+      for (const index of [0, 1, 2]) {
+        const copy = root.locator('.approach-copy').nth(index);
+        const box = (await copy.boundingBox())!;
+        expect(box.x).toBeGreaterThan(middle);
+        expect(box.x + box.width).toBeCloseTo(stage.x + stage.width, 0);
+        expect(box.y + box.height).toBeLessThanOrEqual(nav.y);
+        expect(await copy.locator('h3').evaluate(title => title.scrollWidth <= title.clientWidth)).toBe(true);
+        // One line per justified sentence, so none wraps or leaves a stranded word.
+        for (const sentence of await copy.locator('.approach-sentence').all()) {
+          expect(await sentence.evaluate(line => line.getBoundingClientRect().height / parseFloat(getComputedStyle(line).lineHeight))).toBeCloseTo(1, 1);
+        }
+        expect(Math.abs(box.y + box.height / 2 - metal.y - metal.height / 2)).toBeLessThan(20);
+      }
+    });
+  }
+}
+
 test('el scroll no fija la sección ni cambia la forma', async ({ page }) => {
   const root = await open(page, '/#soluciones');
   await reach(page);
