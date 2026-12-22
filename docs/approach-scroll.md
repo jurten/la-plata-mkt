@@ -1,5 +1,22 @@
 # Enfoque: marketing → tecnología → LPM
 
+## Liquid chrome in the page, 2026-12-22
+
+The section no longer pins or reacts to scroll. It is one normal block: a piece of chrome beside the text, with three tabs underneath. This supersedes every scroll timeline, reading stop and track height described below.
+
+- **Marketing:** a megaphone. **Technology:** a computer. Same metal, thickness, angle and visual weight, always in the same place.
+- **Marketing → technology:** the megaphone melts and becomes the computer.
+- **Technology → method:** the megaphone flies in from the edge of the page and crashes into the computer. When the metal clears, LPM is there. The film is wide, so it can reach past the square the forms stand in.
+- **Method → marketing:** LPM melts back into the megaphone. Every film also plays backwards, so any tab can follow any other.
+
+The thick line above the current tab is the timer (8 seconds), and the label “Sigue: …” names what comes next. It waits while the section is off screen, the page is hidden, the menu is open, or someone hovers or focuses the text. Choosing a tab stops it; the button resumes it. All texts share one grid cell, so a change never moves the page. Direct links such as `/#enfoque-tecnologia` open their tab.
+
+**Code.** `src/scripts/approach.ts` owns tabs, timer and anchors and emits `lpm:approach-form`. `src/components/LiquidChrome.ts` (React) plays the matching film on a transparent canvas; when it settles, the still image underneath takes over. `src/lib/approach-forms.ts` lists the films. React is mounted from the bundle because the CSP rejects Astro's inline island loader, and the component avoids JSX because the CSP also rejects Vite's inline refresh preamble in development.
+
+**Fallbacks.** Films load near the section, in order; one that is missing becomes a cross-fade. Data saver skips them. Reduced motion, forced colours, the site pause and no JavaScript show three plain articles with the still images.
+
+**Assets.** `public/approach/` holds three stills and one folder of WebP frames per film and size. The logo geometry was extruded from `public/brand/lpm-logo.svg`; materials and films were made in Higgsfield (stills `f1f4dae8-81c8-4267-a492-dd5de640df9e`, `4959c90c-bc11-4856-a1fd-84db30964aae`, `b8c4802d-958f-4e9e-b4d6-06f57ab3113d`; films `7329627a-0e03-43fd-b366-d98746415585`, `2458d420-d2e6-43ac-ad00-c7e403e50113`, `f9218aa4-1f70-4b57-8051-a0e8474a3c04`). Frames were cut with a colour key and registered to the stills, so the swap between film and still does not jump.
+
 ## Smooth motion and idle playback, 2026-11-16
 
 The latest refinement keeps the same eye sequence and adds a 480ms eased catch-up to scroll progress. Text leaves and enters with opacity and a short vertical movement instead of rectangular article masks. The eye remains transparent CSS geometry with its contents clipped to its own rounded contour; the final logo is the original SVG. No raster rectangle or blurred image background is introduced. The convergence, compression and logo arrival now have gentler easing and more room to settle. These changes supersede the older masking and transition timing below.

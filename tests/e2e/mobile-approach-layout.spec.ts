@@ -9,24 +9,22 @@ for (const route of ['/', '/en/']) {
       await page.evaluate(() => document.fonts.ready);
       const root = page.locator('[data-approach]');
       await expect(root).toHaveAttribute('data-approach-enabled', '');
-      for (const [index, progress] of [.1, .55, .95].entries()) {
-        await page.evaluate(progress => {
-          const root = document.querySelector<HTMLElement>('[data-approach]')!;
-          const start = Number(root.dataset.approachStart), end = Number(root.dataset.approachEnd);
-          window.scrollTo({ top: start + (end - start) * progress, behavior: 'instant' });
-        }, progress);
-        await expect.poll(() => root.getAttribute('data-approach-progress').then(Number)).toBeCloseTo(progress, 2);
-        const copy = (await root.locator('.approach-copy').nth(index).boundingBox())!;
+      for (const index of [0, 1, 2]) {
+        await root.locator('[data-approach-step]').nth(index).evaluate((link: HTMLElement) => link.click());
+        const copy = root.locator('.approach-copy').nth(index);
+        await expect(copy).toBeVisible();
+        const box = (await copy.boundingBox())!;
         const nav = (await root.locator('.approach-nav').boundingBox())!;
-        const art = (await root.locator(index === 2 ? '.approach-brand .brand-logo__symbol' : '[data-approach-eye]').boundingBox())!;
-        const playback = (await root.locator('.approach-playback').boundingBox())!;
-        expect(art.y).toBeGreaterThanOrEqual(playback.y + playback.height + 12);
-        expect(art.y + art.height + 20).toBeLessThanOrEqual(copy.y);
-        expect(copy.y + copy.height + 20).toBeLessThanOrEqual(nav.y);
-        expect(copy.x).toBeGreaterThanOrEqual(0);
-        expect(copy.x + copy.width).toBeLessThanOrEqual(viewport.width);
-        expect(nav.y + nav.height).toBeLessThan(viewport.height);
-        await expect(root.locator('.approach-copy').nth(index).locator('a')).toBeInViewport();
+        const art = (await root.locator('[data-approach-metal]').boundingBox())!;
+        expect(art.y + art.height).toBeLessThanOrEqual(box.y);
+        expect(box.y + box.height).toBeLessThanOrEqual(nav.y);
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+        for (const step of await root.locator('[data-approach-step]').all()) {
+          const tab = (await step.boundingBox())!;
+          expect(tab.height).toBeGreaterThanOrEqual(44);
+          expect(tab.x + tab.width).toBeLessThanOrEqual(viewport.width);
+        }
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
     });
@@ -84,18 +82,17 @@ test.describe('phone toolbar changes during Enfoque', () => {
       await page.evaluate(() => document.fonts.ready);
       const root = page.locator('[data-approach]');
       await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-enabled', '');
-      if (initial >= 740) await expect(root).toHaveAttribute('data-approach-enabled', '');
+      await expect(root).toHaveAttribute('data-approach-enabled', '');
       const layout = () => page.evaluate(() => {
         const approach = document.querySelector('[data-approach]')!;
         return {
           height: document.documentElement.scrollHeight,
-          pinned: approach.hasAttribute('data-approach-enabled'),
+          enabled: approach.hasAttribute('data-approach-enabled'),
           positions: ['#soluciones', '#sistema', '.featured-work'].map(selector =>
             Math.round(document.querySelector(selector)!.getBoundingClientRect().top + scrollY)),
         };
       });
       const before = await layout();
-      expect(before.pinned).toBe(initial >= 740);
       const middle = before.positions[0] + 900;
       for (const direction of [1, -1]) {
         await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), middle - direction * 200);
@@ -106,10 +103,6 @@ test.describe('phone toolbar changes during Enfoque', () => {
         expect(await layout()).toEqual(before);
         expect(await page.evaluate(() => scrollY)).toBe(middle);
       }
-      await page.setViewportSize({ width: 844, height: 390 });
-      await expect(root).not.toHaveAttribute('data-approach-enabled');
-      await page.setViewportSize({ width: 390, height: 785 });
-      await expect(root).toHaveAttribute('data-approach-enabled', '');
     });
   }
 });
