@@ -2,10 +2,6 @@
 export const FORMS = ['marketing', 'technology', 'method'] as const;
 export type Form = (typeof FORMS)[number];
 export const FORM_EVENT = 'lpm:approach-form';
-/** Detail: the form that comes next, or null when the metal should calm down. */
-export const HINT_EVENT = 'lpm:approach-hint';
-/** How long the metal is restless before it changes. Matches approach-hint in approach.css. */
-export const HINT_MS = 2000;
 
 export interface Film {
   from: Form;
@@ -19,8 +15,6 @@ export interface Film {
   reach: number;
   /** Frame height in pixels on large and small screens. */
   heights: readonly [number, number];
-  /** How far into the film the form gives way while it is still trying to hold. */
-  strain?: number;
 }
 
 /**
@@ -28,7 +22,7 @@ export interface Film {
  * and LPM appears once the metal clears. Every film also plays backwards.
  */
 export const FILMS: Record<string, Film> = {
-  'marketing-technology': { from: 'marketing', to: 'technology', frames: 44, time: 1700, ratio: 1, reach: 1, heights: [960, 600], strain: .25 },
+  'marketing-technology': { from: 'marketing', to: 'technology', frames: 44, time: 1700, ratio: 1, reach: 1, heights: [960, 600] },
   'technology-method': { from: 'technology', to: 'method', frames: 72, time: 3200, ratio: 16 / 9, reach: 1.5, heights: [800, 480] },
-  'method-marketing': { from: 'method', to: 'marketing', frames: 44, time: 1700, ratio: 1, reach: 1, heights: [960, 600], strain: .27 },
+  'method-marketing': { from: 'method', to: 'marketing', frames: 44, time: 1700, ratio: 1, reach: 1, heights: [960, 600] },
 };

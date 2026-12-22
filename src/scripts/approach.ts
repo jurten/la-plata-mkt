@@ -1,5 +1,5 @@
 import type { Root } from 'react-dom/client';
-import { FORM_EVENT, FORMS, HINT_EVENT, HINT_MS, type Form } from '../lib/approach-forms';
+import { FORM_EVENT, FORMS, type Form } from '../lib/approach-forms';
 import { getTranslator } from '../lib/i18n';
 
 const t = getTranslator(window.location.pathname);
@@ -31,16 +31,8 @@ function enhanceApproach(root: HTMLElement) {
 
   const following = () => (current + 1) % FORMS.length;
 
-  // Shortly before a change the metal gets restless and the next name lights up.
-  function hint(active: boolean) {
-    if (active === ('approachHint' in root.dataset)) return;
-    root.toggleAttribute('data-approach-hint', active);
-    root.dispatchEvent(new CustomEvent<Form | null>(HINT_EVENT, { detail: active ? FORMS[following()] : null }));
-  }
-
   function select(index: number) {
     current = index;
-    root.removeAttribute('data-approach-hint');
     next.textContent = t('Sigue: {label}', { label: steps[following()].textContent!.trim() });
     root.dataset.approachState = FORMS[index];
     panels.forEach((panel, i) => { panel.inert = i !== index; });
@@ -56,11 +48,6 @@ function enhanceApproach(root: HTMLElement) {
     const reading = panels.some(panel => panel.contains(focused) || panel.matches(':hover'));
     const running = autoplay && visible && !document.hidden && !reading && !root.closest('[inert]');
     root.dataset.approachPlayback = !autoplay ? 'paused' : running ? 'running' : 'waiting';
-    // Someone who starts reading during the hint calms the metal; it resumes with the timer.
-    const clock = steps[current].querySelector('[data-approach-clock]')!.getAnimations()
-      .find(animation => (animation as CSSAnimation).animationName === 'approach-clock');
-    const { duration } = clock?.effect?.getComputedTiming() ?? {};
-    hint(running && typeof duration === 'number' && Number(clock!.currentTime ?? 0) >= duration - HINT_MS);
     playback.setAttribute('aria-label', autoplay ? t('Pausar avance automático') : t('Reanudar avance automático'));
   }
 
@@ -98,9 +85,7 @@ function enhanceApproach(root: HTMLElement) {
 
     // The line under the current tab is the clock, so what is seen is what runs.
     stage.addEventListener('animationend', event => {
-      if (!(event.target as Element).matches('[data-approach-clock]')) return;
-      if (event.animationName === 'approach-hint') hint(root.dataset.approachPlayback === 'running');
-      else select(following());
+      if ((event.target as Element).matches('[data-approach-clock]')) select(following());
     }, { signal });
     stage.addEventListener('click', event => {
       const link = (event.target as Element).closest<HTMLAnchorElement>('[data-approach-step]');
@@ -167,7 +152,7 @@ function enhanceApproach(root: HTMLElement) {
       metal.removeAttribute('style');
       panels.forEach(panel => { panel.inert = false; });
       steps.forEach(step => step.removeAttribute('aria-current'));
-      for (const key of ['approachEnabled', 'approachState', 'approachPlayback', 'approachHint']) delete root.dataset[key];
+      for (const key of ['approachEnabled', 'approachState', 'approachPlayback']) delete root.dataset[key];
     };
   }
 

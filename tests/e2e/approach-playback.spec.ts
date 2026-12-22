@@ -64,34 +64,14 @@ test('espera mientras alguien lee, con el menú abierto o fuera de pantalla', as
   await expect(root).toHaveAttribute('data-approach-playback', 'waiting');
 });
 
-test('el metal se inquieta y la etiqueta anuncia lo que sigue antes de cada cambio', async ({ page }) => {
-  test.setTimeout(60_000);
+test('la etiqueta anuncia lo que sigue y desaparece cuando el visitante elige', async ({ page }) => {
+  test.setTimeout(45_000);
   const root = await open(page);
   const label = page.locator('[data-approach-next]');
-  await expect(root).toHaveAttribute('data-approach-films', '3', { timeout: 20_000 });
   for (const [form, next] of [['marketing', 'Tecnología'], ['technology', 'Nuestro método'], ['method', 'Marketing']]) {
     await expect(root).toHaveAttribute('data-approach-state', form, { timeout: 11_000 });
     await expect(label).toHaveText(`Sigue: ${next}`);
-    await expect(root).toHaveAttribute('data-approach-hint', '', { timeout: 9_000 });
-    await expect(root).toHaveAttribute('data-approach-restless', '');
-    // Still the same form: the hint comes before the change, not with it.
-    await expect(root).toHaveAttribute('data-approach-state', form);
   }
-});
-
-test('leer durante el aviso calma el metal y al volver sigue el cambio', async ({ page }) => {
-  test.setTimeout(45_000);
-  const root = await open(page);
-  await expect(root).toHaveAttribute('data-approach-films', '3', { timeout: 20_000 });
-  await expect(root).toHaveAttribute('data-approach-restless', '', { timeout: 9_000 });
-  await page.locator('#enfoque-marketing p').hover();
-  await expect(root).not.toHaveAttribute('data-approach-restless', '');
-  await expect(root).not.toHaveAttribute('data-approach-hint', '');
-  await expect(root.locator('[data-form="marketing"]')).toHaveCSS('opacity', '1');
-  await page.waitForTimeout(2_500);
-  await expect(root).toHaveAttribute('data-approach-state', 'marketing');
-  await page.mouse.move(2, 2);
-  await expect(root).toHaveAttribute('data-approach-state', 'technology', { timeout: 4_000 });
   await root.locator('[data-approach-step]').nth(0).click();
-  await expect(page.locator('[data-approach-next]')).toBeHidden();
+  await expect(label).toBeHidden();
 });
