@@ -1,21 +1,21 @@
 # Enfoque: marketing → tecnología → LPM
 
-## Chrome collision, 2026-12-22
+## Liquid chrome in the page, 2026-12-22
 
-The flat eyes are now two chrome pieces that collide, turn into liquid metal and let LPM break through. This supersedes the visual sequence below; the native scroll, idle playback, local links and static fallbacks are unchanged.
+The section no longer pins or reacts to scroll. It is one normal block: a piece of chrome beside the text, with three tabs underneath. This supersedes every scroll timeline, reading stop and track height described below.
 
-- 0–19%: marketing piece (Aa) with its copy. 19–47%: it flips like a coin across the stage; its other face is the technology piece. An edge-on rim keeps the coin visible halfway.
-- 56–67%: technology copy leaves, marketing returns and both pieces take the positions of the film's first frame.
-- 67–90.5%: the film replaces the pieces: impact, liquid metal, LPM breaking out, settling at the size and position of the still logo.
-- 90.5–100%: the still chrome logo covers the last frame, with “Nuestro método”.
+- **Marketing:** a megaphone. **Technology:** a computer. Same metal, thickness, angle and visual weight, always in the same place.
+- **Marketing → technology:** the megaphone melts and becomes the computer.
+- **Technology → method:** the megaphone flies in from the edge of the page and crashes into the computer. When the metal clears, LPM is there. The film is wide, so it can reach past the square the forms stand in.
+- **Method → marketing:** LPM melts back into the megaphone. Every film also plays backwards, so any tab can follow any other.
 
-The track is 3.5 viewport heights. Automatic playback takes 4.4 seconds over the collision and links that cross it take 3.
+The line above the current tab is the timer (8 seconds). It waits while the section is off screen, the page is hidden, the menu is open, or someone hovers or focuses the text. Choosing a tab stops it; the button resumes it. All texts share one grid cell, so a change never moves the page. Direct links such as `/#enfoque-tecnologia` open their tab.
 
-**Assets.** `public/approach/` holds the two pieces, the still logo and 58 transparent WebP frames at 1280px (2.6 MB) and 800px (1.5 MB, up to 700px wide). The logo geometry was extruded from `public/brand/lpm-logo.svg` with Three.js, then finished in Higgsfield; the film is Seedance 2.6 with fixed first and last frames (job `ade6b927-abad-4125-b48e-1c1b0e532c32`, stills `0538584d-28c3-44f2-a6cc-203423045c00` and `b8c4802d-958f-4e9e-b4d6-06f57ab3113d`). Higgsfield's video background remover dropped the letters, so frames were cut with a colour key and registered to the still logo (scale 1.0147 × 1.0289). `src/lib/approach-film.ts` records that layout: update it if the film is replaced.
+**Code.** `src/scripts/approach.ts` owns tabs, timer and anchors and emits `lpm:approach-form`. `src/components/LiquidChrome.ts` (React) plays the matching film on a transparent canvas; when it settles, the still image underneath takes over. `src/lib/approach-forms.ts` lists the films. React is mounted from the bundle because the CSP rejects Astro's inline island loader, and the component avoids JSX because the CSP also rejects Vite's inline refresh preamble in development.
 
-**Code.** `src/scripts/approach.ts` owns the timeline and emits `lpm:approach-film` with a 0–1 position. `src/components/ChromeCollision.ts` (React) loads the frames and paints the canvas. `src/scripts/approach-film.ts` mounts it from the bundle, because the CSP rejects Astro's inline island loader; the component avoids JSX because the CSP also rejects Vite's inline refresh preamble in development.
+**Fallbacks.** Films load near the section, in order; one that is missing becomes a cross-fade. Data saver skips them. Reduced motion, forced colours, the site pause and no JavaScript show three plain articles with the still images.
 
-**Fallbacks.** Until all frames load, or if one fails, the CSS pieces meet and fade into the still logo. Reduced motion, forced colours and data saver never download React or the film. Static articles show the same three chrome images.
+**Assets.** `public/approach/` holds three stills and one folder of WebP frames per film and size. The logo geometry was extruded from `public/brand/lpm-logo.svg`; materials and films were made in Higgsfield (stills `f1f4dae8-81c8-4267-a492-dd5de640df9e`, `4959c90c-bc11-4856-a1fd-84db30964aae`, `b8c4802d-958f-4e9e-b4d6-06f57ab3113d`; films `7329627a-0e03-43fd-b366-d98746415585`, `2458d420-d2e6-43ac-ad00-c7e403e50113`, `f9218aa4-1f70-4b57-8051-a0e8474a3c04`). Frames were cut with a colour key and registered to the stills, so the swap between film and still does not jump.
 
 ## Smooth motion and idle playback, 2026-11-16
 

@@ -1,5 +1,5 @@
-/* One optical scene: communication crosses into technology, then both become LPM. */
-.alien-pillars.approach-section { padding: 0; }
+/* Enfoque: three services, one piece of liquid chrome that changes form beside them. */
+.alien-pillars.approach-section { padding: 0; overflow-x: clip; }
 .approach-context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); padding-block: 48px 64px; border-top: 1px solid var(--line); }
 .approach-context h3 { margin-bottom: 20px; font: 700 clamp(28px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.025em; }
 .approach-context p { max-width: 52ch; color: var(--muted); font-size: 17px; }
@@ -9,112 +9,72 @@
 .approach-service-list { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 24px 0 12px; list-style: none; max-width: 52ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .approach-service-list li { padding: 0; }
 .approach-copy > .inline-link { color: var(--blue-text); }
-.approach-stage { position: relative; background: var(--bg); }
-.approach-head { display: flex; justify-content: space-between; align-items: start; gap: 32px; padding-top: 48px; }
-.approach-head h2 { margin: 0; font: 700 clamp(22px, 2vw, 28px)/1.12 var(--display); letter-spacing: -.03em; }
-.approach-head > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.approach-panels { padding-block: 48px; }
-.approach-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; min-height: 420px; padding-block: 48px; }
-.approach-panel--technology .approach-static-art { grid-column: 2; grid-row: 1; }
-.approach-panel--technology .approach-copy { grid-column: 1; grid-row: 1; }
-.approach-static-art { display: grid; place-items: center; color: var(--blue-text); }
-.approach-static-art img { width: min(38vw, 560px); height: auto; }
+.approach-stage { position: relative; padding-block: clamp(16px, 3svh, 40px) clamp(24px, 4svh, 56px); }
 .approach-copy h3 { margin: 0; font: 700 clamp(40px, 5.2vw, 76px)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 .approach-copy p { max-width: 34ch; margin: 24px 0 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-.approach-art, .approach-nav, .approach-playback { display: none; }
-.approach-details { padding-top: 32px; }
-.approach-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-bottom: 48px; }
-.approach-services .service-disclosure { min-width: 0; max-width: none; margin: 0; border-top: 1px solid var(--line); }
-.approach-services .service-disclosure summary { display: flex; justify-content: space-between; gap: 16px; min-height: 76px; font-size: 16px; color: var(--ink); }
-.approach-services .inline-link { color: var(--blue-text); }
 
-/* The readable, normal-flow articles above are the no-script / reduced-motion default. */
-.approach-section[data-approach-enabled] .approach-track { height: calc(var(--scene-height, 100svh) + var(--approach-distance)); }
-[data-approach-enabled] .approach-stage { position: sticky; top: 0; height: var(--scene-height, 100svh); overflow: clip; isolation: isolate; }
-[data-approach-enabled] .approach-head { position: absolute; top: 104px; left: var(--page-gutter); width: calc(100% - var(--page-gutter) * 2); padding-top: 24px; border-top: 1px solid var(--line); }
-[data-approach-enabled] .approach-art { display: block; position: absolute; inset: 0; pointer-events: none; }
-[data-approach-enabled] .approach-panels { width: 100%; margin: 0; padding: 0; }
-[data-approach-enabled] .approach-panel { position: absolute; inset: 0; display: block; min-height: 0; padding: 0; pointer-events: none; }
-[data-approach-enabled] .approach-panel:not([inert]) .approach-copy > a { pointer-events: auto; }
-/* Scroll progress is still zero while the hero exposes this scene. These
-   defaults must already be correct before GSAP renders its first frame. */
-[data-approach-enabled] :is(.approach-panel--technology, .approach-panel--method) { opacity: 0; }
+/* Default without JavaScript, with reduced motion or forced colours: three plain articles. */
+.approach-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; padding-block: 32px; }
+.approach-static-art { display: grid; place-items: center; }
+.approach-static-art img { width: min(34vw, 460px); height: auto; }
+.approach-metal, .approach-nav { display: none; }
+
+[data-approach-enabled] .approach-stage { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); align-items: center; }
 [data-approach-enabled] .approach-static-art { display: none; }
-[data-approach-enabled] .approach-copy { position: absolute; top: 51%; left: 55%; width: calc(45% - var(--page-gutter)); transform: translateY(-50%); }
-[data-approach-enabled] .approach-panel--technology .approach-copy { left: var(--page-gutter); width: 40%; }
-[data-approach-enabled] .approach-panel--method .approach-copy { top: 71%; left: var(--page-gutter); width: calc(100% - var(--page-gutter) * 2); text-align: center; }
-[data-approach-enabled] .approach-panel--method .approach-copy p { margin-inline: auto; }
-[data-approach-enabled] .approach-panel--method .approach-service-list { justify-content: center; margin-inline: auto; }
-[data-approach-enabled] .approach-panel--method h3 { font-size: clamp(40px, 4.6vw, 64px); }
-/* Two chrome pieces: marketing and technology are the faces of one coin. */
-.approach-eye { position: absolute; top: 51%; left: 0; width: var(--approach-eye-width); aspect-ratio: 4 / 3; transform: translate(var(--approach-eye-start), -50%); transform-origin: center; transform-style: preserve-3d; }
-.approach-eye--return { opacity: 0; }
-.approach-eye__face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
-.approach-eye__technology { transform: rotateY(180deg); opacity: 0; }
-/* Seen edge-on halfway through the flip, the coin shows its polished rim. */
-.approach-eye__rim { position: absolute; inset: 9% calc(50% - 15px); border-radius: 50%; background: linear-gradient(#1b1d22, #f7f8fa 16%, #6d727b 34%, #e9ebef 52%, #24262c 70%, #b9bdc5 88%, #17181c); transform: rotateY(90deg); opacity: 0; }
-/* The film frame is drawn at the scale of the two pieces, then settles into the logo. */
-.approach-film { position: absolute; top: 51%; left: 50%; width: var(--approach-film-width); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); visibility: hidden; }
-.approach-film__canvas { display: block; width: 100%; height: 100%; }
-[data-approach-film='ready'][data-approach-filming] .approach-film { visibility: visible; }
-[data-approach-film='ready'][data-approach-filming] .approach-eye { visibility: hidden; }
-.approach-brand { position: absolute; top: 37%; left: 0; width: 100%; display: grid; place-items: center; color: var(--blue-text); opacity: 0; transform: translateY(-50%); }
-.approach-brand__logo { width: min(34vw, 44svh, 520px); height: auto; }
-[data-approach-enabled] .approach-nav { position: absolute; left: var(--page-gutter); bottom: 32px; display: flex; align-items: center; gap: clamp(24px, 4vw, 64px); border-top: 1px solid var(--line); padding-top: 16px; }
-.approach-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; text-decoration: none; }
-.approach-nav a::before { content: ''; position: absolute; top: -17px; left: 0; width: 100%; height: 2px; background: var(--blue-text); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease-out; }
-.approach-nav a:is([aria-current='step'], :hover, :focus-visible) { color: var(--ink); }
-.approach-nav a[aria-current='step']::before { transform: scaleX(1); }
-[data-approach-moving] :is(.approach-eye, .approach-film) { will-change: transform; }
-[data-approach-enabled] .approach-playback { position: absolute; z-index: 2; top: 112px; right: var(--page-gutter); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); font: 400 12px/1.5 var(--body); font-variant-numeric: tabular-nums; }
-.approach-playback:hover, .approach-playback:focus-visible { color: var(--blue-text); }
-.approach-playback__icon { width: 16px; height: 16px; }
-.approach-playback__play { display: none; }
-.approach-playback__track { position: absolute; right: 0; bottom: 3px; left: 24px; height: 2px; background: var(--line); overflow: clip; }
-.approach-playback__track > span { display: block; width: 100%; height: 100%; background: var(--blue-text); transform-origin: left; }
-[data-approach-autoplay-paused] .approach-playback__pause { display: none; }
-[data-approach-autoplay-paused] .approach-playback__play { display: block; }
-.approach-playback:disabled { color: var(--muted); cursor: default; }
-.approach-playback:disabled :is(.approach-playback__icon, .approach-playback__track) { visibility: hidden; }
+[data-approach-enabled] .approach-metal { display: block; justify-self: center; width: min(100%, 62svh, 680px); aspect-ratio: 1; perspective: 1200px; }
+.approach-metal__body { position: relative; width: 100%; height: 100%; animation: approach-float 7s ease-in-out infinite alternate; transform: rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); transition: transform 500ms var(--motion-ease-out); }
+@keyframes approach-float { from { translate: 0 -1%; } to { translate: 0 1.4%; } }
+.approach-metal__form, .approach-metal__live { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The crash is filmed wider than the forms, so the splash spills over the page. */
+.approach-metal__canvas { position: absolute; top: 50%; left: 50%; height: calc(100% * var(--film-reach, 1)); width: calc(100% * var(--film-reach, 1) * var(--film-ratio, 1)); max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
+.approach-metal__form { opacity: 0; transition: opacity 500ms ease; }
+[data-approach-state='marketing'] .approach-metal__form[data-form='marketing'],
+[data-approach-state='technology'] .approach-metal__form[data-form='technology'],
+[data-approach-state='method'] .approach-metal__form[data-form='method'] { opacity: 1; }
+/* The canvas owns the metal while it moves; the matching still returns once it has settled. */
+.approach-metal__live { opacity: 0; }
+[data-approach-metal='live'][data-approach-morphing] .approach-metal__live { opacity: 1; }
+[data-approach-metal='live'] .approach-metal__form { transition: none; }
+[data-approach-metal='live'][data-approach-morphing] .approach-metal__form { opacity: 0; }
 
-@media (max-width: 1000px) {
-  .approach-services { gap: 24px; }
-  .approach-services .service-disclosure summary { font-size: 14px; }
-}
+/* All three texts share one cell, so changing form never moves the page. */
+[data-approach-enabled] .approach-panels { display: grid; }
+[data-approach-enabled] .approach-panel { grid-area: 1 / 1; display: block; align-self: center; padding: 0; visibility: hidden; opacity: 0; translate: 0 14px; transition: opacity 260ms ease, translate 260ms ease, visibility 0s 260ms; }
+[data-approach-state='marketing'] #enfoque-marketing,
+[data-approach-state='technology'] #enfoque-tecnologia,
+[data-approach-state='method'] #enfoque-metodo { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 600ms ease 420ms, translate 800ms var(--motion-ease-out) 420ms, visibility 0s 420ms; }
+
+/* LPM is named once the crash has cleared. */
+[data-approach-metal='live'][data-approach-state='method'] #enfoque-metodo { transition-delay: 2000ms; }
+
+[data-approach-enabled] .approach-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(8px, 2svh, 32px); border-top: 1px solid var(--line); }
+.approach-steps { display: flex; gap: clamp(24px, 4vw, 64px); }
+.approach-steps a { position: relative; display: inline-flex; align-items: center; min-height: 60px; color: var(--muted); font-size: 15px; text-decoration: none; }
+.approach-steps a:is([aria-current], :hover, :focus-visible) { color: var(--ink); }
+.approach-clock { position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: var(--blue-text); transform: scaleX(0); transform-origin: left; }
+/* The line is the timer: full when the visitor is in control, filling while it advances alone. */
+.approach-steps a[aria-current] .approach-clock { transform: scaleX(1); }
+:is([data-approach-playback='running'], [data-approach-playback='waiting']) .approach-steps a[aria-current] .approach-clock { animation: approach-clock 8s linear both; }
+[data-approach-playback='waiting'] .approach-steps a[aria-current] .approach-clock { animation-play-state: paused; }
+@keyframes approach-clock { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-approach-enabled] .approach-playback { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -14px; padding: 0; border: 0; background: transparent; color: var(--muted); }
+.approach-playback:is(:hover, :focus-visible) { color: var(--blue-text); }
+.approach-playback__icon { width: 18px; height: 18px; }
+.approach-playback__play { display: none; }
+[data-approach-playback='paused'] .approach-playback__pause { display: none; }
+[data-approach-playback='paused'] .approach-playback__play { display: block; }
+
 @media (max-width: 700px) {
-  .approach-head { padding-top: 32px; }
-  .approach-head > p { display: none; }
-  .approach-panel { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-block: 40px 56px; }
-  .approach-panel--technology .approach-static-art, .approach-panel--technology .approach-copy { grid-column: auto; grid-row: auto; }
-  .approach-static-art img { width: min(76vw, 380px); }
+  .approach-stage { padding-block: 0 24px; }
+  .approach-panel { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+  .approach-static-art img { width: min(72vw, 340px); }
+  [data-approach-enabled] .approach-stage { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  [data-approach-enabled] .approach-metal { width: min(76vw, calc(var(--scene-height, 100svh) * .35), 340px); }
+  [data-approach-enabled] .approach-panel { align-self: start; }
   .approach-copy h3 { font-size: clamp(36px, 9vw, 56px); }
   .approach-copy p { margin-top: 20px; font-size: 17px; }
-  .approach-service-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 14px; margin-top: 16px; }
-  .approach-services { grid-template-columns: 1fr; gap: 0; padding-bottom: 24px; }
-  .approach-services .service-disclosure summary { font-size: 16px; }
-  .approach-services .service-disclosure { padding-bottom: 16px; }
-  [data-approach-enabled] .approach-head { top: 80px; padding-top: 20px; }
-  [data-approach-enabled] .approach-playback { top: clamp(88px, calc(var(--scene-height, 100svh) - 712px), 96px); }
-  :is(.approach-eye, .approach-film) { top: var(--approach-art-center, 32%); }
-  [data-approach-enabled] .approach-copy,
-  [data-approach-enabled] .approach-panel--technology .approach-copy,
-  [data-approach-enabled] .approach-panel--method .approach-copy { top: var(--approach-copy-top, 50%); left: var(--page-gutter); width: calc(100% - var(--page-gutter) * 2); transform: none; text-align: left; }
-  [data-approach-enabled] .approach-panel--method .approach-copy p,
-  [data-approach-enabled] .approach-panel--method .approach-service-list { margin-inline: 0; }
-  [data-approach-enabled] .approach-panel--method .approach-service-list { justify-content: start; }
-  [data-approach-enabled] .approach-panel--method h3 { font-size: clamp(36px, 9vw, 56px); }
-  .approach-brand { top: var(--approach-art-center, 32%); }
-  .approach-brand__logo { width: var(--approach-eye-width, min(66vw, 320px)); }
-  [data-approach-enabled] .approach-nav { bottom: max(clamp(80px, calc(var(--scene-height, 100svh) - 720px), 88px), env(safe-area-inset-bottom)); gap: 12px; justify-content: space-between; }
-  .approach-nav a { font-size: 14px; }
+  .approach-service-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 16px; }
+  [data-approach-enabled] .approach-nav { margin-top: 12px; gap: 8px; }
+  .approach-steps { flex: 1; justify-content: space-between; gap: 12px; }
+  .approach-steps a { font-size: 14px; }
 }
-@media (min-width: 701px) and (max-height: 850px) {
-  .approach-brand { top: 33%; }
-  [data-approach-enabled] .approach-panel--method .approach-copy { top: 65%; }
-  [data-approach-enabled] .approach-panel--method h3 { font-size: 40px; }
-  .approach-brand__logo { width: min(28vw, 36svh); }
-  .approach-copy h3 { font-size: clamp(40px, 4.5vw, 64px); }
-  .approach-copy p { font-size: 17px; margin-top: 16px; }
-  .approach-service-list { margin-top: 16px; font-size: 12px; gap: 4px 14px; }
-}
-@media (prefers-reduced-motion: reduce) { .approach-nav a::before { transition: none; } }
