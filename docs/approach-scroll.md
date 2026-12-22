@@ -1,5 +1,22 @@
 # Enfoque: marketing → tecnología → LPM
 
+## Chrome collision, 2026-12-22
+
+The flat eyes are now two chrome pieces that collide, turn into liquid metal and let LPM break through. This supersedes the visual sequence below; the native scroll, idle playback, local links and static fallbacks are unchanged.
+
+- 0–19%: marketing piece (Aa) with its copy. 19–47%: it flips like a coin across the stage; its other face is the technology piece. An edge-on rim keeps the coin visible halfway.
+- 56–67%: technology copy leaves, marketing returns and both pieces take the positions of the film's first frame.
+- 67–90.5%: the film replaces the pieces: impact, liquid metal, LPM breaking out, settling at the size and position of the still logo.
+- 90.5–100%: the still chrome logo covers the last frame, with “Nuestro método”.
+
+The track is 3.5 viewport heights. Automatic playback takes 4.4 seconds over the collision and links that cross it take 3.
+
+**Assets.** `public/approach/` holds the two pieces, the still logo and 58 transparent WebP frames at 1280px (2.6 MB) and 800px (1.5 MB, up to 700px wide). The logo geometry was extruded from `public/brand/lpm-logo.svg` with Three.js, then finished in Higgsfield; the film is Seedance 2.6 with fixed first and last frames (job `ade6b927-abad-4125-b48e-1c1b0e532c32`, stills `0538584d-28c3-44f2-a6cc-203423045c00` and `b8c4802d-958f-4e9e-b4d6-06f57ab3113d`). Higgsfield's video background remover dropped the letters, so frames were cut with a colour key and registered to the still logo (scale 1.0147 × 1.0289). `src/lib/approach-film.ts` records that layout: update it if the film is replaced.
+
+**Code.** `src/scripts/approach.ts` owns the timeline and emits `lpm:approach-film` with a 0–1 position. `src/components/ChromeCollision.ts` (React) loads the frames and paints the canvas. `src/scripts/approach-film.ts` mounts it from the bundle, because the CSP rejects Astro's inline island loader; the component avoids JSX because the CSP also rejects Vite's inline refresh preamble in development.
+
+**Fallbacks.** Until all frames load, or if one fails, the CSS pieces meet and fade into the still logo. Reduced motion, forced colours and data saver never download React or the film. Static articles show the same three chrome images.
+
 ## Smooth motion and idle playback, 2026-11-16
 
 The latest refinement keeps the same eye sequence and adds a 480ms eased catch-up to scroll progress. Text leaves and enters with opacity and a short vertical movement instead of rectangular article masks. The eye remains transparent CSS geometry with its contents clipped to its own rounded contour; the final logo is the original SVG. No raster rectangle or blurred image background is introduced. The convergence, compression and logo arrival now have gentler easing and more room to settle. These changes supersede the older masking and transition timing below.

@@ -25,11 +25,11 @@ for (const viewport of [{ width: 1920, height: 933 }, { width: 390, height: 844 
     const assertInitialScene = async () => {
       await expect(root).toHaveAttribute('data-approach-progress', '0.0000');
       await expect(page.locator('#enfoque-marketing')).toHaveCSS('opacity', '1');
-      for (const selector of ['#enfoque-tecnologia', '#enfoque-metodo', '[data-approach-brand]', '[data-approach-return]', '[data-approach-eye] .approach-eye__code']) {
+      for (const selector of ['#enfoque-tecnologia', '#enfoque-metodo', '[data-approach-brand]', '[data-approach-return]', '[data-approach-eye] .approach-eye__technology']) {
         await expect(page.locator(selector)).toHaveCSS('opacity', '0');
       }
-      await expect(page.locator('[data-approach-eye] .approach-eye__fill')).toHaveCSS('opacity', '1');
-      await expect(page.locator('[data-approach-eye] .approach-eye__letters')).toHaveCSS('opacity', '1');
+      await expect(page.locator('[data-approach-eye] .approach-eye__marketing')).toHaveCSS('opacity', '1');
+      await expect(page.locator('[data-approach-film-stage]')).toBeHidden();
     };
     for (const progress of [.6, .8, 1]) {
       await page.evaluate(progress => {
@@ -64,27 +64,41 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     const brand = page.locator('[data-approach-brand]');
     await seek(page, .1);
     await expect(root).toHaveAttribute('data-approach-state', 'marketing');
-    await expect(eye.locator('.approach-eye__fill')).toHaveCSS('opacity', '1');
-    await expect(eye.locator('.approach-eye__letters')).toHaveCSS('opacity', '1');
+    await expect(eye.locator('.approach-eye__marketing')).toHaveCSS('opacity', '1');
     await expect(brand).toHaveCSS('opacity', '0');
     const marketingPose = await eye.getAttribute('style');
     const left = (await eye.boundingBox())!.x;
     await seek(page, .55);
     await expect(root).toHaveAttribute('data-approach-state', 'technology');
-    await expect(eye.locator('.approach-eye__fill')).toHaveCSS('opacity', '0');
-    await expect(eye.locator('.approach-eye__code')).toHaveCSS('opacity', '1');
+    await expect(eye.locator('.approach-eye__marketing')).toHaveCSS('opacity', '0');
+    await expect(eye.locator('.approach-eye__technology')).toHaveCSS('opacity', '1');
     expect((await eye.boundingBox())!.x).toBeGreaterThan(left);
-    await seek(page, .8);
+    await seek(page, .66);
     await expect(page.locator('[data-approach-return]')).toHaveCSS('opacity', '1');
+    await expect(root).toHaveAttribute('data-approach-film', 'ready', { timeout: 15_000 });
+    const film = page.locator('[data-approach-film-stage] canvas');
+    await expect(film).toBeHidden();
+    await seek(page, .8);
+    await expect(film).toBeVisible();
+    await expect(eye).toBeHidden();
+    const frame = Number(await film.getAttribute('data-frame'));
+    expect(frame).toBeGreaterThan(20);
+    expect(await film.evaluate((canvas: HTMLCanvasElement) => {
+      const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+      return { corner: data[3], centre: data[(canvas.height / 2 * canvas.width + canvas.width / 2) * 4 + 3] };
+    })).toEqual({ corner: 0, centre: 255 });
+    await seek(page, .72);
+    expect(Number(await film.getAttribute('data-frame'))).toBeLessThan(frame);
     await seek(page, .95);
     await expect(root).toHaveAttribute('data-approach-state', 'method');
     await expect(eye).toHaveCSS('opacity', '0');
     await expect(brand).toHaveCSS('opacity', '1');
-    await expect(brand.locator('use')).toHaveAttribute('href', '/brand/lpm-logo.svg#lpm');
+    await expect(film).toBeHidden();
+    expect(await brand.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1200);
     await expect(page.locator('.approach-panel--method')).toHaveCSS('opacity', '1');
     await seek(page, .1);
     expect(await eye.getAttribute('style')).toBe(marketingPose);
-    await expect(eye.locator('.approach-eye__fill')).toHaveCSS('opacity', '1');
+    await expect(eye.locator('.approach-eye__marketing')).toHaveCSS('opacity', '1');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
     expect(errors).toEqual([]);
   });
@@ -97,10 +111,10 @@ test('el cambio de tamaño reconstruye la composición sin conservar el estado f
     await page.setViewportSize(viewport);
     await expect.poll(() => page.locator('[data-approach-stage]').evaluate(el => el.clientWidth)).toBe(viewport.width);
     await seek(page, .1);
-    await expect(page.locator('[data-approach-eye] .approach-eye__fill')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-approach-eye] .approach-eye__marketing')).toHaveCSS('opacity', '1');
     await expect(page.locator('[data-approach-brand]')).toHaveCSS('opacity', '0');
     await seek(page, .55);
-    await expect(page.locator('[data-approach-eye] .approach-eye__code')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-approach-eye] .approach-eye__technology')).toHaveCSS('opacity', '1');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
     await seek(page, .95);
     const logo = (await page.locator('[data-approach-brand]').boundingBox())!;
@@ -179,4 +193,24 @@ test('sin JavaScript los tres actos y las capacidades siguen disponibles', async
   await expect(page.locator('#enfoque-marketing .inline-link')).toHaveAttribute('href', /^https:/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await context.close();
+});
+
+test('sin los fotogramas de la película las piezas se encuentran y LPM aparece igual', async ({ page }) => {
+  await page.route('**/approach/film-*/**', route => route.abort());
+  await page.goto('/#soluciones');
+  await seek(page, .74);
+  await expect(page.locator('[data-approach]')).not.toHaveAttribute('data-approach-film');
+  await expect(page.locator('[data-approach-film-stage]')).toBeHidden();
+  await expect(page.locator('[data-approach-eye]')).toBeVisible();
+  await seek(page, .95);
+  await expect(page.locator('[data-approach-brand]')).toHaveCSS('opacity', '1');
+});
+
+test('con movimiento reducido no se descarga la película', async ({ page }) => {
+  const frames: string[] = [];
+  page.on('request', request => { if (request.url().includes('/approach/film-')) frames.push(request.url()); });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#soluciones');
+  await page.waitForTimeout(3_000);
+  expect(frames).toEqual([]);
 });

@@ -6,3 +6,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+
+/approach/*
+  Cache-Control: public, max-age=604800

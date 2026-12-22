@@ -2,7 +2,6 @@
 import { getTranslator } from '../lib/i18n';
 const t = getTranslator(Astro.url.pathname);
 import Icon from './Icon.astro';
-import BrandLogo from './BrandLogo.astro';
 import '../styles/approach.css';
 interface Props {
   capabilities: readonly (readonly [string, readonly string[]])[];
@@ -26,29 +25,28 @@ const methodServices = capabilities.filter(([title]) => title === t("Estrategia"
 
       <div class="approach-art" aria-hidden="true">
         <div class="approach-eye" data-approach-eye>
-          <span class="approach-eye__fill"></span>
-          <span class="approach-eye__outline"></span>
-          <span class="approach-eye__letters">Aa</span>
-          <span class="approach-eye__code"><Icon name="code" /></span>
+          <img class="approach-eye__face approach-eye__marketing" src="/approach/piece-marketing.webp" width="720" height="540" alt="" decoding="async" />
+          <span class="approach-eye__rim"></span>
+          <img class="approach-eye__face approach-eye__technology" src="/approach/piece-technology.webp" width="720" height="540" alt="" decoding="async" />
         </div>
         <div class="approach-eye approach-eye--return" data-approach-return>
-          <span class="approach-eye__fill"></span>
-          <span class="approach-eye__letters">Aa</span>
+          <img class="approach-eye__face" src="/approach/piece-marketing.webp" width="720" height="540" alt="" decoding="async" />
         </div>
-        <div class="approach-brand" data-approach-brand><BrandLogo variant="compact" /></div>
+        <div class="approach-film" data-approach-film-stage></div>
+        <div class="approach-brand" data-approach-brand><img class="approach-brand__logo" src="/approach/lpm-chrome.webp" width="1060" height="700" alt="" decoding="async" /></div>
       </div>
 
       <div class="approach-panels wrap">
         <article class="approach-panel approach-panel--marketing" id="enfoque-marketing" data-approach-panel>
-          <div class="approach-static-art" aria-hidden="true"><span class="communication-eye"><span>Aa</span></span></div>
+          <div class="approach-static-art" aria-hidden="true"><img src="/approach/piece-marketing.webp" width="720" height="540" alt="" loading="lazy" decoding="async" /></div>
           <div class="approach-copy"><h3>{t("Comunicación")}<br />{t("y marketing")}</h3><p>{t("Una presencia que te representa.")}<br />{t("Campañas que generan consultas.")}</p><ul class="approach-service-list">{marketingServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href={whatsappHref}>{t("Mejorar mi presencia")} <Icon /></a></div>
         </article>
         <article class="approach-panel approach-panel--technology" id="enfoque-tecnologia" data-approach-panel>
-          <div class="approach-static-art" aria-hidden="true"><span class="technology-eye"><Icon name="code" /></span></div>
+          <div class="approach-static-art" aria-hidden="true"><img src="/approach/piece-technology.webp" width="720" height="540" alt="" loading="lazy" decoding="async" /></div>
           <div class="approach-copy"><h3>{t("Tecnología")}</h3><p>{t("Webs y herramientas que hacen más simple tu día a día.")}</p><ul class="approach-service-list">{technologyServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href={whatsappHref}>{t("Ordenar mi operación")} <Icon /></a></div>
         </article>
         <article class="approach-panel approach-panel--method" id="enfoque-metodo" data-approach-panel>
-          <div class="approach-static-art" aria-hidden="true"><BrandLogo variant="compact" /></div>
+          <div class="approach-static-art" aria-hidden="true"><img src="/approach/lpm-chrome.webp" width="1060" height="700" alt="" loading="lazy" decoding="async" /></div>
           <div class="approach-copy"><h3>{t("Nuestro método")}</h3><p>{t("Del primer clic al seguimiento.")}<br />{t("Las piezas, trabajando juntas.")}</p><ul class="approach-service-list">{methodServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href="#sistema">{t("Explorar el sistema")} <Icon name="right" /></a></div>
         </article>
       </div>
@@ -72,4 +70,4 @@ const methodServices = capabilities.filter(([title]) => title === t("Estrategia"
     </div>
   </section>
 </section>
-<script>import '../scripts/approach';</script>
+<script>import '../scripts/approach'; import '../scripts/approach-film';</script>

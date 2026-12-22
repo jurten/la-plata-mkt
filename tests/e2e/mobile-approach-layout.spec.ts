@@ -18,7 +18,7 @@ for (const route of ['/', '/en/']) {
         await expect.poll(() => root.getAttribute('data-approach-progress').then(Number)).toBeCloseTo(progress, 2);
         const copy = (await root.locator('.approach-copy').nth(index).boundingBox())!;
         const nav = (await root.locator('.approach-nav').boundingBox())!;
-        const art = (await root.locator(index === 2 ? '.approach-brand .brand-logo__symbol' : '[data-approach-eye]').boundingBox())!;
+        const art = (await root.locator(index === 2 ? '.approach-brand__logo' : '[data-approach-eye]').boundingBox())!;
         const playback = (await root.locator('.approach-playback').boundingBox())!;
         expect(art.y).toBeGreaterThanOrEqual(playback.y + playback.height + 12);
         expect(art.y + art.height + 20).toBeLessThanOrEqual(copy.y);

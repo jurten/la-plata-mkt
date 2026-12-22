@@ -1,5 +1,6 @@
 import { getTranslator } from '../lib/i18n';
 import { sceneHeight } from './scene-height';
+import { FILM_END, FILM_EVENT, FILM_START, LOGO_WIDTH, PIECE_OFFSET, PIECE_WIDTH } from '../lib/approach-film';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -15,7 +16,8 @@ function enhanceApproach(root: HTMLElement) {
   const eye = root.querySelector<HTMLElement>('[data-approach-eye]')!;
   const returningEye = root.querySelector<HTMLElement>('[data-approach-return]')!;
   const brand = root.querySelector<HTMLElement>('[data-approach-brand]')!;
-  const brandMark = brand.querySelector<HTMLElement>('.brand-logo')!;
+  const brandMark = brand.querySelector<HTMLElement>('.approach-brand__logo')!;
+  const film = root.querySelector<HTMLElement>('[data-approach-film-stage]')!;
   const panels = [...root.querySelectorAll<HTMLElement>('[data-approach-panel]')];
   const steps = [...root.querySelectorAll<HTMLAnchorElement>('[data-approach-step]')];
   const playback = root.querySelector<HTMLButtonElement>('[data-approach-playback-toggle]')!;
@@ -41,7 +43,9 @@ function enhanceApproach(root: HTMLElement) {
       let distance = 0;
       let width = 0;
       let eyeWidth = 0;
+      let filmWidth = 0;
       let current = -1;
+      let filmPosition = -1;
       let frame = 0;
       let arrivalFrame = 0;
       let alive = true;
@@ -56,8 +60,8 @@ function enhanceApproach(root: HTMLElement) {
       function measure() {
         width = stage.clientWidth;
         const height = stage.clientHeight;
-        distance = Math.round(height * 3);
-        eyeWidth = Math.min(width * .34, height * .64, 520);
+        distance = Math.round(height * 3.5);
+        eyeWidth = Math.min(width * .42, height * .72, 660);
         if (mobile()) {
           // Reserve actual reading/control space first. Percentage-based copy
           // centring let long panels collide with the art or the scene index.
@@ -67,10 +71,13 @@ function enhanceApproach(root: HTMLElement) {
           const gap = 28;
           const copyTop = navTop - gap - copyHeight;
           const artHeight = Math.max(0, copyTop - gap - artTop);
-          eyeWidth = Math.min(width * .54, artHeight / .87, 280);
+          eyeWidth = Math.min(width * .7, artHeight / .75, 340);
           root.style.setProperty('--approach-art-center', `${artTop + artHeight / 2}px`);
           root.style.setProperty('--approach-copy-top', `${copyTop}px`);
         }
+        // The film always keeps both pieces inside the stage at its first frame.
+        filmWidth = Math.min(eyeWidth / PIECE_WIDTH, width * 1.06);
+        root.style.setProperty('--approach-film-width', `${filmWidth}px`);
         root.style.setProperty('--approach-eye-width', `${eyeWidth}px`);
         root.style.setProperty('--approach-eye-start', `${width * (mobile() ? .46 : .265) - eyeWidth / 2}px`);
         root.style.setProperty('--approach-distance', `${distance}px`);
@@ -85,46 +92,51 @@ function enhanceApproach(root: HTMLElement) {
       const left = () => width * (mobile() ? .46 : .265) - eyeWidth / 2;
       const right = () => width * (mobile() ? .54 : .735) - eyeWidth / 2;
       const center = () => (width - eyeWidth) / 2;
-      const fill = eye.querySelector<HTMLElement>('.approach-eye__fill')!;
-      const outline = eye.querySelector<HTMLElement>('.approach-eye__outline')!;
-      const letters = eye.querySelector<HTMLElement>('.approach-eye__letters')!;
-      const code = eye.querySelector<HTMLElement>('.approach-eye__code')!;
-      const returnLetters = returningEye.querySelector<HTMLElement>('.approach-eye__letters')!;
+      // Where each piece sits in the first frame of the film.
+      const filmOffset = () => filmWidth * PIECE_OFFSET;
+      const filmLeft = () => center() - filmOffset();
+      const filmRight = () => center() + filmOffset();
+      const filmScale = () => filmWidth * PIECE_WIDTH / eyeWidth;
+      const logoScale = () => brandMark.offsetWidth / (filmWidth * LOGO_WIDTH);
+      const liquidScale = () => mobile() ? 1.5 : 1;
+      const liquidDrop = () => mobile() ? stage.clientHeight * .47 - film.offsetTop : 0;
+      // The brand sits higher than the pieces, to leave room for the copy.
+      const logoRise = () => brand.offsetTop - film.offsetTop;
+      const marketing = eye.querySelector<HTMLElement>('.approach-eye__marketing')!;
+      const rim = eye.querySelector<HTMLElement>('.approach-eye__rim')!;
+      const technology = eye.querySelector<HTMLElement>('.approach-eye__technology')!;
       const timeline = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
       timeline
-        .set(eye, { x: left, y: 0, yPercent: -50, scale: 1, rotation: -12, borderRadius: '78% 18% 78% 18%', opacity: 1 })
-        .set([fill, letters], { opacity: 1 })
-        .set([letters, code], { rotation: 12 })
-        .set([outline, code, panels[1], panels[2], returningEye, brand], { opacity: 0 })
-        .set(returningEye, { x: left, y: 0, yPercent: -50, scale: .65, rotation: -12, borderRadius: '78% 18% 78% 18%' })
-        .set(returnLetters, { rotation: 12, opacity: 1 })
-        .set(brandMark, { scale: .82 })
+        .set(eye, { x: left, y: 0, yPercent: -50, scale: 1, rotationY: 0, transformPerspective: 1400, opacity: 1 })
+        .set(marketing, { opacity: 1 })
+        .set(technology, { rotationY: 180 })
+        .set([technology, rim, panels[1], panels[2], returningEye, brand], { opacity: 0 })
+        .set(returningEye, { x: () => left() - width * .06, y: 0, yPercent: -50, scale: .9 })
+        .set(film, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1 })
         .set(panels[0], { opacity: 1, y: 0 })
         .set([panels[1], panels[2]], { y: 18 })
-        // Hold marketing, then sweep the eye across the whole composition.
+        // Hold marketing, then flip the coin across the whole composition.
         .to(panels[0], { y: -18, opacity: 0, duration: .11, ease: 'power2.inOut' }, .19)
-        .to(eye, { x: right, rotation: 12, duration: .28, ease: 'power2.inOut' }, .19)
-        .to(eye, { borderRadius: '50% 50% 50% 50%', duration: .14, ease: 'sine.inOut' }, .19)
-        .to(eye, { borderRadius: '78% 18% 78% 18%', duration: .14, ease: 'sine.inOut' }, .33)
-        .to(fill, { opacity: 0, duration: .14, ease: 'sine.inOut' }, .25)
-        .to(outline, { opacity: 1, duration: .14, ease: 'sine.inOut' }, .25)
-        .to(letters, { opacity: 0, rotation: -12, duration: .10, ease: 'power2.inOut' }, .24)
-        .to(code, { opacity: 1, rotation: -12, duration: .10, ease: 'power2.out' }, .34)
+        .to(eye, { x: right, duration: .28, ease: 'power2.inOut' }, .19)
+        .to(eye, { rotationY: 180, duration: .24, ease: 'power1.inOut' }, .21)
+        .set(marketing, { opacity: 0 }, .33)
+        .set(technology, { opacity: 1 }, .33)
+        .set(rim, { opacity: 1 }, .312)
+        .set(rim, { opacity: 0 }, .348)
         .to(panels[1], { opacity: 1, y: 0, duration: .12, ease: 'power2.out' }, .35)
-        // Give technology room to read before its counterpart returns.
-        .to(panels[1], { opacity: 0, y: -18, duration: .10, ease: 'power2.inOut' }, .64)
-        .to(returningEye, { opacity: 1, duration: .10, ease: 'sine.inOut' }, .65)
-        .to(eye, { scale: .76, duration: .12, ease: 'power2.inOut' }, .65)
-        .fromTo(returningEye, { scale: .65 }, { scale: .76, duration: .12, ease: 'power2.inOut' }, .65)
-        .to(eye, { x: center, y: () => mobile() ? 0 : -stage.clientHeight * (stage.clientHeight <= 850 ? .17 : .10), rotation: 0, duration: .13, ease: 'power2.inOut' }, .71)
-        .to(returningEye, { x: center, y: () => mobile() ? 0 : -stage.clientHeight * (stage.clientHeight <= 850 ? .17 : .10), rotation: 0, duration: .13, ease: 'power2.inOut' }, .71)
-        .to([code, returnLetters], { opacity: 0, duration: .055, ease: 'sine.inOut' }, .80)
-        // Contact compresses the two contours; the official mark is revealed intact.
-        .to([eye, returningEye], { scaleX: .46, scaleY: .78, duration: .04, ease: 'sine.inOut' }, .84)
-        .to([eye, returningEye], { opacity: 0, duration: .05, ease: 'power2.inOut' }, .86)
-        .to([eye, returningEye], { scale: .2, duration: .03, ease: 'power2.inOut' }, .88)
-        .to(brand, { opacity: 1, duration: .05, ease: 'power3.out' }, .89)
-        .to(brandMark, { scale: 1, duration: .05, ease: 'power3.out' }, .89)
+        // Marketing returns, and both pieces take their marks for the film.
+        .to(panels[1], { opacity: 0, y: -18, duration: .055, ease: 'power2.inOut' }, .56)
+        .to(returningEye, { opacity: 1, duration: .045, ease: 'sine.out' }, .605)
+        .to(returningEye, { x: filmLeft, scale: filmScale, duration: .08, ease: 'power2.inOut' }, .585)
+        .to(eye, { x: filmRight, scale: filmScale, duration: .08, ease: 'power2.inOut' }, .585)
+        // Without the film (still loading or unavailable) the pieces meet on their own.
+        .to([eye, returningEye], { x: center, duration: .12, ease: 'power2.in' }, FILM_START)
+        .to([eye, returningEye], { opacity: 0, scale: .3, duration: .05, ease: 'power2.in' }, FILM_START + .12)
+        // Phones start small to fit both pieces; the liquid then takes the space the copy left.
+        .to(film, { y: liquidDrop, scale: liquidScale, duration: .07, ease: 'power2.inOut' }, .735)
+        // LPM breaks out at full size and settles exactly over the still logo.
+        .to(film, { y: logoRise, scale: logoScale, duration: .085, ease: 'power2.inOut' }, FILM_END - .085)
+        .to(brand, { opacity: 1, duration: .02 }, FILM_END)
         .to(panels[2], { opacity: 1, y: 0, duration: .07, ease: 'power2.out' }, .87)
         .to({}, { duration: .05 }, .95);
 
@@ -133,7 +145,15 @@ function enhanceApproach(root: HTMLElement) {
         root.dataset.approachProgress = progress.toFixed(4);
         const next = progress < .35 ? 0 : progress < .85 ? 1 : 2;
         root.dataset.approachState = ['marketing', 'technology', 'method'][next];
-        root.toggleAttribute('data-approach-moving', (progress > .19 && progress < .47) || (progress > .64 && progress < .94));
+        root.toggleAttribute('data-approach-moving', (progress > .19 && progress < .47) || (progress > .58 && progress < .94));
+        // The still logo is fully opaque before the film underneath is released.
+        root.toggleAttribute('data-approach-filming', progress >= FILM_START && progress < FILM_END + .03);
+        const position = Math.min(1, Math.max(0, (progress - FILM_START) / (FILM_END - FILM_START)));
+        if (position !== filmPosition) {
+          filmPosition = position;
+          root.dataset.approachFilmPosition = position.toFixed(4);
+          root.dispatchEvent(new CustomEvent<number>(FILM_EVENT, { detail: position }));
+        }
         if (current !== next) {
           current = next;
           panels.forEach((panel, index) => { panel.inert = index !== next; });
@@ -197,7 +217,7 @@ function enhanceApproach(root: HTMLElement) {
           },
           onComplete: () => {
             countdown = undefined;
-            if (canAutoplay()) travelTo(targetProgress < .525 ? stops[1] : stops[2], 2.8, true);
+            if (canAutoplay()) travelTo(targetProgress < .525 ? stops[1] : stops[2], targetProgress < .525 ? 2.8 : 4.4, true);
             else armCountdown();
           },
         });
@@ -249,7 +269,8 @@ function enhanceApproach(root: HTMLElement) {
         event.stopPropagation();
         const index = steps.indexOf(link);
         if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-        travelTo(stops[index], 1.6);
+        // Give the collision time to read when the link crosses it.
+        travelTo(stops[index], (index === 2) !== (targetProgress > FILM_END) ? 3 : 1.6);
       };
       stage.addEventListener('click', navigate);
       playback.addEventListener('click', togglePlayback);
@@ -353,16 +374,17 @@ function enhanceApproach(root: HTMLElement) {
         // GSAP invalidation during resize can retain intermediate inline styles
         // as its revert baseline. These elements belong exclusively to this
         // controller: restore the original readable HTML on every teardown.
-        for (const element of [eye, returningEye, fill, outline, letters, code, returnLetters, brand, brandMark, ...panels, ...copy, countdownBar]) {
+        for (const element of [eye, returningEye, marketing, technology, rim, film, brand, brandMark, ...panels, ...copy, countdownBar]) {
           element.removeAttribute('style');
         }
         root.style.removeProperty('--approach-eye-width');
         root.style.removeProperty('--approach-eye-start');
+        root.style.removeProperty('--approach-film-width');
         root.style.removeProperty('--approach-art-center');
         root.style.removeProperty('--approach-copy-top');
         root.style.removeProperty('--approach-distance');
         playback.disabled = false;
-        for (const key of ['approachEnabled', 'approachProgress', 'approachState', 'approachStart', 'approachEnd', 'approachMoving', 'approachPlayback', 'approachAutoplayPaused']) delete root.dataset[key];
+        for (const key of ['approachEnabled', 'approachProgress', 'approachState', 'approachStart', 'approachEnd', 'approachMoving', 'approachFilming', 'approachFilmPosition', 'approachPlayback', 'approachAutoplayPaused']) delete root.dataset[key];
       };
     });
   }
