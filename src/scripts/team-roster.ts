@@ -136,7 +136,7 @@ export function initTeamRosters() {
       band.lead=Math.abs(shift)>.5?(shift>0?1:-1):from==='bottom'?-1:1;
       band.toTop=top; band.toBottom=bottom; band.index=index;
       mark(); root.dataset.teamFlowState='active';
-      if (announce && status) status.textContent=`${row.choice.querySelector('[data-team-current-name]')?.textContent}, ${row.choice.querySelector('[data-team-current-role]')?.textContent}`;
+      if (announce) announceRow(index);
       if (reduced.matches) { band.top=top;band.bottom=bottom;band.vTop=band.vBottom=0;paint(); }
       else kick();
     };
@@ -154,15 +154,29 @@ export function initTeamRosters() {
         return;
       }
       scrollDriven = true;
-      // Keep the rounded 0% and 100% positions completely still.
-      if (scrollProgress <= .005 || scrollProgress >= .995) { reset(); return; }
       syncVisibility();
       if (!available()) { reset(); return; }
       const y = scrollProgress * list.offsetHeight;
-      const index = rows.findIndex(row => y >= row.top && y < row.top + row.height);
+      // The ends keep the first and last person selected: links land at exactly 0%.
+      const found = rows.findIndex(row => y < row.top + row.height);
+      const index = found < 0 ? rows.length - 1 : found;
       cursor.y = y;
       if (index >= 0 && index !== band.index) goTo(index, 'center');
       else kick();
+    };
+    const announceRow = (index: number) => {
+      const choice = rows[index].choice;
+      if (status) status.textContent=`${choice.querySelector('[data-team-current-name]')?.textContent}, ${choice.querySelector('[data-team-current-role]')?.textContent}`;
+    };
+    // Scroll owns the selection here, so choosing a person moves the scroll to them.
+    const seek = (index: number) => {
+      syncVisibility();
+      const row = rows[index];
+      if (!available() || !list.offsetHeight) return;
+      window.dispatchEvent(new CustomEvent('lpm:team-seek', {
+        detail: { target: root, progress: (row.top + row.height / 2) / list.offsetHeight },
+      }));
+      announceRow(index);
     };
     const measure = () => {
       reset();
@@ -193,16 +207,17 @@ export function initTeamRosters() {
       syncScrollSelection();
     };
     rows.forEach((row,index) => {
-      row.choice.addEventListener('click',event=>{if(forced.matches)return;event.preventDefault();if(scrollDriven){syncScrollSelection();return;}cursor.y=null;goTo(index,'center',true);},{signal});
+      row.choice.addEventListener('click',event=>{if(forced.matches)return;event.preventDefault();if(scrollDriven){seek(index);return;}cursor.y=null;goTo(index,'center',true);},{signal});
       row.choice.addEventListener('focus',()=>{
         if(locked()){row.choice.blur();return;}
-        if(scrollDriven){syncScrollSelection();return;}
+        // Pointer focus waits for the click, so a touch that becomes a scroll never jumps.
+        if(scrollDriven){if(row.choice.matches(':focus-visible'))seek(index);return;}
         cursor.y=null;goTo(index,'top',true);
       },{signal});
       row.choice.addEventListener('blur',event=>{if(!scrollDriven&&!list.contains(event.relatedTarget as Node))release('bottom');},{signal});
       row.choice.addEventListener('keydown',event=>{
         if(locked()||forced.matches)return;
-        if(event.key===' '){event.preventDefault();goTo(index,'center',true);}
+        if(event.key===' '){event.preventDefault();if(scrollDriven)seek(index);else goTo(index,'center',true);}
         else if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Home','End'].includes(event.key)){
           event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?rows.length-1:clamp(index+(['ArrowDown','ArrowRight'].includes(event.key)?1:-1),0,rows.length-1);
           rows[next].choice.focus({preventScroll:true});

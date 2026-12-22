@@ -25,6 +25,19 @@ async function initializePortfolio() {
     window.dispatchEvent(new CustomEvent('lpm:team-scroll', { detail: { container: aboutContent, progress } }));
   };
 
+  // Inside the hold the section is pinned, so an instant move only shifts the band.
+  const listenForTeamSeek = (trigger: ScrollTrigger) => {
+    const seek = (event: Event) => {
+      const { target, progress } = (event as CustomEvent<{ target: HTMLElement; progress: number }>).detail;
+      if (!aboutContent.contains(target)) return;
+      const pinned = scrollY >= trigger.start - 1 && scrollY <= trigger.end + 1;
+      window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * progress, behavior: pinned ? 'instant' : 'smooth' });
+      if (pinned) ScrollTrigger.update();
+    };
+    window.addEventListener('lpm:team-seek', seek);
+    return () => window.removeEventListener('lpm:team-seek', seek);
+  };
+
   media.add('(min-width: 1251px) and (hover: hover) and (pointer: fine) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)', () => {
     root.dataset.enhanced = 'true';
     let aboutLocked: boolean | undefined;
@@ -92,6 +105,7 @@ async function initializePortfolio() {
       onUpdate: self => renderHold(self.progress),
     });
     renderHold(holdTrigger.progress);
+    const stopTeamSeek = listenForTeamSeek(holdTrigger);
     const resolveAnchor = (event: Event) => {
       const detail = (event as CustomEvent<{ target: HTMLElement; top?: number }>).detail;
       if (detail.target === section) detail.top = start;
@@ -145,6 +159,7 @@ async function initializePortfolio() {
       window.removeEventListener('load', initialArrival);
       trigger.kill();
       holdTrigger.kill();
+      stopTeamSeek();
       aboutContent.style.removeProperty('--team-scroll-progress');
       publishTeamProgress(null);
       window.removeEventListener('lpm:resolve-anchor', resolveAnchor);
@@ -258,8 +273,10 @@ async function initializePortfolio() {
       onUpdate: self => render(self.progress),
     });
     render(trigger.progress);
+    const stopTeamSeek = listenForTeamSeek(trigger);
     return () => {
       trigger.kill();
+      stopTeamSeek();
       root.removeAttribute('data-team-scroll-mobile');
       aboutContent.style.removeProperty('--team-scroll-progress');
       publishTeamProgress(null);
