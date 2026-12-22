@@ -146,7 +146,7 @@ test('el retrato tiene profundidad visible y puede pausarse sin mover texto ni C
   expect(rightView).not.toBe(leftView);
   expect(await heading.boundingBox()).toEqual(headingBox);
   expect(await action.boundingBox()).toEqual(actionBox);
-  await expect(page.locator('.hero-scroll-cue')).toHaveText('Deslizá para descubrir');
+  await expect(page.locator('.hero-scroll-cue')).toHaveAttribute('aria-label', 'Descubrí nuestro enfoque');
   await expect(page.locator('.hero-scroll-cue')).toHaveAttribute('href', '#soluciones');
 
   await expect(page.locator('[data-spatial-controls], [data-spatial-toggle], [data-spatial-orientation]')).toHaveCount(0);
