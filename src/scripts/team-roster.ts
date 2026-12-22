@@ -160,8 +160,10 @@ export function initTeamRosters() {
       // The ends keep the first and last person selected: links land at exactly 0%.
       const found = rows.findIndex(row => y < row.top + row.height);
       const index = found < 0 ? rows.length - 1 : found;
-      cursor.y = y;
-      if (index >= 0 && index !== band.index) goTo(index, 'center');
+      // Rest centered at both ends, so the band never crops the first or last portrait.
+      const first = rows[0], final = rows[rows.length - 1];
+      cursor.y = clamp(y, first.top + first.height / 2, final.top + final.height / 2);
+      if (index !== band.index) goTo(index, 'center');
       else kick();
     };
     const announceRow = (index: number) => {
