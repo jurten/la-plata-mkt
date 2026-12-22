@@ -50,9 +50,15 @@ input, textarea { caret-color: var(--blue-text); }
 .alien-hero .button-text { position: relative; color: #e5edff; }
 .alien-hero .button-text:hover { color: #b7d7ee; }
 .alien-hero .hero-footer { position: relative; z-index: 6; margin-top: auto; display: grid; place-items: center; border-color: rgba(194, 211, 255, .2); color: #c2ceea; padding-block: 18px; }
-.hero-scroll-cue { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; color: inherit; font-size: 13px; text-decoration: none; }
+.hero-scroll-cue { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 4px; color: inherit; animation: hero-cue-in .6s ease-out 1.4s backwards; transition: opacity .5s ease, transform .5s ease, visibility 0s linear 0s; }
 .hero-scroll-cue:hover { color: #fff; }
-.hero-scroll-cue .icon { width: 16px; height: 16px; }
+.hero-scroll-cue.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(4px); transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s; }
+.hero-scroll-cue__chevron { display: block; width: 28px; height: 28px; margin-block: -6px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .7; animation: hero-cue-bounce 2s ease-in-out 2s infinite; }
+.hero-scroll-cue__chevron + .hero-scroll-cue__chevron { opacity: .35; animation-delay: 2.15s; }
+@keyframes hero-cue-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-cue-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll-cue, .hero-scroll-cue__chevron { animation: none; } .hero-scroll-cue { transition: none; } }
+@media (forced-colors: active) { .hero-scroll-cue, .hero-scroll-cue__chevron { animation: none; } .hero-scroll-cue__chevron { opacity: 1; } }
 .model-credit { margin-block: 0; padding-block: 0 28px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .model-credit a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -154,7 +160,6 @@ input, textarea { caret-color: var(--blue-text); }
   .alien-portrait { position: relative; inset: auto; z-index: 0; order: 2; width: 100%; height: clamp(320px, 95vw, 500px); margin-top: 12px; }
   .hero-stage { order: 1; }
   .alien-hero .hero-footer { order: 3; margin-top: 0; }
-  .hero-scroll-cue { font-size: 12px; }
   .alien-pillars .section-head { margin-bottom: 36px; }
   .alien-pillars .pillar { grid-template-columns: 100px minmax(0, 1fr); align-items: start; gap: 24px; padding-block: 28px; }
   .alien-pillars .pillar-art { width: 100px; height: 100px; }
