@@ -155,7 +155,7 @@ function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void)
       warp = new Program(gl, { vertex, fragment: heroWarpFragment, transparent: true, depthTest: false, depthWrite: false, uniforms: {
         uTextTexture: { value: target.texture }, uResolution: { value: resolution }, uPointer: { value: new Float32Array([.5, .5]) }, uPointerActive: { value: 0 },
         uTime: { value: kind * 2.7 }, uWarpStrength: { value: .45 }, uWarpScale: { value: 1 }, uSpeed: { value: .55 },
-        uPointerInfluence: { value: .43 }, uPointerStrength: { value: .42 }, uRefraction: { value: .012 }, uChromatic: { value: .25 },
+        uPointerInfluence: { value: .43 }, uPointerStrength: { value: .42 }, uRefraction: { value: .012 }, uChromatic: { value: .25 }, uLensSplit: { value: 1.65 },
         uRipple: { value: .6 }, uMotion: { value: 0 }, uLens: { value: 0 }, uIntro: { value: 0 }, uReveal: { value: 1 }, uBackdrop: { value: 0 }, uClicks: { value: clicks },
       } });
       if (![sculpture, warp].every(program => gl.getProgramParameter(program.program, gl.LINK_STATUS))) throw Error('Static fallback');

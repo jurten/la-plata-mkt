@@ -47,6 +47,9 @@
 }
 .liquid-glass-label { position: relative; display: inline-flex; align-items: center; gap: inherit; }
 .liquid-glass-label .icon { width: 18px; height: 18px; flex: 0 0 auto; }
+/* Chromatic aberration: warp-text.ts redraws the label on this canvas, same shader as the hero title */
+.liquid-glass-button > canvas { width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgba(5, 10, 30, .35)); }
+.liquid-glass-button[data-warp-label-ready] .liquid-glass-label { opacity: 0; }
 .liquid-glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .liquid-glass-button:hover { transform: scale(1.05); }
@@ -61,4 +64,5 @@
 @media (forced-colors: active) {
   .liquid-glass-button { border: 1px solid LinkText; }
   .liquid-glass-button > [aria-hidden='true'] { display: none; }
+  .liquid-glass-button[data-warp-label-ready] .liquid-glass-label { opacity: 1; }
 }
