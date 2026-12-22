@@ -21,7 +21,7 @@ for (const width of [1440, 390]) {
   });
 }
 
-test('el botón de WhatsApp usa la aberración cromática del título', async ({ page }) => {
+test('el botón de WhatsApp muestra la aberración cromática del título solo al pasar el cursor', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const button = page.locator('.hero .liquid-glass-button');
@@ -30,10 +30,8 @@ test('el botón de WhatsApp usa la aberración cromática del título', async ({
   await expect(button).toHaveAccessibleName('Hablemos por WhatsApp');
   const canvas = button.locator('[data-warp-label-canvas]');
   await expect(canvas).toHaveAttribute('aria-hidden', 'true');
-  // Fringe: some opaque pixels are clearly tinted (red ≠ blue), as in the headline.
-  await button.hover();
-  await page.waitForTimeout(400);
-  await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => new Promise<number>(resolve => requestAnimationFrame(() => {
+  // Fringe: opaque pixels clearly tinted (red ≠ blue), as in the headline.
+  const tinted = () => canvas.evaluate((el: HTMLCanvasElement) => new Promise<number>(resolve => requestAnimationFrame(() => {
     const copy = document.createElement('canvas');
     copy.width = el.width; copy.height = el.height;
     const ctx = copy.getContext('2d')!;
@@ -42,5 +40,12 @@ test('el botón de WhatsApp usa la aberración cromática del título', async ({
     let count = 0;
     for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 60 && Math.abs(data[i] - data[i + 2]) > 40) count++;
     resolve(count);
-  })))).toBeGreaterThan(20);
+  })));
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(800);
+  await expect.poll(tinted).toBeLessThan(5);
+  await button.hover();
+  await expect.poll(tinted).toBeGreaterThan(20);
+  await page.mouse.move(0, 0);
+  await expect.poll(tinted).toBeLessThan(5);
 });

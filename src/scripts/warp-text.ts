@@ -3,7 +3,7 @@ import { Renderer, Program, Mesh, Triangle, Texture } from 'ogl';
 import { vertex, fragment } from './warp-text-shaders';
 
 type Tuning = Record<string, number>;
-interface WarpOptions { source: HTMLElement; ready: string; canvas: string; tuning?: Tuning }
+interface WarpOptions { source: HTMLElement; ready: string; canvas: string; tuning?: Tuning; hoverOnly?: boolean }
 
 // Offset relative to the container's padding box, ignoring CSS transforms
 // (hover scale, scroll exit) so rasterised text always matches layout.
@@ -25,7 +25,7 @@ function loadIcon(svg: SVGSVGElement, color: string) {
  return image.decode().then(() => image, () => null);
 }
 
-function mountWarp(container: HTMLElement, { source, ready: readyAttr, canvas: canvasKey, tuning = {} }: WarpOptions) {
+function mountWarp(container: HTMLElement, { source, ready: readyAttr, canvas: canvasKey, tuning = {}, hoverOnly = false }: WarpOptions) {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const forced = matchMedia('(forced-colors: active)');
  let renderer: Renderer;
@@ -49,6 +49,13 @@ function mountWarp(container: HTMLElement, { source, ready: readyAttr, canvas: c
   uReveal: { value: 1 }, uBackdrop: { value: 0 }, uClicks: { value: clicks },
  };
  for (const [key, value] of Object.entries(tuning)) (uniforms as Record<string, { value: unknown }>)[key].value = value;
+ // hoverOnly: the fringe and drift ease in while hovered or focused and settle
+ // to plain, undistorted text at rest.
+ const hoverKeys = ['uRefraction', 'uChromatic', 'uWarpStrength'] as const;
+ const hoverBase = Object.fromEntries(hoverKeys.map(k => [k, uniforms[k].value])) as Record<typeof hoverKeys[number], number>;
+ let hover = 0, hoverTarget = 0;
+ const applyHover = () => { if (hoverOnly) for (const k of hoverKeys) uniforms[k].value = hoverBase[k] * hover; };
+ applyHover();
  const program = new Program(gl, { vertex, fragment, transparent: true, depthTest: false, depthWrite: false, uniforms });
  const geometry = new Triangle(gl);
  const mesh = new Mesh(gl, { geometry, program });
@@ -111,7 +118,8 @@ function mountWarp(container: HTMLElement, { source, ready: readyAttr, canvas: c
   const follow=1-Math.exp(-dt/(engaged?.13:.47));
   pointer.x+=((engaged?pointer.tx:driftX)-pointer.x)*follow;
   pointer.y+=((engaged?pointer.ty:driftY)-pointer.y)*follow;
-  pointer.active+=((engaged?1:.2)-pointer.active)*(1-Math.exp(-dt/.27));
+  pointer.active+=((engaged?1:hoverOnly?0:.2)-pointer.active)*(1-Math.exp(-dt/.27));
+  hover+=(hoverTarget-hover)*(1-Math.exp(-dt/.18));applyHover();
   uniforms.uPointer.value.set([pointer.x,pointer.y]);
   uniforms.uPointerActive.value=pointer.active;
   uniforms.uTime.value=time;
@@ -126,6 +134,12 @@ function mountWarp(container: HTMLElement, { source, ready: readyAttr, canvas: c
  }
  container.addEventListener('pointermove',e=>{if(reduced.matches)return;const r=container.getBoundingClientRect();pointer.tx=(e.clientX-r.left)/r.width;pointer.ty=1-(e.clientY-r.top)/r.height;pointer.target=1;});
  container.addEventListener('pointerleave',()=>{pointer.target=0;});
+ if (hoverOnly) {
+  container.addEventListener('pointerenter',()=>{hoverTarget=1;});
+  container.addEventListener('pointerleave',()=>{if(!container.matches(':focus-visible'))hoverTarget=0;});
+  container.addEventListener('focus',()=>{if(container.matches(':focus-visible'))hoverTarget=1;});
+  container.addEventListener('blur',()=>{if(!container.matches(':hover'))hoverTarget=0;});
+ }
  container.addEventListener('pointerdown',e=>{if(reduced.matches)return;const r=container.getBoundingClientRect();const c=clicks[slot++%4];c[0]=(e.clientX-r.left)/r.width;c[1]=1-(e.clientY-r.top)/r.height;c[2]=0;c[3]=1;});
  canvas.addEventListener('webglcontextlost',()=>{lost=true;cancelAnimationFrame(frame);container.removeAttribute(readyAttr);canvas.hidden=true;});
  const resize = new ResizeObserver(()=>{void rasterize();});resize.observe(container);
@@ -138,10 +152,10 @@ for (const container of document.querySelectorAll<HTMLElement>('[data-warp-text]
  mountWarp(container, { source: container.querySelector('h1')!, ready: 'data-warp-ready', canvas: 'data-warp-canvas' });
 }
 
-// Small labels (the hero WhatsApp button) need a stronger resting split to read
-// the same fringe at a fraction of the headline size. UV offsets stretch across
-// a wide pill, so the hover lens split and bulge are damped to keep it legible.
+// Small labels (the hero WhatsApp button) need a stronger split to read the
+// same fringe at a fraction of the headline size, and show it on hover only.
+// UV offsets stretch across a wide pill, so the lens split and bulge are damped.
 for (const container of document.querySelectorAll<HTMLElement>('[data-warp-label]')) {
  const source = container.querySelector<HTMLElement>('.liquid-glass-label');
- if (source) mountWarp(container, { source, ready: 'data-warp-label-ready', canvas: 'data-warp-label-canvas', tuning: { uRefraction: .09, uChromatic: .6, uLensSplit: .35, uPointerInfluence: .9, uPointerStrength: .03 } });
+ if (source) mountWarp(container, { source, ready: 'data-warp-label-ready', canvas: 'data-warp-label-canvas', tuning: { uRefraction: .09, uChromatic: .6, uLensSplit: .35, uPointerInfluence: .9, uPointerStrength: .03 }, hoverOnly: true });
 }
