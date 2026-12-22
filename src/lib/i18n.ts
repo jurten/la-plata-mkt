@@ -132,6 +132,7 @@ const english: Record<string, string> = {
   'Repetir transición': 'Replay transition',
   'Nuestro enfoque': 'Our approach',
   'Pausar avance automático': 'Pause autoplay',
+  'Sigue: {label}': 'Next: {label}',
   'Reanudar avance automático': 'Resume autoplay',
   'Comunicación': 'Communication',
   'y marketing': 'and marketing',

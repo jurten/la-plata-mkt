@@ -9,6 +9,8 @@ The section no longer pins or reacts to scroll. It is one normal block: a piece 
 - **Technology → method:** the megaphone flies in from the edge of the page and crashes into the computer. When the metal clears, LPM is there. The film is wide, so it can reach past the square the forms stand in.
 - **Method → marketing:** LPM melts back into the megaphone. Every film also plays backwards, so any tab can follow any other.
 
+**What tells visitors to wait.** Two seconds before each change the metal gets restless: the megaphone and the logo soften, pull themselves together and give way a little more each time; next to the computer, the megaphone looks in from the edge of the page and backs out before it charges. A form that was giving way melts on from where it is. The label “Sigue: …” names what comes next and turns blue. Both use the existing films and stills. Starting to read calms the metal, and it resumes with the timer.
+
 The line above the current tab is the timer (8 seconds). It waits while the section is off screen, the page is hidden, the menu is open, or someone hovers or focuses the text. Choosing a tab stops it; the button resumes it. All texts share one grid cell, so a change never moves the page. Direct links such as `/#enfoque-tecnologia` open their tab.
 
 **Code.** `src/scripts/approach.ts` owns tabs, timer and anchors and emits `lpm:approach-form`. `src/components/LiquidChrome.ts` (React) plays the matching film on a transparent canvas; when it settles, the still image underneath takes over. `src/lib/approach-forms.ts` lists the films. React is mounted from the bundle because the CSP rejects Astro's inline island loader, and the component avoids JSX because the CSP also rejects Vite's inline refresh preamble in development.

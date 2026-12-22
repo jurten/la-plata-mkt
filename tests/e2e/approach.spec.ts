@@ -29,6 +29,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 1440, height: 62
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     const root = await open(page, '/#soluciones');
+    // Otherwise the timer could reach the next form before the test picks it.
+    await root.locator('[data-approach-playback-toggle]').click();
     await reach(page);
     await expect(root).toHaveAttribute('data-approach-films', '3', { timeout: 20_000 });
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -72,6 +74,7 @@ test('el scroll no fija la sección ni cambia la forma', async ({ page }) => {
 
 test('un cambio de idea a mitad de la transformación termina en la última forma elegida', async ({ page }) => {
   const root = await open(page, '/#soluciones');
+  await root.locator('[data-approach-playback-toggle]').click();
   await reach(page);
   await expect(root).toHaveAttribute('data-approach-films', '3', { timeout: 20_000 });
   const pick = (index: number) => root.locator('[data-approach-step]').nth(index).evaluate((link: HTMLElement) => link.click());
