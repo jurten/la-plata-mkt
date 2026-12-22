@@ -11,6 +11,8 @@ The section no longer pins or reacts to scroll. It is one normal block: a piece 
 
 The thick line above the current tab is the timer (8 seconds), and the label “Sigue: …” names what comes next. It waits while the section is off screen, the page is hidden, the menu is open, or someone hovers or focuses the text. Choosing a tab stops it; the button resumes it. All texts share one grid cell, so a change never moves the page. Direct links such as `/#enfoque-tecnologia` open their tab.
 
+**Balance.** Above 700px the page's midline separates two equal halves. The metal fills the left one; the text fills the right one, with type sized from the column (`cqi`), a justified lead (one line per sentence) and full-width rows. If the copy changes, recheck the lead size: each sentence must fit one line. The method text arrives as the megaphone hits (700ms), so the right half is not empty during the crash.
+
 **Code.** `src/scripts/approach.ts` owns tabs, timer and anchors and emits `lpm:approach-form`. `src/components/LiquidChrome.ts` (React) plays the matching film on a transparent canvas; when it settles, the still image underneath takes over. `src/lib/approach-forms.ts` lists the films. React is mounted from the bundle because the CSP rejects Astro's inline island loader, and the component avoids JSX because the CSP also rejects Vite's inline refresh preamble in development.
 
 **Fallbacks.** Films load near the section, in order; one that is missing becomes a cross-fade. Data saver skips them. Reduced motion, forced colours, the site pause and no JavaScript show three plain articles with the still images.

@@ -26,7 +26,7 @@ const methodServices = capabilities.filter(([title]) => title === t("Estrategia"
     <div class="approach-panels">
         <article class="approach-panel" id="enfoque-marketing" data-approach-panel>
           <div class="approach-static-art" aria-hidden="true"><img src="/approach/form-marketing.webp" width="960" height="960" alt="" loading="lazy" decoding="async" /></div>
-          <div class="approach-copy"><h3>{t("Comunicación")}<br />{t("y marketing")}</h3><p>{t("Una presencia que te representa.")}<br />{t("Campañas que generan consultas.")}</p><ul class="approach-service-list">{marketingServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href={whatsappHref}>{t("Mejorar mi presencia")} <Icon /></a></div>
+          <div class="approach-copy"><h3>{t("Comunicación")}<br />{t("y marketing")}</h3><p><span class="approach-sentence">{t("Una presencia que te representa.")}</span>{" "}<br class="approach-line" /><span class="approach-sentence">{t("Campañas que generan consultas.")}</span></p><ul class="approach-service-list">{marketingServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href={whatsappHref}>{t("Mejorar mi presencia")} <Icon /></a></div>
         </article>
         <article class="approach-panel" id="enfoque-tecnologia" data-approach-panel>
           <div class="approach-static-art" aria-hidden="true"><img src="/approach/form-technology.webp" width="960" height="960" alt="" loading="lazy" decoding="async" /></div>
@@ -34,7 +34,7 @@ const methodServices = capabilities.filter(([title]) => title === t("Estrategia"
         </article>
         <article class="approach-panel" id="enfoque-metodo" data-approach-panel>
           <div class="approach-static-art" aria-hidden="true"><img src="/approach/form-method.webp" width="960" height="960" alt="" loading="lazy" decoding="async" /></div>
-          <div class="approach-copy"><h3>{t("Nuestro método")}</h3><p>{t("Del primer clic al seguimiento.")}<br />{t("Las piezas, trabajando juntas.")}</p><ul class="approach-service-list">{methodServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href="#sistema">{t("Explorar el sistema")} <Icon name="right" /></a></div>
+          <div class="approach-copy"><h3>{t("Nuestro método")}</h3><p><span class="approach-sentence">{t("Del primer clic al seguimiento.")}</span>{" "}<br class="approach-line" /><span class="approach-sentence">{t("Las piezas, trabajando juntas.")}</span></p><ul class="approach-service-list">{methodServices.map(service => <li>{service}</li>)}</ul><a class="inline-link" href="#sistema">{t("Explorar el sistema")} <Icon name="right" /></a></div>
         </article>
     </div>
     <div class="approach-nav">
