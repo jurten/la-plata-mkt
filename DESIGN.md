@@ -203,6 +203,14 @@ components:
 
 # Design System: La Plata Marketing
 
+## The complete system as a journey, 2026-12-23
+
+The user chose three references for "El sistema completo": MyBox's numbered expanding bands, Lento's colour flooding the stages, and GreenSock's light travelling a path. `SystemJourney.tsx` joins them in a single motion. A light follows a winding route through the seven stages, pulls a cobalt liquid front behind it and opens each band as it enters. The light is also the clock: it crosses each open band in 6.5 seconds, the finished system stays lit for 3.2 seconds, and the liquid then recedes to the start.
+
+Scrolling never drives it. Choosing a band, or reaching one with the keyboard, sends the light there and ends the automatic advance. There is no visible pause button, following the user's earlier request for this section. Up to 1250px the same journey runs downwards in rows. Both layouts keep a constant height, so opening a stage never moves the page. Shades step from night to cobalt, with Venta in the pure brand cobalt.
+
+The server renders every stage. React hydrates from the bundle one screen before the section, because the CSP rejects Astro's inline island loader. Reduced motion and the global pause make each choice instant; forced colours keep the bands without the artwork; no JavaScript shows all seven stages open. Geometry lives in `src/lib/system-journey.ts`. This supersedes the desktop cylinder and the Circular Gallery for this section; the starfield and its liquid edges remain. No dependency is added.
+
 ## Touch portfolio Coverflow, 2026-11-20
 
 The user selected Swiper Coverflow as the only mobile/tablet treatment and removed the comparison selector, navigation arrows, visible counter, swipe hint and team link beneath the gallery. At widths up to 1250px or with coarse/non-hover input, horizontal swipes explore the three existing conceptual projects while vertical panning stays native. The closing desktop panel is hidden in this touch presentation. Keep only the gallery and existing project information/actions, with a modest gap before Nosotros; desktop retains its Trionn sequence.
