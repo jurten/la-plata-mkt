@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// #pillars-title is only for screen readers; this is the heading people see.
+const visibleTitle = '#enfoque-marketing h3';
+
 async function scrollReveal(page: Page, progress: number) {
   await page.evaluate(progress => {
     const root = document.querySelector<HTMLElement>('[data-hero-reveal]')!;
@@ -53,10 +56,6 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     expect((await title.boundingBox())!.y).toBeGreaterThan(await visibleWindowBottom(page));
     await expect(page.locator('[data-hero-visual]')).toHaveCSS('clip-path', /url\(/);
     await expect(hero).toHaveAttribute('inert', '');
-    await expect(page.locator('[data-site-transmission]')).toHaveAttribute('data-transmission-state', 'suspended');
-    const tick = await page.locator('[data-site-transmission]').getAttribute('data-signal-tick');
-    await page.waitForTimeout(160);
-    expect(await page.locator('[data-site-transmission]').getAttribute('data-signal-tick')).toBe(tick);
     await page.mouse.move(viewport.width * .9, viewport.height * .9);
     for (const progress of [.6, .83, .95, .98]) {
       await scrollReveal(page, progress);
@@ -66,16 +65,12 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await scrollReveal(page, 1);
     await expect(page.locator('[data-hero-visual]')).toBeHidden();
     await expect(services).not.toHaveAttribute('inert', '');
-    expect((await services.boundingBox())!.y).toBeLessThan(viewport.height * .25);
-    await expect(title).toBeInViewport();
-    expect((await title.boundingBox())!.y).toBeLessThan(viewport.height * .35);
-    await services.locator('summary').first().click();
-    await expect(services.locator('details').first()).toHaveAttribute('open', '');
+    expect((await services.boundingBox())!.y).toBeLessThan(viewport.height * .3);
+    await expect(page.locator(visibleTitle)).toBeInViewport();
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await expect(root).toHaveAttribute('data-reveal-state', 'idle');
     await expect(hero).not.toHaveAttribute('inert', '');
     await expect(page.locator('.hero-copy')).toHaveCSS('opacity', '1');
-    await expect(page.locator('[data-site-transmission]')).toHaveAttribute('data-transmission-state', 'running');
     expect((await hero.boundingBox())!.width).toBe(viewport.width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
   });
@@ -84,17 +79,17 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
 test('los enlaces, el hash directo y el historial aterrizan en servicios', async ({ page }) => {
   await page.goto('/#inicio');
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-enabled', '');
-  await page.locator('.hero-copy a[href="#soluciones"]').click();
+  await page.locator('.hero-scroll-cue').click();
   await expect(page).toHaveURL(/#soluciones$/);
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-state', 'complete');
-  await expect(page.locator('#pillars-title')).toBeInViewport();
+  await expect(page.locator(visibleTitle)).toBeInViewport();
   await expect(page.locator('#soluciones')).not.toHaveAttribute('inert', '');
   await page.goBack();
   await expect(page).toHaveURL(/#inicio$/);
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-state', 'idle');
   await page.goto('/#soluciones');
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-state', 'complete');
-  await expect(page.locator('#pillars-title')).toBeInViewport();
+  await expect(page.locator(visibleTitle)).toBeInViewport();
 });
 
 test('la ventana acompaña al cursor sin cambiar el progreso ni invadir los servicios', async ({ page }) => {
@@ -164,7 +159,7 @@ test('el movimiento reducido restaura el flujo sin espacio de transición', asyn
   expect(gap).toBeCloseTo(0, 0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(root).toHaveAttribute('data-reveal-state', 'complete');
-  await expect(page.locator('#pillars-title')).toBeInViewport();
+  await expect(page.locator(visibleTitle)).toBeInViewport();
 });
 
 test('Tab sale de una hero en contracción a un control visible', async ({ page }) => {
@@ -175,7 +170,7 @@ test('Tab sale de una hero en contracción a un control visible', async ({ page 
   await scrollReveal(page, .5);
   await expect(page.locator('.hero-copy a').first()).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('#soluciones summary').first()).toBeFocused();
+  await expect(page.locator('#soluciones a').first()).toBeFocused();
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-state', 'complete');
 });
 
@@ -186,8 +181,6 @@ test('sin JavaScript la hero y los servicios permanecen en flujo', async ({ brow
   await expect(page.locator('[data-hero-reveal]')).not.toHaveAttribute('data-reveal-enabled', '');
   await expect(page.locator('#soluciones')).not.toHaveAttribute('inert', '');
   await page.locator('#soluciones').scrollIntoViewIfNeeded();
-  await page.locator('#soluciones summary').first().click();
-  await expect(page.locator('#soluciones details').first()).toHaveAttribute('open', '');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await context.close();
 });

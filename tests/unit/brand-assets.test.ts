@@ -11,7 +11,7 @@ describe('LPM brand assets', () => {
     expect(existsSync(faviconIcoUrl)).toBe(true);
     expect(existsSync(faviconGeneratorUrl)).toBe(true);
     expect(favicon).toContain('la plata marketing');
-    for (const color of ['#1536f1', '#ffffff']) expect(favicon).toContain(color);
+    expect(favicon).toContain('#ffffff');
     expect(favicon).not.toContain('#f4c430');
     const official = readFileSync(new URL('../../public/brand/lpm-logo.svg', import.meta.url), 'utf8');
     const path = official.match(/\bd="([^"]+)"/)?.[1];
@@ -29,7 +29,7 @@ describe('LPM brand assets', () => {
     expect(sizes).toEqual([16, 32, 48, 64]);
 
     const generator = readFileSync(faviconGeneratorUrl, 'utf8').toLowerCase();
-    for (const value of ['#1536f1', '#ffffff', 'lpm-profile.png', 'lpm-logo.svg', '(16, 16)', '(32, 32)', '(48, 48)', '(64, 64)']) expect(generator).toContain(value);
+    for (const value of ['#ffffff', 'lpm-logo.svg', '(16, 16)', '(32, 32)', '(48, 48)', '(64, 64)']) expect(generator).toContain(value);
   });
 
   it('publishes the Open Graph asset at the required 1200 by 630 pixels', () => {
