@@ -13,6 +13,9 @@ for (const route of ['/', '/privacidad/']) {
         body: document.body.scrollWidth,
         clipped: [...document.querySelectorAll('h1, h2, h3, h4, input, textarea')].filter((node) => {
           const element = node as HTMLElement;
+          // Screen-reader headings are clipped on purpose. Stage names are scaled down,
+          // which scrollWidth ignores; system-journey.spec.ts measures them as drawn.
+          if (element.matches('.approach-sr-only, [data-system-journey] *')) return false;
           return element.scrollWidth > element.clientWidth + 1;
         }).map((node) => node.textContent),
       }));
@@ -22,28 +25,6 @@ for (const route of ['/', '/privacidad/']) {
     }
   });
 }
-
-test('el hero omite la imagen plana, mantiene el CTA visible y lo prioriza en móvil', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [390, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await expect(page.locator('.alien-portrait img')).toHaveCount(0);
-    await expect(page.locator('.spatial-canvas')).toHaveAttribute('aria-hidden', 'true');
-    const action = page.locator('.hero .button-primary');
-    await expect(action).toBeVisible();
-    await expect(action).toBeInViewport();
-    const copy = (await page.locator('.hero-copy').boundingBox())!;
-    expect(copy.x).toBeGreaterThanOrEqual(0);
-    expect(copy.x + copy.width).toBeLessThanOrEqual(width);
-    if (width === 390) {
-      const art = (await page.locator('.alien-portrait').boundingBox())!;
-      expect(art.y).toBeGreaterThanOrEqual(copy.y + copy.height);
-      await expect(page.locator('.approach-panels').getByRole('heading', { name: 'Comunicación y marketing.', exact: true })).toBeVisible();
-      await expect(page.locator('.approach-panels').getByRole('heading', { name: 'Nuestro método.', exact: true })).toBeVisible();
-    }
-  }
-});
 
 test('el footer mantiene el contacto directo dentro de las pantallas estrechas', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -11,7 +11,7 @@ test('el portfolio no publica identidades o resultados sin aprobación', async (
 test('el logo y los destinos de contacto directo siguen siendo reales', async ({ page, request }) => {
   await page.goto('/');
   await expect(page.locator('[data-contact-form]')).toHaveCount(0);
-  await expect(page.locator('.hero .button-primary')).toHaveAttribute('href', 'https://wa.me/5491158861954');
+  await expect(page.locator('.hero .liquid-glass-button')).toHaveAttribute('href', 'https://wa.me/5491158861954');
   await expect(page.locator('[data-floating-whatsapp]')).toHaveCSS('position', 'fixed');
   const links = page.locator('a[href^="https://wa.me"]');
   expect(await links.count()).toBeGreaterThanOrEqual(3);
