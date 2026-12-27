@@ -10,7 +10,8 @@ La Plata Marketing (LPM) reúne creatividad, marketing y tecnología en La Plata
 
 ## En palabras de LPM
 
-- "Ideas de otro planeta. Para problemas de acá." (web p1)
+- "Somos un equipo con ideas de otro planeta" (web p1)
+- "La Plata Marketing conecta marketing, tecnología y ventas para que los negocios puedan crecer y organizarse." (web p1)
 - "Antes de proponer, escuchamos." (web p4)
 - "Hacemos crecer negocios con marketing + tecnología." (ig p1)
 
@@ -18,7 +19,7 @@ La Plata Marketing (LPM) reúne creatividad, marketing y tecnología en La Plata
 
 **Síntesis editorial propuesta** · En La Plata Marketing conectamos lo que mostrás, cómo te contactan y qué hacés con cada consulta.
 
-La [web](../sources/web.md) abre con la mirada extraterrestre y desarrolla el método. La [bio de Instagram](../sources/instagram.md) va directo al beneficio y enumera servicios. Las dos entradas llevan al mismo equipo. Usá La Plata Marketing en la primera mención y LPM cuando la audiencia ya sepa quién habla. Presentá [los servicios](oferta.md) dentro de esa marca.
+La [web](../sources/web.md) presenta al equipo en el titular y explica en la descripción cómo conecta marketing, tecnología y ventas. La [bio de Instagram](../sources/instagram.md) va directo al beneficio y enumera servicios. Las dos entradas llevan al mismo equipo. Usá La Plata Marketing en la primera mención y LPM cuando la audiencia ya sepa quién habla. Presentá [los servicios](oferta.md) dentro de esa marca.
 
 ## Límite
 
