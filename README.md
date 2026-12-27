@@ -1,5 +1,7 @@
 # La Plata Marketing
 
+[Biblioteca de marca ICM](docs/brand-icm/AGENTS.md) · Posicionamiento, voz, identidad visual y briefs para Instagram y web, con fuentes y límites de uso.
+
 Sitio one-page en español para conectar marketing, tecnología y ventas, presentar caminos de solución, mostrar experiencia autorizada y recibir consultas.
 
 La landing original se conserva completa, con su diseño, textos, secciones y animaciones. Trabajos, Nosotros y Contacto tienen además páginas propias. Toda la web utiliza la navbar original mediante un único componente: mismos enlaces, tipografía, logo, idioma, indicador y menú móvil. En las páginas interiores, Enfoque vuelve a su sección en Inicio. El contenido y las escenas de las páginas nuevas se mantienen separados.
