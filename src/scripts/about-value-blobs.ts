@@ -18,7 +18,11 @@ uniform float uSceneTime;
 uniform sampler2D uObject;
 uniform sampler2D uShape;
 const float SIZE=.83;
-float drop(vec2 p,vec2 center,float radius) { return radius-length(p-center); }
+// A sphere's profile: distance at the rim, level at the centre so no point shows.
+float drop(vec2 p,vec2 center,float radius) {
+  float d=length(p-center);
+  return d>radius?radius-d:(radius*radius-d*d)/(2.0*radius);
+}
 float join(float a,float b,float k) {
   float h=clamp(.5+.5*(a-b)/k,0.0,1.0);
   return mix(b,a,h)+k*h*(1.0-h);
@@ -53,8 +57,7 @@ float metal(vec2 p,float phase) {
 }
 float relief(float depth) {
   if(depth<0.0) return depth*3.0;
-  float t=1.0-clamp(depth/.26,0.0,1.0);
-  return .26*sqrt(max(0.0,1.0-t*t));
+  return sqrt(.4*depth);
 }
 // A studio of white softboxes and black flags, in neutral silver.
 vec3 chrome(vec3 n) {
