@@ -177,23 +177,23 @@
 :is([data-b1] .story-route li:nth-child(1), [data-b2] .story-route li:nth-child(2), [data-b3] .story-route li:nth-child(3), [data-b4] .story-route li:nth-child(4))::before { scale: 1; }
 :is([data-b2] .story-route li:nth-child(2), [data-b3] .story-route li:nth-child(3), [data-b4] .story-route li:nth-child(4))::after { transform: none; }
 
-/* The token: what Sofía sends, from her first tap to the sale. */
+/* The token: what Sofía sends, from her first tap to the sale. It always stays inside the screen. */
 .story-token { --x: 0em; --y: 0em; position: absolute; left: calc(50% + var(--shift) + var(--x)); top: calc(50% + var(--lift) + var(--y)); overflow: hidden; translate: -50% -50%; border-radius: 1em; background: #1536f1; color: #fff; box-shadow: 0 .9em 1.8em -.5em rgb(2 3 7 / 45%); transition: left 950ms var(--morph), top 950ms var(--morph), width 950ms var(--morph), height 950ms var(--morph), border-radius 950ms var(--morph), background-color 700ms ease 150ms, scale 160ms ease; }
 .story-face { position: absolute; left: 0; top: 0; visibility: hidden; opacity: 0; transition: opacity 160ms ease, visibility 0s 160ms; }
 .story-face[data-on] { visibility: visible; opacity: 1; transition: opacity 360ms ease 400ms, visibility 0s 400ms; }
-.story[data-stage='0'] .story-token { --y: 8.9em; width: 22.5em; height: 4em; }
-.story[data-stage='1'] .story-token { --x: -2.6em; --y: 10.9em; width: 18em; height: 4em; }
-.story[data-stage='2'] .story-token { --y: 6.8em; width: 23em; height: 7.6em; background: #fff; color: #0b1430; }
-.story[data-stage='3'] .story-token { --x: 3.4em; --y: -6.4em; width: 17.6em; height: 5.8em; border-radius: 1.1em 1.1em .25em 1.1em; background: #d9fdd3; color: #0b1430; }
+.story[data-stage='0'] .story-token { --y: 8.9em; width: 19.5em; height: 4em; border-radius: 0; box-shadow: none; }
+.story[data-stage='1'] .story-token { --y: 10.9em; width: 17.5em; height: 4em; border-radius: .8em; box-shadow: none; }
+.story[data-stage='2'] .story-token { --y: 6.8em; width: 17.1em; height: 7.6em; border-radius: .6em; background: #fff; color: #0b1430; box-shadow: 0 0 0 1px #a9b9dd; }
+.story[data-stage='3'] .story-token { --x: 1.15em; --y: -6.4em; width: 15.6em; height: 5.8em; border-radius: 1.1em 1.1em .25em 1.1em; background: #d9fdd3; color: #0b1430; box-shadow: 0 .15em .3em rgb(2 3 7 / 14%); }
 .story[data-stage='4'] .story-token { --y: 5.7em; width: 24.4em; height: 24em; border-radius: 1.3em; }
 .story[data-stage='5'] .story-token { --y: -6em; width: 22.8em; height: 6em; }
 .story[data-stage='6'] .story-token { --y: 11.6em; width: 24.4em; height: 13.2em; border-radius: 1.6em; }
 
 .story-face-cta { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 4em; padding: 0 1.2em; font-size: 1em; font-weight: 600; white-space: nowrap; }
 .story-face-cta svg { width: 1.5em; stroke-width: 2.4; }
-.story-face-message { width: 100%; height: 100%; padding: 2.6em 1.2em 0; transition: opacity 160ms ease, visibility 0s 160ms, padding 950ms var(--morph); }
-.story-face-message small { position: absolute; top: .9em; left: 1.4em; transition: opacity 200ms ease; }
-.story-face-message .story-typed { display: block; width: 15em; }
+.story-face-message { width: 100%; height: 100%; padding: 2.6em 1em 0; transition: opacity 160ms ease, visibility 0s 160ms, padding 950ms var(--morph); }
+.story-face-message small { position: absolute; top: .9em; left: 1.16em; transition: opacity 200ms ease; }
+.story-face-message .story-typed { display: block; text-wrap: balance; }
 .story-face-message time { position: absolute; right: 1.1em; bottom: .55em; color: #4c6b52; font-size: .8em; opacity: 0; transition: opacity 300ms ease 700ms; }
 [data-stage='3'] .story-face-message { padding: .8em 1.1em 0; }
 [data-stage='3'] .story-face-message small { opacity: 0; }
@@ -238,7 +238,8 @@
 
 /* Presses */
 .story-tap { position: absolute; left: 74%; top: 50%; width: 5em; height: 5em; margin: -2.5em; border-radius: 50%; background: #fff; opacity: 0; scale: 0; pointer-events: none; }
-:is([data-stage='0'], [data-stage='1'])[data-b2] .story-token { scale: .97; }
+[data-stage='0'][data-b2] .story-token { background: #0d2ccf; }
+[data-stage='1'][data-b2] .story-token { scale: .97; }
 :is([data-stage='0'], [data-stage='1'])[data-b2] .story-tap { animation: story-tap 750ms ease-out both; }
 @keyframes story-tap { from { opacity: .75; scale: 0; } to { opacity: 0; scale: 1.5; } }
 [data-stage='2'][data-b4] .story-send { scale: .96; background: #0d2ccf; }
@@ -248,12 +249,12 @@
 [data-stage='2'][data-b1] .story-field-1 .story-typed i, [data-stage='2'][data-b2] .story-field-2 .story-typed i, [data-stage='2'][data-b3] .story-face-message i, [data-stage='3'] .story-face-message i { opacity: 1; }
 .story:not([data-stage='2']) .story-typed i { transition: none; }
 
-/* Replies and the reminder step out of the screen, like the message does. */
+/* Replies sit in the chat, against the screen's own margins; the reminder sits over the board. */
 .story-reply, .story-reminder { position: absolute; left: calc(50% + var(--shift) + var(--x)); top: calc(50% + var(--lift) + var(--y)); padding: .8em 1.1em; translate: -50% -50%; scale: .8; border-radius: 1.1em 1.1em 1.1em .25em; background: #fff; box-shadow: 0 .9em 1.8em -.5em rgb(2 3 7 / 40%); visibility: hidden; opacity: 0; transition: opacity 180ms ease, visibility 0s 180ms, scale 0s 180ms; }
-.story-reply { text-wrap: balance; transform-origin: 0 100%; }
-.story-reply-1 { --x: -3.4em; --y: .4em; width: 17.4em; }
-.story-reply-2 { --x: -3.4em; --y: 5.9em; width: 17.4em; }
-.story-reply-3 { --x: 7em; --y: 10.6em; border-radius: 1.1em 1.1em .25em 1.1em; background: #d9fdd3; transform-origin: 100% 100%; }
+.story-reply { --x: -8.95em; width: max-content; max-width: 13em; translate: 0 -50%; text-wrap: balance; transform-origin: 0 100%; box-shadow: 0 .15em .3em rgb(2 3 7 / 14%); }
+.story-reply-1 { --y: -.4em; }
+.story-reply-2 { --y: 4.7em; }
+.story-reply-3 { --y: 9em; left: auto; right: calc(50% - var(--shift) - 8.95em); border-radius: 1.1em 1.1em .25em 1.1em; background: #d9fdd3; transform-origin: 100% 100%; }
 .story-reminder { --x: 2.4em; --y: -1.3em; display: flex; align-items: center; gap: .6em; border-radius: 2em; background: #0b1430; color: #fff; font-size: .95em; font-weight: 600; white-space: nowrap; }
 .story-reminder svg { flex: none; width: 1.4em; stroke-width: 2.6; }
 :is([data-stage='3'][data-b1] .story-reply-1, [data-stage='3'][data-b2] .story-reply-2, [data-stage='3'][data-b3] .story-reply-3, [data-stage='5'][data-b3]:not([data-b4]) .story-reminder) { visibility: visible; opacity: 1; scale: 1; transition: opacity 200ms ease, visibility 0s, scale 550ms var(--motion-ease-out); }
@@ -315,7 +316,7 @@
   .story-people > div { height: 4.3em; }
   .story-people > div:nth-child(n+2) { display: flex; }
   .story-people > div:nth-child(5) { border: 0; }
-  .story[data-stage='4'] .story-token { --x: 18.7em; --y: 0em; width: 26.7em; height: 30.6em; }
+  .story[data-stage='4'] .story-token { --x: 17.2em; --y: 0em; width: 23.6em; height: 30.6em; }
   .story-face-person { padding: 1.5em; }
   .story-face-person :is(dl, ul) { gap: .65em; margin-top: 1.4em; }
   .story-face-person :is(ul, blockquote) { padding-top: 1.3em; }
@@ -328,7 +329,7 @@
   .story-lanes strong + p { margin-top: 10.6em; }
   /* The place her card leaves behind, or is about to take. */
   .story-lanes > div::before { content: ''; position: absolute; inset: 3.7em .7em auto; height: 8.9em; border: 1.5px dashed #a9b9dd; border-radius: .9em; }
-  .story[data-stage='5'] .story-token { --x: -9.85em; --y: -2.4em; width: 16.1em; height: 9.6em; }
+  .story[data-stage='5'] .story-token { --x: -9.85em; --y: -2.4em; width: 13.45em; height: 9.6em; }
   .story[data-stage='5'][data-b2] .story-token { --x: 5.85em; --y: -2.4em; }
   .story[data-stage='5'][data-b4] .story-token { --x: 21.55em; --y: -2.4em; }
   [data-stage='5'] .story-face-person { padding: 1em .9em; }
@@ -343,7 +344,7 @@
   .story-route ol { margin-top: 1.4em; }
   .story-route li { height: 2.8em; }
   .story-route li + li::after { height: 2.1em; }
-  .story[data-stage='6'] .story-token { --x: 18.7em; --y: 0em; width: 26.7em; height: 28em; }
+  .story[data-stage='6'] .story-token { --x: 17.2em; --y: 0em; width: 23.6em; height: 28em; }
   .story-face-sale svg { width: 6.6em; margin-bottom: 1.4em; }
 }
 

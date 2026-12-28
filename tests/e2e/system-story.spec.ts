@@ -155,6 +155,12 @@ for (const path of ['/', '/en/']) {
           if (over(heading, caption) || over(heading, el.querySelector('.story-frame')!.getBoundingClientRect())) found.push(`title covered ${at}`);
           if (caption.left < 0 || caption.right > innerWidth) found.push(`caption off screen ${at}`);
           if (token.left < 0 || token.right > innerWidth) found.push(`token off screen ${at}`);
+          // Everything said or pressed stays inside the device's screen.
+          const glass = el.querySelector('.story-glass')!.getBoundingClientRect();
+          for (const part of el.querySelectorAll('.story-token, .story-reply, .story-reminder')) {
+            const box = part.getBoundingClientRect();
+            if (part.checkVisibility({ visibilityProperty: true }) && (box.left < glass.left - 1 || box.right > glass.right + 1 || box.top < glass.top - 1 || box.bottom > glass.bottom + 1)) found.push(`${part.className} outside the screen ${at}`);
+          }
           const face = el.querySelector('.story-face[data-on]')!;
           for (const part of face.querySelectorAll('strong, dd, li, blockquote, .story-typed, span')) {
             if (part.checkVisibility({ opacityProperty: true }) && !inside(text(part), token)) found.push(`token ${at}: ${part.textContent}`);
