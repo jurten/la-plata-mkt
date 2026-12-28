@@ -1,4 +1,5 @@
 import { getTranslator } from '../lib/i18n';
+import { arrivesAtSection } from './section-arrival';
 import { enhanceGooeyNavigation } from './gooey-navigation';
 import { enhancePageNavigation } from './page-navigation';
 
@@ -30,6 +31,7 @@ function enhanceNavigation(header: HTMLElement) {
   let scrollFrame = 0;
   let previousScrollY = Math.max(0, window.scrollY);
   let scrollDelta = 0;
+  let arriving = arrivesAtSection();
   let inertElements: { element: HTMLElement; previous: boolean }[] = [];
   const motionAllowed = () => !reduced.matches && !forced.matches && !paused && !document.hidden;
 
@@ -83,7 +85,7 @@ function enhanceNavigation(header: HTMLElement) {
     const delta = scrollY - previousScrollY;
     previousScrollY = scrollY;
     header.dataset.scrolled = String(!isLanding || scrollY > 0);
-    if (scrollY <= header.offsetHeight || isOpen || header.querySelector(':focus-visible, [aria-expanded="true"]')) {
+    if (scrollY <= header.offsetHeight || arriving || isOpen || header.querySelector(':focus-visible, [aria-expanded="true"]')) {
       showHeader();
       return;
     }
@@ -93,6 +95,14 @@ function enhanceNavigation(header: HTMLElement) {
     // Reveal promptly on an upward swipe, but require more travel to hide again.
     const threshold = mobile.matches ? (scrollDelta > 0 ? 40 : 20) : 8;
     if (Math.abs(scrollDelta) >= threshold) header.dataset.scrollHidden = String(scrollDelta > 0);
+  }
+
+  if (arriving) {
+    // The page's own jumps are not the visitor scrolling down: hide only after they act.
+    const acted = new AbortController();
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(type, () => { arriving = false; acted.abort(); }, { passive: true, capture: true, signal: acted.signal });
+    }
   }
 
   toggle.hidden = false;

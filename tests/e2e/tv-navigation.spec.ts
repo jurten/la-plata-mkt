@@ -186,6 +186,32 @@ test('la landing conserva sus secciones y fragmentos y 404 conserva el idioma', 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+for (const [width, height] of [[1440, 844], [1920, 757], [390, 844]]) {
+  test(`el menú sigue visible al llegar a una sección desde otra página a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const header = page.locator('header[data-tv-navigation]');
+    for (const id of ['soluciones', 'como-trabajamos']) {
+      await page.goto('/trabajos/');
+      await page.locator(`.footer-explore a[href="/#${id}"]`).click();
+      await expect(page).toHaveURL(`/#${id}`);
+      await page.evaluate(() => document.fonts.ready);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(400);
+      // The scenes settle their own scroll position over the first frames.
+      await page.waitForTimeout(600);
+      await expect(header).toHaveAttribute('data-scroll-hidden', 'false');
+      await expect(header).toBeInViewport();
+      const covered = await page.locator(`#${id}`).evaluate((section, headerHeight) => [...section.querySelectorAll('h2, h3')]
+        .filter(title => title.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && title.getBoundingClientRect().height > 1)
+        .filter(title => title.getBoundingClientRect().top < headerHeight && title.getBoundingClientRect().bottom > 0)
+        .map(title => title.textContent), await header.evaluate(element => element.getBoundingClientRect().height));
+      expect(covered).toEqual([]);
+      await page.mouse.move(width / 2, 500);
+      for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(40); }
+      await expect(header).toHaveAttribute('data-scroll-hidden', 'true');
+    }
+  });
+}
+
 test('sin JavaScript siguen disponibles las páginas, los perfiles y los canales directos', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

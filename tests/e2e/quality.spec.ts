@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { projectPath, projects } from '../../src/lib/projects';
 
 test('la home publica metadata social, canonical y datos estructurados verificables', async ({ page }) => {
   await page.goto('/');
@@ -39,6 +40,9 @@ test('la home publica metadata social, canonical y datos estructurados verificab
   const sitemap = await sitemapResponse.text();
   expect(sitemap).toContain('<loc>http://127.0.0.1:4321/</loc>');
   expect(sitemap).toContain('<loc>http://127.0.0.1:4321/privacidad/</loc>');
+  for (const project of projects) {
+    for (const locale of ['es', 'en'] as const) expect(sitemap).toContain(`<loc>http://127.0.0.1:4321${projectPath(project, locale)}</loc>`);
+  }
 });
 
 test('las páginas publican cabeceras de seguridad compatibles con el formulario y Turnstile', async ({ page }) => {
