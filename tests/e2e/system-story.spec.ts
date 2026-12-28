@@ -1,37 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-for (const edge of ['top', 'bottom']) {
-test(`la escena ocupa todo el ancho y el borde ${edge} respeta la pausa global y movimiento reducido`, async ({ page }) => {
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/#sistema');
-  const scene = page.locator('[data-system-orbit]');
-  const transition = scene.locator('.system-orbit-transition').nth(edge === 'top' ? 0 : 1);
-  const blob = transition.locator('[data-orbit-blob]');
-  await transition.scrollIntoViewIfNeeded();
-  const box = (await scene.boundingBox())!;
-  expect(box.x).toBe(0);
-  expect(box.width).toBe(1920);
-  await expect(scene).toHaveCSS('border-radius', '0px');
-  await expect(scene.locator('.system-orbit-stars span')).toHaveCount(170);
-  const initial = await blob.getAttribute('d');
-  await expect.poll(() => blob.getAttribute('d')).not.toBe(initial);
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent('lpm:transmission-pause', { detail: true })));
-  await transition.scrollIntoViewIfNeeded();
-  const frozen = await blob.getAttribute('d');
-  await page.waitForTimeout(180);
-  expect(await blob.getAttribute('d')).toBe(frozen);
-  // Reduced motion restores the static contour once the media change arrives, then holds it.
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  // The static contour uses whole-number coordinates; the animated one has decimals.
-  await expect.poll(() => blob.getAttribute('d')).not.toContain('.');
-  const reduced = await blob.getAttribute('d');
-  await page.waitForTimeout(180);
-  expect(await blob.getAttribute('d')).toBe(reduced);
-  await page.screenshot({ path: `artifacts/system-story/full-width-stars-${edge}.png` });
-});
-}
-
 const stages = ['Publicidad', 'Web', 'Consulta', 'Comunicación', 'CRM', 'Proceso', 'Venta'];
 async function openStory(page: Page, path = '/') {
   await page.goto(`${path}#sistema`);
@@ -176,8 +144,9 @@ for (const path of ['/', '/en/']) {
         if (innerWidth >= 900) {
           const scene = el.querySelector('.story-scene')!.getBoundingClientRect();
           if (names.some(name => name.size < 32 || name.right > scene.left)) found.push(`names ${names[0].size}`);
-          // The sky fills its column, so no side of the scene stays empty.
-          if (el.querySelector('.story-blob')!.getBoundingClientRect().width < scene.width - 1) found.push('scene has empty sides');
+          // The city lies under the whole scene, so no side of it stays empty.
+          const city = el.closest('[data-system-orbit]')!.querySelector('.system-city')!.getBoundingClientRect();
+          if (city.left > scene.left || city.right < scene.right || city.top > scene.top || city.bottom < scene.bottom) found.push('scene has empty sides');
         }
         if (heights.size > 1) found.push(`heights ${[...heights]}`);
         return found;

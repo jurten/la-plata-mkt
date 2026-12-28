@@ -1,6 +1,6 @@
+import { createProgram, dotFragment, grainPalette, type Rgb } from '../grain/gl';
 import { BLADE_FLOATS, DOT_BYTES, LAWN_DOT_BYTES, type SceneGrain } from './grain';
 
-type Rgb = [number, number, number];
 export interface SceneColors { sky: Rgb; lawn: Rgb; deep: Rgb }
 export interface SceneFrame {
   time: number;
@@ -86,34 +86,10 @@ void main() {
   gl_PointSize = extent * 2. + 1.;
   color = vec4(palette[int(look.y + .5)], smoothstep(0., .5, city));
 }`;
-const dotFragment = `#version 300 es
-precision highp float;
-in vec4 color; in float extent; out vec4 ink;
-void main() {
-  float away = length(gl_PointCoord - .5) * (extent * 2. + 1.);
-  float alpha = color.a * clamp(extent + .5 - away, 0., 1.);
-  if (alpha < .01) discard;
-  ink = vec4(color.rgb * alpha, alpha);
-}`;
-
-const hex = (value: string): Rgb => [1, 3, 5].map(at => parseInt(value.slice(at, at + 2), 16) / 255) as Rgb;
-const paper = ['#f4f7ff', '#dfe7ff', '#b7d7ee', '#8fb4f5'].map(hex);
-const mix = (a: Rgb, b: Rgb, t: number) => a.map((value, i) => value + (b[i] - value) * t) as Rgb;
-
 export function createFooterRenderer(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, powerPreference: 'low-power' });
   if (!gl) return undefined;
-  const program = (vertex: string, fragment: string) => {
-    const made = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-      const shader = gl.createShader(type)!;
-      gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(made, shader); gl.deleteShader(shader);
-    }
-    gl.linkProgram(made);
-    if (!gl.getProgramParameter(made, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(made) ?? 'Footer shader failed');
-    const places = new Map<string, WebGLUniformLocation | null>();
-    return { made, at: (name: string) => { if (!places.has(name)) places.set(name, gl.getUniformLocation(made, name)); return places.get(name)!; } };
-  };
+  const program = (vertex: string, fragment: string) => createProgram(gl, vertex, fragment);
   const dotProgram = program(dotVertex, dotFragment);
   const bladeProgram = program(bladeVertex, bladeFragment);
   const lawnProgram = program(lawnDotVertex, dotFragment);
@@ -157,7 +133,7 @@ export function createFooterRenderer(canvas: HTMLCanvasElement) {
     },
     draw(frame: SceneFrame, colors: SceneColors) {
       const ratio = canvas.width / place.width;
-      const palette = new Float32Array([...paper, colors.sky, mix(colors.sky, paper[1], .36), mix(colors.sky, colors.deep, .4)].flat());
+      const palette = grainPalette(colors.sky, colors.deep);
       const use = ({ made, at }: typeof dotProgram) => {
         gl.useProgram(made);
         gl.uniform2f(at('size'), place.width, place.height);
@@ -191,4 +167,3 @@ export function createFooterRenderer(canvas: HTMLCanvasElement) {
     },
   };
 }
-export const parseColor = hex;

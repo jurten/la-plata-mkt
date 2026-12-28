@@ -10,7 +10,7 @@ if (scene && mount) {
   let story: Root | undefined;
   let left = false;
 
-  // The liquid edges of the scene read this attribute; React listens on its own.
+  // The city behind the story reads this attribute when it starts; React listens on its own.
   const pause = (event: Event) => { scene.dataset.orbitPaused = String((event as CustomEvent<boolean>).detail); };
   window.addEventListener('lpm:transmission-pause', pause);
 
