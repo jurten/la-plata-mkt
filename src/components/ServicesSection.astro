@@ -11,6 +11,13 @@ const { capabilities, whatsappHref } = Astro.props;
 const marketingServices = [t("Contenido y presencia digital"), t("Meta Ads y campañas"), t("Medición y optimización")];
 const technologyServices = [t("Web, landing pages y ecommerce"), t("CRM, integraciones y turnos"), t("Automatización de procesos"), t("Mantenimiento y modernización")];
 const methodServices = capabilities.filter(([title]) => title === t("Estrategia")).flatMap(([, items]) => [...items]);
+// The order a project really follows, from the first talk to the work itself.
+const workingSteps = [
+  [t("Conversamos"), t("Nos contás qué necesita tu negocio. La primera reunión es gratuita.")],
+  [t("Diagnosticamos"), t("Revisamos tu presencia, tu captación y tu operación digital.")],
+  [t("Definimos"), t("Acordamos el alcance, los tiempos y el presupuesto antes de comenzar.")],
+  [t("Trabajamos"), t("En una web, en un servicio puntual o con acompañamiento continuo.")],
+];
 ---
 <section class="pillars-section alien-pillars approach-section" id="soluciones" aria-labelledby="pillars-title" data-approach>
   <div class="approach-stage wrap" data-approach-stage>
@@ -51,14 +58,13 @@ const methodServices = capabilities.filter(([title]) => title === t("Estrategia"
   </div>
 
   <section class="approach-context wrap" id="como-trabajamos" aria-labelledby="working-title">
-    <div>
+    <header class="approach-context__header">
       <h3 id="working-title">{t("Cómo trabajamos")}</h3>
-      <p>{t("Con profesionales, empresas de servicios y PyMEs establecidas que necesitan mejorar su presencia, captación u operación digital.")}</p>
-    </div>
-    <div>
-      <p>{t("Podés contratar una web o un servicio puntual, o contar con acompañamiento continuo.")}</p>
-      <p>{t("Empezamos con una conversación y un diagnóstico. Antes de comenzar, definimos el alcance, los tiempos y el presupuesto según lo que tu negocio necesita.")}</p>
-    </div>
+      <p>{t("Para profesionales, empresas de servicios y PyMEs establecidas que necesitan mejorar su presencia, captación u operación digital.")}</p>
+    </header>
+    <ol class="approach-method">
+      {workingSteps.map(([step, detail]) => <li><h4>{step}</h4><p>{detail}</p></li>)}
+    </ol>
   </section>
 </section>
 <script>import '../scripts/approach';</script>

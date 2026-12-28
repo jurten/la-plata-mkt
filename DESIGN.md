@@ -208,7 +208,7 @@ components:
 The user pointed out that too much empty space recurs across the site and authorized fixing six places, including landing sections and the shared footer. The rule for them: each one fits in the window of a common monitor (1366×650, 1920×757 and 1920×950 are the reference windows), and inside it type is large and visuals fill their column.
 
 - **Projects on the landing:** on the desktop rail every panel uses the height between the menu and the progress line. The mock pages are drawn in container units, so they grow with the panel, and each card settles before it rests. The closing sentence is a cobalt panel in display type.
-- **Cómo trabajamos:** one-line display title and larger text across both columns.
+- **Cómo trabajamos:** the user said the two loose columns felt random, because the title promised a method and the text began with the audience. It is now an ordered list of four steps named with verbs (Conversamos, Diagnosticamos, Definimos, Trabajamos) on one continuous line, horizontal on desktop and vertical below 1000px. The audience is a short note beside the title.
 - **Trabajos:** two large projects per row, or three when a filter leaves three, so no project sits alone. `work-showcase.ts` writes the count to `data-visible`.
 - **Nosotros:** a one-line title over the three portraits in one row.
 - **Footer:** a display title with large WhatsApp and email rows; navigation and location share the other column.

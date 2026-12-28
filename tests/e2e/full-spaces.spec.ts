@@ -43,9 +43,19 @@ for (const viewport of windows) {
     expect(footer.height).toBeLessThanOrEqual(viewport.height);
     const talk = await page.locator('#contact-title').evaluate(el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().width; });
     expect(talk).toBeGreaterThan(footer.width * .35);
-    const how = await page.locator('#working-title').evaluate(el => { const range = document.createRange(); range.selectNodeContents(el); return { text: range.getBoundingClientRect().width, column: el.getBoundingClientRect().width }; });
-    expect(how.text).toBeGreaterThan(how.column * .75);
-    expect(how.text).toBeLessThanOrEqual(how.column + 1);
+    // «Cómo trabajamos» answers its title with four steps in one row, each name in one line.
+    const how = await page.locator('#como-trabajamos').evaluate(el => ({
+      height: el.getBoundingClientRect().height,
+      title: el.querySelector('h3')!.getBoundingClientRect().height / parseFloat(getComputedStyle(el.querySelector('h3')!).fontSize),
+      tops: new Set([...el.querySelectorAll('.approach-method li')].map(step => Math.round(step.getBoundingClientRect().top))).size,
+      steps: [...el.querySelectorAll('.approach-method h4')].map(step => step.textContent),
+      cut: [...el.querySelectorAll('.approach-method h4')].filter(step => step.scrollWidth > step.clientWidth || step.clientHeight > parseFloat(getComputedStyle(step).fontSize) * 1.5).length,
+    }));
+    expect(how.steps).toEqual(['Conversamos', 'Diagnosticamos', 'Definimos', 'Trabajamos']);
+    expect(how.tops).toBe(1);
+    expect(how.cut).toBe(0);
+    expect(how.title).toBeLessThan(1.3);
+    expect(how.height).toBeLessThanOrEqual(viewport.height);
   });
 
   test(`los tres retratos comparten una fila que entra en ${viewport.width}×${viewport.height}`, async ({ page }) => {
