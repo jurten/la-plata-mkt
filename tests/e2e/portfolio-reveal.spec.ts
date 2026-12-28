@@ -20,7 +20,7 @@ test('gallery lists only delivered client work, without filters that would not n
     await expect(page.locator('.work-filters')).toHaveCount(0);
     await expect(page.locator('main')).not.toContainText(/estudio conceptual|concept stud/i);
   }
-  expect((await page.goto('/trabajos/proyecto-juridico/'))?.status()).toBe(404);
+  expect((await page.request.get('/trabajos/proyecto-juridico/')).status()).toBe(404);
 });
 
 test('project opens a full case, retains its language and returns to its source', async ({ page }) => {

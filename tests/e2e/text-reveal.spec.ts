@@ -36,11 +36,11 @@ test('la información clave mantiene el texto estático y privacidad anima sus t
   await expect(page.locator('.legal-cta').getByRole('link', { name: 'Volver a contacto' })).toHaveAttribute('href', '/#contacto');
 });
 
-test('el texto decorativo se anima y las descripciones quedan estáticas', async ({ page }) => {
+test('los trabajos de la landing conservan su texto estático', async ({ page }) => {
   await page.goto('/#trabajo');
-  await page.locator('.estate-type').scrollIntoViewIfNeeded();
-  await expect(page.locator('.estate-type .text-reveal-line').first()).toBeAttached();
-  await expect(page.locator('.concept-description p .text-reveal-line, .concept-caption .text-reveal-line')).toHaveCount(0);
+  await expect(page.locator('#brios-veterinaria h3')).toBeVisible();
+  // The rail moves these panels itself; splitting their text would fight it.
+  await expect(page.locator('.featured-stage .text-reveal-line')).toHaveCount(0);
 });
 
 test('las máscaras conservan el título de contacto y sus enlaces', async ({ page }) => {
