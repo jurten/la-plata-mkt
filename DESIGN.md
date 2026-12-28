@@ -246,7 +246,7 @@ The user pointed out that too much empty space recurs across the site and author
 
 After trying six directions, the user chose the client story for "El sistema completo". `SystemStory.tsx` follows Sofía, an invented client of an invented business, Casa Norte, from the ad to the sale. The scene has one device and one message. The device is a phone for the first four stages and reshapes into the business's screen for the last three. The message changes shape with it: ad button, form field, chat bubble, contact card, card on a board and confirmed sale. The message, the replies and the cards always stay inside the device's screen, at the user's request.
 
-After the first review the user asked for larger stage names, a title in one line, no Pausar button and less empty space, and noted that empty space recurs across the site. They then asked for it to fit on a standard monitor. From 900px one unit, `--u`, comes from the window's height and width and sizes the title, the list and the scene, so the whole story is visible at once and links to `#sistema` arrive with everything in the window. The title holds one line; from 1200px the phone rises beside it. The stage names are display type (about 45px in a 1920×757 window) in a list as tall as the scene, and the open stage's line shows the time left. A pool of brand sky (`#b7d7ee`) fills the scene's column; during the phone stages it carries the caption in large type beside the phone, and from 1200px the business's screen takes the scene with the caption above it, in the title's row. Below 900px the list becomes seven progress marks above the text. Below 1200px the business's screen is a tall one. Every measure inside the scene is in em, so it scales as one drawing, and the section keeps a constant height.
+After the first review the user asked for larger stage names, a title in one line, no Pausar button and less empty space, and noted that empty space recurs across the site. They then asked for it to fit on a standard monitor. From 900px one unit, `--u`, comes from the window's height and width and sizes the title, the list and the scene, so the whole story is visible at once and links to `#sistema` arrive with everything in the window. The title holds one line; from 1200px the phone rises beside it. The stage names are display type (about 45px in a 1920×757 window) in a list as tall as the scene, and the open stage's line shows the time left. During the phone stages the caption stands in large type beside the phone, over the city (see “The complete system over La Plata”), and from 1200px the business's screen takes the scene with the caption above it, in the title's row. Below 900px the list becomes seven progress marks above the text. Below 1200px the business's screen is a tall one. Every measure inside the scene is in em, so it scales as one drawing, and the section keeps a constant height.
 
 Time or a click moves the story; scrolling never does. Choosing a stage holds it, which is also how a visitor stops the automatic advance, and pressing the message moves to the next stage. There is no separate pause control, at the user's request. Timings live in `src/lib/system-story.ts`. Changes of shape are CSS transitions keyed to `data-stage` and `data-b1` to `data-b5`.
 
@@ -287,6 +287,19 @@ Chosen by the user after comparing 20 background mockups and nine reference foot
 - **Fit:** the scene below the dissolving edge fits the reference windows. Below 1000px the contact details come first and the city follows. Dark mode uses a deeper cobalt.
 
 `tests/e2e/footer-scene.spec.ts` covers this. It replaces the look, not the content decisions, of the simple contact footer.
+
+## The complete system over La Plata, 2026-12-28
+
+The user asked to replace the black contour and stars of "El sistema completo" with the footer's grain and to rethink the section. The story, its texts and its timings stay as they are; the ground beneath them is now La Plata from the air, in the same cobalt and dust as the footer. It is an evocation of the plan (streets, an avenue every six blocks, diagonals and plazas), not a street map.
+
+- **Meaning:** the city is the system. Each stage sends a wave out from the device and lights more of the plan; the sale lights all of it. Small lights travel the lit avenues.
+- **Structure:** one canvas in `PerspectiveStudy.astro`, behind the story, hidden from assistive technology and without pointer events. `src/scripts/system-city.ts` reads the story's `data-stage` and never changes it. `src/lib/system-city/grain.ts` places the dots and `renderer.ts` moves them. `src/lib/grain/` holds what this scene and the footer share.
+- **Edges:** the page wears away into the sky and comes back out of it. The dust uses only the empty margins of the neighbouring sections and must not reach their texts or images.
+- **Reading:** grain thins out dot by dot around the title, the list and the caption, following the words and not their boxes.
+- **Movement:** it plays on its own clock, never tied to scroll position, and stops off screen. Grain parts around the pointer. Reduced motion and the global pause show the current stage's light, still.
+- **Fallbacks:** without WebGL or JavaScript the solid sky and the story remain; forced colours hide the canvas.
+
+`tests/e2e/system-city.spec.ts` covers this. It replaces the irregular contour, the stars and the pool of brand sky behind the scene.
 
 ## Simple contact footer, 2026-11-18
 
