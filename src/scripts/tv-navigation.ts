@@ -1,17 +1,11 @@
 import { getTranslator } from '../lib/i18n';
+import { arrivesAtSection } from './section-arrival';
 import { enhanceGooeyNavigation } from './gooey-navigation';
 import { enhancePageNavigation } from './page-navigation';
 
 const t = getTranslator(window.location.pathname);
 
 const masthead = document.querySelector<HTMLElement>('[data-tv-navigation]');
-
-// Opening a link to a section makes the page scroll there by itself.
-function arrivesAtSection() {
-  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  if (navigation?.type === 'back_forward') return false;
-  try { return Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch { return false; }
-}
 
 function enhanceNavigation(header: HTMLElement) {
   const isLanding = header.dataset.home === 'true';

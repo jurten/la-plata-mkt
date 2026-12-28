@@ -1,4 +1,5 @@
 import { sceneHeight } from './scene-height';
+import { arrivesAtSection } from './section-arrival';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -34,7 +35,7 @@ function enhanceReveal(root: HTMLElement) {
     if (paused) return;
     media.add('(prefers-reduced-motion: no-preference) and (forced-colors: none)', () => {
       let height = 0, viewport = 0, width = 0, lead = 0, distance = 0;
-      let cover = 0, fit = 0, centerY = 0, start = 0, end = 0, servicesTop = 0, focusY = 0;
+      let cover = 0, fit = 0, centerY = 0, start = 0, end = 0, servicesTop = 0, focusY = 0, headerHeight = 92;
       let revealing = false;
       let refreshFrame = 0;
       let alive = true;
@@ -107,7 +108,7 @@ function enhanceReveal(root: HTMLElement) {
         heroTrack.style.height = `${height + distance}px`;
         // Place the heading immediately below the closing point, accounting
         // for its own existing section padding instead of adding a blank screen.
-        const headerHeight = document.querySelector<HTMLElement>('[data-tv-navigation]')?.offsetHeight ?? 92;
+        headerHeight = document.querySelector<HTMLElement>('[data-tv-navigation]')?.offsetHeight ?? 92;
         const sectionPadding = parseFloat(getComputedStyle(services).paddingTop) || 0;
         const closingPoint = centerY - lead - viewport * .3;
         const breathingRoom = Math.max(headerHeight, Math.round(closingPoint + 32 - sectionPadding)) + 16;
@@ -198,15 +199,16 @@ function enhanceReveal(root: HTMLElement) {
           : services.querySelector<HTMLElement>('summary, a, button');
         target?.focus({ preventScroll: true });
       };
-      const arrival = () => {
+      const goToHash = (headerRoom = 0) => {
         let id: string;
         try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
         const target = document.getElementById(id);
         if (!target || !root.contains(target)) return;
         const detail: AnchorRequest = { target };
         resolveAnchor(new CustomEvent('lpm:resolve-anchor', { detail }));
-        if (detail.top !== undefined) scrollTo(detail.top);
+        if (detail.top !== undefined) scrollTo(detail.top - (target === services ? headerRoom : 0));
       };
+      const arrival = () => goToHash();
       window.addEventListener('lpm:resolve-anchor', resolveAnchor);
       window.addEventListener('hashchange', arrival);
       window.addEventListener('popstate', arrival);
@@ -232,7 +234,7 @@ function enhanceReveal(root: HTMLElement) {
       render();
       if (initialArrival) {
         initialArrival = false;
-        if (readingOffset === undefined) arrivalFrame = requestAnimationFrame(() => { if (alive && location.hash) arrival(); });
+        if (readingOffset === undefined) arrivalFrame = requestAnimationFrame(() => { if (alive && location.hash) goToHash(arrivesAtSection() ? headerHeight : 0); });
       }
 
       return () => {
