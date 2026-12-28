@@ -7,7 +7,7 @@ const errors = [];
 const captureStatic = async (page, name) => {
   // Full-document captures cannot represent a viewport-fixed WebGL enhancement.
   // Capture the real HTML images here and the live curve separately below.
-  const style = await page.addStyleTag({ content: '.work-curve-canvas{display:none!important}[data-work-curved]{opacity:1!important}' });
+  const style = await page.addStyleTag({ content: '.image-lens-canvas{display:none!important}[data-lens-bent]{opacity:1!important}' });
   await page.screenshot({ path: `${out}/${name}.png`, fullPage: true });
   await style.evaluate(el => el.remove());
 };
@@ -26,7 +26,7 @@ for (const [label, width, height] of [['desktop',1440,1000],['tablet',820,1180],
   await page.locator('h1').waitFor();
   await page.waitForTimeout(800);
   await page.evaluate(async () => {
-    await Promise.all([...document.querySelectorAll('img[data-work-media]')].map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }));
+    await Promise.all([...document.querySelectorAll('img[data-lens-image]')].map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }));
   });
   await captureStatic(page, `${label}-detail`);
   if (label === 'desktop') {

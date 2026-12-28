@@ -10,7 +10,7 @@ for (const route of ['/', '/en/']) {
     await expect(page.locator('#soluciones #como-trabajamos')).toHaveCount(1);
     await expect(page.locator('[data-approach-playback-toggle]')).toHaveCount(1);
     await expect(page.locator('.featured-work [data-featured-project]')).toHaveCount(2);
-    await expect(page.locator('[data-work-list], .work-curve-canvas')).toHaveCount(0);
+    await expect(page.locator('[data-work-list], .image-lens-canvas, .page-title')).toHaveCount(0);
     await expect(page.locator('.featured-about #nosotros [data-team-roster]')).toHaveCount(1);
     await expect(page.locator('.home-work,.home-team,.conversation-cta')).toHaveCount(0);
     await expect(page.locator('.primary-nav a')).toHaveCount(3);

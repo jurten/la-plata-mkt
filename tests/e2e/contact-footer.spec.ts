@@ -11,6 +11,8 @@ test('the shared footer uses page destinations and explicit direct channels', as
 test('the floating contact clears the footer and the open menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/trabajos/');
+  // Inner pages offer it once the visitor starts to scroll.
+  await page.evaluate(() => scrollTo({ top: 40, behavior: 'instant' }));
   await expect(page.locator('[data-floating-whatsapp]')).toBeVisible();
   await page.locator('.menu-toggle').click();
   await expect(page.locator('[data-floating-whatsapp]')).toBeHidden();
