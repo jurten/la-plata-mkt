@@ -24,7 +24,7 @@ for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757
           title: `${look(title)} x${Math.round(title.getBoundingClientRect().left)}`,
           visible: title.getBoundingClientRect().bottom < innerHeight,
           blocks: [...document.querySelectorAll('main .block-title')].map(look),
-          corners: [...document.querySelectorAll('main :is(img:not([data-work-puzzle-piece]), video)')].map(el => getComputedStyle(el).borderRadius),
+          corners: [...document.querySelectorAll('main :is(img:not([data-work-puzzle-piece], .about-value__still), video)')].map(el => getComputedStyle(el).borderRadius),
           overflow: document.documentElement.scrollWidth - innerWidth,
         };
       });
@@ -97,9 +97,11 @@ for (const path of scrollable) {
   });
 }
 
-test('el rompecabezas se arma solo al llegar, sin seguir el scroll', async ({ page }) => {
-  await page.goto('/trabajos/brios-veterinaria/');
+for (const path of ['/trabajos/brios-veterinaria/', '/trabajos/laumann-asociados/']) test(`el rompecabezas de ${path} se arma solo al llegar, sin seguir el scroll`, async ({ page }) => {
+  await page.goto(path);
   const pieces = page.locator('[data-work-puzzle-piece]');
+  await expect(pieces).toHaveCount(5);
+  await expect(page.locator('[data-work-puzzle-label]')).toHaveCount(5);
   const whole = () => pieces.evaluateAll(items => items.every(item => getComputedStyle(item).opacity === '1' && Math.abs(new DOMMatrix(getComputedStyle(item).transform).m42) < .5));
   expect(await whole()).toBe(false);
   await centre(page, '.work-puzzle-board');
@@ -136,6 +138,55 @@ test('WhatsApp flotante espera al primer scroll y falta donde ya hay otra acció
     await expect(button).toHaveCount(0);
   }
 });
+
+test('los valores son objetos de cromo, completos aun sin movimiento', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/nosotros/');
+  const stills = page.locator('.about-value__still');
+  await expect(stills).toHaveCount(3);
+  for (const still of await stills.all()) {
+    await expect(still).toBeVisible();
+    expect(await still.evaluate(async (el: HTMLImageElement) => { await el.decode(); return el.naturalWidth; })).toBe(1000);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('[data-value-warp-ready]')).toHaveCount(3);
+  // Without the shape of an object there is no metal, but the object itself stays.
+  await page.route('**/about/focus-shape.png', route => route.abort());
+  await page.reload();
+  await expect(page.locator('[data-value-failed]')).toHaveCount(1);
+  await expect(stills.nth(1)).toBeVisible();
+  await expect(page.locator('[data-value-warp-ready]')).toHaveCount(2);
+});
+
+for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757 }, { width: 390, height: 844 }]) {
+  test(`la landing comparte enlaces, esquinas, margen y títulos a ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await expect(page.locator('[data-team-ready]')).toHaveCount(1);
+    const found = await page.evaluate(() => {
+      const css = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+      const blue = document.body.appendChild(document.createElement('i'));
+      blue.style.color = 'var(--blue-text)';
+      const text = document.createRange();
+      text.selectNodeContents(document.querySelector('#experience-title')!);
+      return {
+        link: [css('.concept-body .featured-text-link').textTransform, css('.concept-body .featured-text-link').color === getComputedStyle(blue).color],
+        corner: css('.featured-shot').borderRadius,
+        margin: [css('.featured-opening').paddingLeft, css('.team-roster').getPropertyValue('--page-gutter') && `${document.querySelector('.team-roster')!.getBoundingClientRect().left}px`].map(value => Math.round(parseFloat(value))),
+        team: [css('#team-title').fontWeight, parseFloat(css('#team-title').fontSize)] as const,
+        room: document.querySelector('.featured-opening')!.getBoundingClientRect().right - text.getBoundingClientRect().right,
+        roster: document.querySelector('.team-roster')!.getBoundingClientRect().height,
+      };
+    });
+    expect(found.link).toEqual(['none', true]);
+    expect(found.corner).toBe('4px');
+    expect(found.margin[0]).toBe(found.margin[1]);
+    expect(found.team[0]).toBe('700');
+    expect(found.team[1]).toBeGreaterThanOrEqual(40);
+    expect(found.room).toBeGreaterThanOrEqual(24);
+    expect(found.roster).toBeLessThanOrEqual(viewport.height);
+  });
+}
 
 test('cada acción es un botón y las listas de servicios no lo parecen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

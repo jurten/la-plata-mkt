@@ -8,7 +8,7 @@
   .about-value__visual[data-value-warp-ready] .about-value__still { visibility: visible; }
 }
 .about-value { min-width: 0; }
-.about-value__visual { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.25; width: 100%; max-height: max(220px, 100svh - 250px - 9vw); background: #080e24; border-radius: var(--image-radius); }
+.about-value__visual { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.25; width: 100%; max-height: max(220px, 100svh - 250px - 9vw); border-radius: var(--image-radius); }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .about-value__visual:not([data-value-warp-ready], [data-value-failed]) {
     background: var(--skeleton-highlight)
@@ -18,7 +18,8 @@
   .about-value__visual:not([data-value-failed]) .about-value__still { visibility: hidden; }
 }
 .about-value__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.about-value__still { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The object stands on the page like the Enfoque chrome, at the size the scene settles into. */
+.about-value__still { position: absolute; inset: 0; margin: auto; width: auto; height: 96.5%; aspect-ratio: 1; }
 .about-value__visual[data-value-warp-ready] .about-value__still { visibility: hidden; }
 /* Branded hand, matching retro-cursor.css, over finished scenes that replay on click. */
 .about-value__visual[data-value-warp-ready][data-value-replayable],
@@ -59,7 +60,5 @@
   .about-person .block-title { font-size: 26px; }
 }
 @media (forced-colors: active) {
-  .about-value__visual { border: 1px solid CanvasText; background: Canvas; }
-  .about-value__still use { stroke: CanvasText; filter: none; }
-  .about-value__still circle { fill: CanvasText; }
+  .about-value__visual { border: 1px solid CanvasText; }
 }

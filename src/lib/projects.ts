@@ -46,7 +46,7 @@ export function projectMotion(project: Project) {
 }
 // 3D puzzle pieces (generated with Higgsfield), one per entry in `pieces`, in order.
 // Every piece shares one outline (socket left, tab right), so they chain at a fixed pitch.
-const projectPuzzles: Partial<Record<Project['type'], string>> = { veterinary: '/work/veterinary-pieces' };
+const projectPuzzles: Partial<Record<Project['type'], string>> = { veterinary: '/work/veterinary-pieces', legal: '/work/legal-pieces' };
 export function projectPuzzle(project: Project) {
   const base = projectPuzzles[project.type];
   return base ? projectDetails[project.type].pieces.map((_, index) => `${base}/piece-${index + 1}.webp`) : null;

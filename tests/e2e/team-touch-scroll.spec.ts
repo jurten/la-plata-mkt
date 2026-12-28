@@ -37,6 +37,8 @@ for (const [width, height] of [[390, 844], [768, 1024], [1024, 768]]) {
 
 test('en escritorio siempre hay una persona destacada y el clic la elige', async ({ page }) => {
   await page.goto('/#nosotros');
+  // Playwright scrolls the page itself if the opening transition still covers its target.
+  await expect(page.locator('[data-page-transition]')).toBeHidden();
   const roster = page.locator('[data-team-roster]');
   const choices = page.locator('[data-team-choice]');
   await expect(page.locator('.featured-about')).not.toHaveAttribute('data-team-locked');

@@ -79,6 +79,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
 test('los enlaces, el hash directo y el historial aterrizan en servicios', async ({ page }) => {
   await page.goto('/#inicio');
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-enabled', '');
+  // Playwright scrolls the page itself if the opening transition still covers its target.
+  await expect(page.locator('[data-page-transition]')).toBeHidden();
   await page.locator('.hero-scroll-cue').click();
   await expect(page).toHaveURL(/#soluciones$/);
   await expect(page.locator('[data-hero-reveal]')).toHaveAttribute('data-reveal-state', 'complete');

@@ -1,6 +1,6 @@
 ---
 name: La Plata Marketing
-description: An extraterrestrial perspective, cobalt presence, and a clear view of the complete client system.
+description: Another perspective, cobalt presence, liquid chrome, and a clear view of the complete client system.
 colors:
   bg: '#eef2ff'
   surface: '#f8faff'
@@ -162,19 +162,6 @@ components:
     padding: 14px 22px
   button-outline-hover:
     backgroundColor: '{colors.surface}'
-  button-text:
-    backgroundColor: transparent
-    textColor: '{colors.ink}'
-    typography: '{typography.button}'
-    padding: 14px 0
-  button-text-hover:
-    textColor: '{colors.blue-text}'
-  nav-cta:
-    backgroundColor: '{colors.blue}'
-    textColor: '#fff'
-    typography: '{typography.navigation-action}'
-    rounded: '{rounded.small}'
-    padding: 10px 16px
   input:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.ink}'
@@ -190,22 +177,13 @@ components:
     backgroundColor: transparent
     textColor: '{colors.ink}'
     padding: 32px 0 0
-  perspective-choice:
-    backgroundColor: transparent
-    textColor: '#c2ceea'
-    typography: '{typography.navigation}'
-    rounded: '{rounded.field}'
-    padding: 10px 18px
-  perspective-choice-selected:
-    backgroundColor: '{colors.brand-cobalt}'
-    textColor: '#fff'
 ---
 
 # Design System: La Plata Marketing
 
 ## Inner pages: one role, one look, 2026-12-28
 
-The user asked for coherence across pages, in layout, styles and effects. These rules cover every page built on `SiteLayout.astro` (Trabajos, cases, Nosotros, Contacto, Privacidad, 404). The landing keeps its own rules. Where an older section disagrees about these pages, this one wins. `src/styles/page-roles.css` defines the roles; a page picks a role and does not set its own values.
+The user asked for coherence across pages, in layout, styles and effects. These rules cover every page built on `SiteLayout.astro` (Trabajos, cases, Nosotros, Contacto, Privacidad, 404). The landing keeps its own rules, and since 2026-12-28 shares the link style (blue, never capitals, same arrows), the 4px image corners, the left margin and the size of its section titles, “El Equipo” included. Where an older section disagrees about these pages, this one wins. `src/styles/page-roles.css` defines the roles; a page picks a role and does not set its own values.
 
 **Styles**
 
@@ -215,6 +193,7 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 - **Actions:** everything that does something is a `.button`: solid (`.button-primary`) for the main step, outlined (`.button-outline`) for the rest, same shape and type. Plain text never sits in ruled rows beside an action. `.text-link` is only for an address to read or copy. Enfoque on the landing follows this rule too.
 - **Arrows:** → another page here, ← back, ↗ leaves the site, ↓ further down.
 - **Images:** 4px corners, on the page margins.
+- **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. The clay puzzle belongs to the cases, in each client's colours.
 - **Focus:** one 2px outline, 4px away.
 - **Cases** open with the client's name, the same words as the card in Trabajos, and the site directly under it.
 
@@ -224,7 +203,7 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 | --- | --- |
 | Changing page | The curtain. The image zoom is only for a project whose image carries over (Trabajos ↔ its case) |
 | Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`) |
-| A scene arriving | It plays once on its own clock: the Nosotros lights, the Brios pieces, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
+| A scene arriving | It plays once on its own clock: the Nosotros chrome, the puzzle in each case, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
 | Pointing | Only things that can be clicked react |
 | First scroll | The floating WhatsApp button appears. It is absent where the page already ends in a contact action (Contacto, Privacidad, 404) |
 
@@ -250,7 +229,7 @@ After the first review the user asked for larger stage names, a title in one lin
 
 Time or a click moves the story; scrolling never does. Choosing a stage holds it, which is also how a visitor stops the automatic advance, and pressing the message moves to the next stage. There is no separate pause control, at the user's request. Timings live in `src/lib/system-story.ts`. Changes of shape are CSS transitions keyed to `data-stage` and `data-b1` to `data-b5`.
 
-The server renders every stage. React hydrates from the bundle one screen before the section, because the CSP rejects Astro's inline island loader. Reduced motion and the global pause show how each stage ends; forced colours keep the list without the scene; no JavaScript shows all seven texts. The scene is hidden from assistive technology because the list carries the same information. "Historia de ejemplo" stays visible: nothing in the story is a client or a result. The kitchen photograph is licensed in `public/licenses/pexels-cocina.txt`. No dependency is added. This supersedes the light-led bands of 2026-12-23.
+The server renders every stage. React hydrates from the bundle one screen before the section, because the CSP rejects Astro's inline island loader. Reduced motion and the global pause show how each stage ends; forced colours keep the list without the scene; no JavaScript shows all seven texts. The scene is hidden from assistive technology because the list carries the same information. "Historia de ejemplo" stays visible: nothing in the story is a client or a result. The kitchen photograph is licensed in `public/licenses/pexels-cocina.txt`. No dependency is added. This supersedes the light-led bands of 2026-12-23. `PerspectiveStudy.astro` still frames the story with the irregular upper boundary and the static star field of the earlier scene.
 
 ## Touch portfolio Coverflow, 2026-11-20
 
@@ -267,10 +246,6 @@ The user replaced the public light/dark control with an ESP / ENG selector. `Lan
 ## Approved charcoal dark palette, 2026-11-19
 
 The user selected “Carbón” after comparing both proposed dark palettes side by side. The exact selected reading roles are background `#11151C`, surface `#1B2330`, primary ink `#EDF2F7`, muted ink `#ACB8CA`, and blue text `#AFC7FF`. Apply them to explicit dark mode and automatic mode with a dark system preference, including the privacy route and browser theme color. Preserve the light palette, fixed hero/system fields, cobalt artwork and existing interactions. This supersedes the previous midnight reading roles; the comparison in `artifacts/palette-comparison/` remains a historical selection artifact.
-
-## Circular Gallery on phones and tablets, 2026-11-19
-
-The user supplied React Bits CircularGallery and approved its integration for the complete system at widths up to 1250px. Preserve its shaders, curved open arc, right-to-left travel, drag inertia and snapping; use local textures containing all seven existing text cards in the brand fonts, with the original HTML retained for assistive technology. The user's final correction removes all visible controls, counter and hint. Retain drag and keyboard navigation, native vertical page scrolling, and hidden/offscreen suspension. Fit the full rotated cards at the bottom of the arc, reserve vertical clearance and cap card height at 460px. Reduced motion, forced colours, missing WebGL2 and no JavaScript retain the complete normal-flow cards. Desktop uses the 3D cylinder described below. This supersedes the tablet ellipse experiment. See `docs/system-circular-gallery.md`.
 
 ## Nosotros scroll feedback, 2026-11-19
 
@@ -311,88 +286,41 @@ Remove the homepage Turnstile script and unused browser form handler. The unmodi
 
 Styles: `contact-footer.css` and the compact `.approach-context` rules in `approach.css`. Audit: `scripts/contact-footer-audit.mjs`, captures and measurements in `artifacts/contact-footer/`. Headings have no final periods.
 
-## System scene and desktop cylinder, 2026-11-16 (cylinder 2026-12-20)
+## Approach in liquid chrome, 2026-12-22
 
-Full-width refinement: the system scene now spans the viewport with no outer reading-field gutters, rounded container or divider line. An original irregular SVG boundary, informed by the supplied A24 Backrooms reference, connects the reading field to the fixed dark sky. Its six-second GSAP morph suspends offscreen, on hidden documents, with the orbit's pause state, reduced motion and forced colours. A deterministic static field of 170 blue-white stars (85 on mobile) needs no canvas or continuous rendering. Inner page gutters protect the orbit's cards. The desktop cards ride the cylinder described below.
-
-Desktop cylinder, 2026-12-20: at the user's request the desktop orbit is replaced by a horizontal CSS 3D cylinder, informed by Codrops' On-Scroll 3D Carousel and GreenSock's 3D Carousel. `src/lib/system-cylinder.ts` stands the seven concepts plus an inert, `aria-hidden` second lap (14 slots) on a ring whose radius is 0.74 viewport widths, seen from 7 degrees above. The ring is wider than the screen, so the side cards leave both edges. Cards turned away show an empty plate instead of mirrored text, and depth is shown with brightness rather than opacity so cards stay solid. The orbit line is the ring's track, projected into an SVG on the title's plane.
-
-The title is split around the ring: "El sistema" above and "completo" below, staggered and set large. It sits at the ring's centre depth, so front cards pass before it and back cards behind it; the stage height guarantees the front card never covers it. The ring drifts right to left (one pass of the seven concepts every 40 s), scrolling adds momentum, horizontal drag turns it with inertia, and click or keyboard focus brings a concept to the front. Hovering does not slow it. Reduced motion stops the drift and scroll spin and makes bringing a concept forward instant. The global pause, hidden tab and off-screen state suspend it. No JavaScript and forced colours keep the ordered grid. No dependency is added; the previous Orbit Images engine and its notice were removed.
-
-## Smooth approach and idle playback, 2026-11-16
-
-The user's latest approach refinement adds a 480ms eased catch-up to native scroll, softer eye convergence and logo arrival, and short opacity/vertical text transitions in place of full-article rectangular masks. Optical artwork stays transparent CSS geometry clipped to its own contour, and the official SVG remains intact; no rectangular raster background or blur is added. Approach headings omit final periods.
-
-A restrained pause/countdown control sits at the upper right of the scene. Six seconds without scrolling advances to the next reading stop over 2.8 seconds, waits again for technology, and finishes at “Nuestro método” without looping or leaving the section. Native scene links travel over 1.6 seconds. Scroll, touch, pointer and keyboard input interrupt playback and restart the timer. Focused reading links, an open menu/inert main, hidden document and offscreen scene suspend it. Static accessibility fallbacks hide the timer. Existing GSAP owns the finite countdown and easing; teardown removes all component-owned work. Initial fragment arrival waits for load/fonts independently of resize refreshes. See `docs/approach-scroll.md` and `tests/e2e/approach-playback.spec.ts`.
-
-## Full-screen approach and converging eyes, 2026-11-16
-
-The user approved a scroll-controlled sequence inspired by Codrops' On-Scroll Shape Morph: the communication eye starts large on the left with marketing copy on the right, crosses to the right while its fill and Aa become the technology outline and code symbol, then meets a returning communication eye in the centre. Compression at contact reveals the intact official LPM logo and “Nuestro método”, using the existing connection description. This supersedes the former three service rows for the approach presentation. Preserve the three service lists and contact links as normal-flow disclosures below the scene, followed by the existing capabilities and solution paths.
-
-`ServicesSection.astro`, `approach.css` and `approach.ts` own the scene. One paused GSAP timeline follows absolute ScrollTrigger progress across three viewport heights; native CSS sticky supplies the full-height stage. Reversing, fast scrolling, resizing, stage links, direct hashes and history resolve to consistent poses. The native three-link index gives explicit access to the reading stops. Scene text is excluded from the global SplitText controller. Existing hero exit delegates the scene's reading destinations and tolerates the optical hero's absent alien portrait.
-
-On mobile, the eye and copy stack with shorter horizontal travel. Eye lettering scales with its contour; the final mark also fits viewport height to avoid text overlap on short desktops. Insufficient height, reduced motion, forced colours, pause and no JavaScript use the three original semantic articles in normal flow. Teardown explicitly clears owned animation styles after resizing so static content cannot remain clipped. The scene inherits both reading themes and adds no dependency, rendering loop, image or factual claim. Validation and source attribution are recorded in `docs/approach-scroll.md`.
+One normal block that neither pins nor reacts to scroll: a piece of chrome beside the text, with three tabs underneath. The megaphone (marketing) melts into the computer (technology); the megaphone then crashes into it and LPM appears (method). Each tab lasts eight seconds, choosing one stops the timer, and direct links open their tab. `docs/approach-scroll.md` records the films, timings and fallbacks.
 
 ## Staggered WarpText hero, 2026-11-16
 
-The latest correction replaces the circular cursor, secondary revealed phrase and toggle with the supplied React Bits WarpText effect. The Spanish headline now reads “Somos una marca / de creatividad / colectiva.” with lines aligned left, right and centre, following the user's screenshot. `warp-text-shaders.ts` retains the supplied GLSL source; `warp-text.ts` adapts its texture, lens deformation, RGB dispersion, idle drift and click shockwaves to Astro using OGL without adding React. Rasterisation follows the live DOM line layout and local brand font. This heading is excluded from the general SplitText animation. The semantic heading remains available without JavaScript or graphics. Reduced motion holds the text still. The background retains its cobalt field and faint stars, removes the grain pass and increases the drawing resolution to avoid the previous pixelated texture. The hero retains the shared native retro arrow, hand and text cursors; only the circular magnifying lens is removed. This supersedes the optical lens requirements immediately below.
+The latest correction replaces the circular cursor, secondary revealed phrase and toggle with the supplied React Bits WarpText effect. The Spanish headline now reads “Somos una marca / de creatividad / colectiva.” with lines aligned left, right and centre, following the user's screenshot. `warp-text-shaders.ts` retains the supplied GLSL source; `warp-text.ts` adapts its texture, lens deformation, RGB dispersion, idle drift and click shockwaves to Astro using OGL without adding React. Rasterisation follows the live DOM line layout and local brand font. This heading is excluded from the general SplitText animation. The semantic heading remains available without JavaScript or graphics. Reduced motion holds the text still. The background retains its cobalt field and faint stars, removes the grain pass and increases the drawing resolution to avoid the previous pixelated texture. The hero retains the shared native retro arrow, hand and text cursors; only the circular magnifying lens is removed.
 
 ## Centered optical hero, 2026-11-16
 
-The user's latest direction removes the alien from the homepage and replaces its headline and composition with a Monopo London inspired opening. This supersedes all historical alien, CRT, cursor and sky requirements for the hero below. Keep the existing logo, reading sections, contact paths and silhouette scroll exit. The opening now uses a centered three-line Spanish statement, a single WhatsApp action and small supporting text along the bottom. A custom two-dimensional WebGL color field blends cobalt, cool blue and deep navy with flowing noise, grain and faint stars; no model or 3D scene is loaded on the homepage. The old alien study route is historical.
-
-A 230px pointer lens magnifies the color field, separates RGB channels and reveals a second Spanish phrase through a circular text mask. Hide the native cursor only while the lens is active on a fine pointer; controls restore their ordinary pointer. Touch and keyboard visitors use the explicit “Otra perspectiva” toggle to read the complete second phrase. Reduced motion renders a static field and preserves both ways to read the message; offscreen and hidden-page states suspend drawing. Missing WebGL retains the CSS background, live text, toggle and links. No JavaScript retains the main statement and contact action. `AtmosphereHero.astro`, `atmosphere-hero.css` and `atmosphere-hero.ts` own this opening.
-
-## Quieter stars, live starlight and approaching alien, 2026-11-15
-
-The latest user correction specifies a small-to-large alien entrance. Start at 38% of the final size and approach to 100% over Galaxy's existing 2.2-second opening flight, with a fast approach that settles smoothly. Use the same reveal clock; pause and visibility suspension freeze both, and resize, pointer input and click warp never replay the arrival. Preserve the final full-height framing below the navigation and above the hero footer.
-
-Keep 42% of procedural star cells. The user's subsequent correction restores the original brightness: core glow .015, flare gain .3, opacity .8 and twinkle .3. The static approximation keeps 140 desktop stars / 60 mobile stars with its original brightness range (.09–.43). The actual animated Galaxy texture also lights the alien: cached view-space surface normals direct diffuse illumination and roughness-filtered reflections, keeping the skin matte and the eyes dark. Sky mipmaps provide filtered radiance; the settled mesh and normals remain cached while the existing 24fps composite updates. No extra animation loop, context or CPU pixel readback is needed. This supersedes the previous density and entirely independent model-lighting descriptions below.
-
-## Full-height head between navigation and hero footer, 2026-11-15
-
-The user clarified that the head must use the full vertical space, rejecting the previous generous empty margins. The render frame now has only 8px clearance below the actual navbar and above the hero-footer line. An off-axis perspective projection measures the real mesh in its current pose, fills 99% of that frame height, and aligns the crown and chin without changing proportions. Desktop height takes priority over fitting inside the narrow text-column remainder; the head remains centered on the right. Mobile fills its existing portrait area. Galaxy remains full size and independently animated. This supersedes the previous 24px/16px margins and conservative all-pose camera fit.
-
-## Clean hero, 2026-11-15
-
-The user explicitly removed the CRT effect shown in their screenshot. Remove all noise, scanlines, tracking bands, RGB splitting, UV corruption and periodic head holds from the hero. The alien and Galaxy are now composited directly and stay clear. Galaxy's shared clock, repulsion, warp, pause and offscreen/reveal suspension remain; its controller is a hidden state node with no visual canvas or overlay. This supersedes all historical CRT requirements below. Television navigation retains its separate channel transitions.
-
-## React Bits Galaxy background, 2026-11-15
-
-The user selected https://reactbits.dev/backgrounds/galaxy after rejecting the attraction experiment. The live sky now uses the actual React Bits Galaxy shader, adapted to the existing Three.js renderer with blue-white colors, four desktop layers (three on mobile), flight, rotation, twinkle, star flares, damped cursor repulsion and a click warp on noninteractive hero space. Links and controls never trigger warp. The official shader's license and attribution are retained in `public/licenses/react-bits-galaxy.txt`.
-
-Galaxy renders into a separate target capped at 500,000 pixels and uses the existing 24fps hero transmission clock. The alien is cached independently with a transparent background; the CRT pass composites the animated sky and cached model before distortion. Settled head geometry stays idle while the sky moves. Pause freezes the current sky; reveal, hidden/offscreen states and reduced motion suspend it. Forced colors hides the stars. The established 2D seeded sky remains the lightweight static approximation for loading, reduced motion and graphics failures. No React runtime, extra dependency, WebGL context or animation loop is added. This replaces all local attraction/clearing-ray requirements below; content, typography, navigation and scroll exit stay within their existing design.
+Inspired by Monopo London. `AtmosphereHero.astro`, `atmosphere-hero.css` and `atmosphere-hero.ts` own the opening: a custom two-dimensional WebGL color field blends cobalt, cool blue and deep navy with flowing noise and faint stars, under a centered three-line Spanish statement and a single WhatsApp action. No model or 3D scene is loaded. Missing WebGL retains the CSS background, live text and links; reduced motion renders a static field; offscreen and hidden-page states suspend drawing.
 
 ## Scroll exit through the official silhouette, 2026-11-10
 
 Latest spacing and 2.5D refinement: services remains in normal flow, with its heading immediately below the silhouette's closing point. Its existing section padding and the masthead height determine the handoff; a 16px allowance protects the final frames. This replaces the previous 90%-viewport blank interval. The outer window now uses a 1000px perspective, fine-pointer rotation up to 10.8 degrees on both axes, and bounded translation up to 30px x / 20px y. A separate inner media layer counter-translates by 60% of that travel, so the content follows at 40% of the frame's movement. GSAP quickTo smooths rotation over 500ms and position over 650ms. These relationships follow inspection of Zentry's public Intro and Frame modules, which combine a projected mask, pointer-driven Euler rotation, damping, and gentler media translation; LPM implements its own CSS perspective around the approved semioval. The pivot follows the shrinking window. Touch, reduced motion, cursor leave and exit retain their centering behavior. Direct section links land at the real services position.
 
-The latest approved signature transition contracts the hero inside the exact outer semioval from the official LPM SVG, revealing the real services section behind it. The Zentry reference informs continuous retreat and depth; the supplied mark determines the shape. No UFO or abduction beam appears. `HeroReveal.astro`, `hero-reveal.css` and `hero-reveal.ts` compose two native sticky tracks, with one GSAP ScrollTrigger mapping absolute progress to the mask and scene transforms. The contour keeps its original 1154:752 proportions. The copy fades before the aperture would cut through it; mobile recenters the alien's eyes as the mask closes. The stage stays full size while its interior recedes, then disappears without reserving an empty chapter. Scrolling back reconstructs the opening.
+The latest approved signature transition contracts the hero inside the exact outer semioval from the official LPM SVG, revealing the real services section behind it. The Zentry reference informs continuous retreat and depth; the supplied mark determines the shape. No UFO or abduction beam appears. `HeroReveal.astro`, `hero-reveal.css` and `hero-reveal.ts` compose two native sticky tracks, with one GSAP ScrollTrigger mapping absolute progress to the mask and scene transforms. The contour keeps its original 1154:752 proportions. The copy fades before the aperture would cut through it. The stage stays full size while its interior recedes, then disappears without reserving an empty chapter. Scrolling back reconstructs the opening.
 
-The complete mobile opening remains scrollable before contraction begins. Services uses its live HTML, including working disclosures; it becomes keyboard-accessible when exposed. Anchor navigation, direct hashes and history resolve to the end of the transition for services, while returning to `#inicio` restores the opening. Existing focus is preserved during wheel scrolling; deliberate Tab navigation out of the shrinking opening completes the transition and focuses a visible control. Reduced motion, forced colors, shared pause and no JavaScript retain the normal reading flow. The CRT and pointer ray suspend during contraction and return on re-entry, preserving independent pause state. This user-approved sequence supersedes the prior limit on adding a scroll signature at this boundary.
-
-## Generative hero sky, 2026-11-10
-
-The latest user refinement requires only independent stars, with no constellation groups or connecting lines. Density is doubled to 300 blue-white stars on desktop and 128 on mobile; star radii are 60% larger. Each full page reload generates a fresh sky. This supersedes the previous prohibition on starfields and the blank-black background fallback, while the alien itself remains 3D-only. A page-scoped random seed preserves the arrangement through resizing and delayed 3D loading; no stored seed or HTTP-cache invalidation is involved. Three subtle depth layers respond to pointer input through the existing renderer. The cached scene passes through the existing CRT and clear ray. A static 2D version of the same sky remains during loading, reduced motion and graphics failures, and is hidden in forced colors. No new continuous animation loop or dependency is added.
+The complete mobile opening remains scrollable before contraction begins. Services uses its live HTML; it becomes keyboard-accessible when exposed. Anchor navigation, direct hashes and history resolve to the end of the transition for services, while returning to `#inicio` restores the opening. Existing focus is preserved during wheel scrolling; deliberate Tab navigation out of the shrinking opening completes the transition and focuses a visible control. Reduced motion, forced colors, shared pause and no JavaScript retain the normal reading flow. This user-approved sequence supersedes the prior limit on adding a scroll signature at this boundary.
 
 ## Overview
 
 **Creative North Star: "Otra perspectiva"**
 
-An unfamiliar blue gaze expresses a different way of understanding real client problems. The opening uses the user's supplied Joel Dcosta alien head with physically lit cobalt skin, a hero-scoped CRT transmission, and the irregular cyan clearing ray. Black brand fields, optical geometry, and cool reading surfaces carry the identity. Show only the actual 3D canvas when available; its image area remains black in loading, no-JavaScript, reduced-motion, and failure states. Use the supplied official LPM logo, preserving the native retro cursor and television channel menu.
-
-The alien supplies mystery; clear Spanish copy, visible service summaries, and direct contact supply confidence. Light and dark appearances share a continuous reading field after the opening. Dark interactive scenes sit inside that field as objects. Radio Canada Big headings, open service rows, shared preview frames, and restrained controls organize the content without replacing the alien world. The 2026-11-09 source refinement merges the user's approved cleanup after the identity-removing redesign was rejected; Zentry informs hierarchy and restraint within the established world.
-
-The supplied-brand update was checked against current captures in `artifacts/brand-update/` and `report.json`: fonts loaded, no horizontal overflow at widths (320/390/768/900/1024/1440/1920px), the hero begins at the top, and initial navigation stays transparent. The header, footer, privacy route, and link preview were visually inspected. All (79) unit tests, (21) browser tests, and the production build passed. The sidecar remains a partial source refresh, not a new computed-style extraction; historical captures of the rejected design do not verify this update.
+The site expresses a different way of understanding real client problems. A cobalt field of flowing colour with a warping headline opens it; chrome that melts from one idea into the next explains the approach; an invented client's story shows the complete system; and grainy La Plata closes every page. Clear Spanish copy and direct contact supply confidence.
 
 **Key Characteristics:**
 
-- The supplied cobalt 3D extraterrestrial, hero-scoped CRT collapse, and cursor-controlled neon clearing ray; no raster alien fallback on the homepage.
-- Continuous cold-light and midnight reading fields around fixed black brand objects.
-- Radio Canada Big messages at weight (700), quiet Plex explanations, mono labels, editorial italic emphasis, and native disclosures for detail.
-- Eye-shaped apertures, three open service rows, consistent preview frames, and a clear contact path.
+- Continuous cold-light and charcoal reading fields around fixed dark brand scenes.
+- Radio Canada Big messages at weight (700), quiet Plex explanations, mono labels and editorial italic emphasis.
+- One illustration material, liquid chrome, for ideas; clay in the client's colours for the cases.
 - Native retro cursors and a numbered station index preserve the established retro identity.
 - Purposeful interactions with readable live content, direct actions, and accessible static behavior.
+
+The alien, its CRT transmission, the galaxy sky, the converging eyes and the system cylinder are gone from the site and the code. Their decisions are in `docs/design-history.md`; do not bring them back from there without the user asking.
 
 ## Colors
 
@@ -401,7 +329,7 @@ Cold blue neutrals support reading; cobalt establishes presence and sky opens th
 ### Primary
 
 - **Cobalt action** (`blue`, `blue-strong`): theme-aware filled controls and hover. **Cobalt text** (`blue-text`) is independently lightened for dark-mode links.
-- **Encounter cobalt** (`brand-cobalt`, `brand-cobalt-hover`): fixed artwork, opening action, perspective selection, team signal, and floating contact. Contact shares the active reading field and uses a theme-aware cobalt WhatsApp action.
+- **Encounter cobalt** (`brand-cobalt`, `brand-cobalt-hover`): fixed artwork, opening action, team signal, and floating contact. Contact shares the active reading field and uses a theme-aware cobalt WhatsApp action.
 
 ### Secondary
 
@@ -415,12 +343,12 @@ Cold blue neutrals support reading; cobalt establishes presence and sky opens th
 
 - **Cold reading field** (`bg`), **blue-white surface** (`surface`), **midnight ink** (`ink`), and **quiet slate** (`muted`) form the light appearance. Their `dark-` counterparts form the midnight appearance.
 - **Encounter black** (`night`) and **on-night** are the dark editorial field and reading roles; the latter has a dark counterpart.
-- **Fixed pale ink** (`fixed-ink`) and **fixed slate** (`fixed-muted`) support the home header, union, and perspective scene. Navigation, node, and aperture colors are distinct dark tonal layers.
+- **Fixed pale ink** (`fixed-ink`) and **fixed slate** (`fixed-muted`) support the home header and the client story. Navigation, node, and aperture colors are distinct dark tonal layers.
 - Components consume active CSS roles. Fixed brand artwork remains independent. Unused pulse and signal declarations are not normative visual roles. Homepage selection uses cobalt with white text; yellow is not a decorative accent in the current refinement.
 
 ### Named Rules
 
-**The Fixed Encounter Rule.** Keep the portrait opening and bounded perspective scene dark in both appearances. Theme changes apply to the continuous reading field and active control roles.
+**The Fixed Encounter Rule.** Keep the opening and the client story's scene dark in both appearances. Theme changes apply to the continuous reading field and active control roles.
 
 **The Two Blues Rule.** Use blue for theme-aware filled actions and blue-text for theme-aware links. Fixed brand artwork uses brand-cobalt and sky, independent of dark-theme overrides.
 
@@ -428,7 +356,7 @@ Cold blue neutrals support reading; cobalt establishes presence and sky opens th
 
 The supplied November 2026 brand guide now owns logo and typography. Radio Canada Big Bold (700) is the heading voice; its exact embedded 500/700 font files are served locally. IBM Plex Sans Regular/Semibold remains the reading voice. IBM Plex Mono Medium (500) sets the full brand descriptor, with Regular/Medium for labels and data. Newsreader Variable Italic (400) supplies editorial emphasis, including the supporting hero phrase.
 
-The official LPM initials and inclined contour are one inseparable vector in `public/brand/lpm-logo.svg`, extracted unchanged from the supplied HTML guide. `BrandLogo.astro` supplies horizontal, stacked and compact signatures. The supplied profile PNG remains unchanged as `public/brand/lpm-profile.png`. Previous L/ marks are superseded; the alien, continuous CRT, transparent initial navigation and existing colors remain.
+The official LPM initials and inclined contour are one inseparable vector in `public/brand/lpm-logo.svg`, extracted unchanged from the supplied HTML guide. `BrandLogo.astro` supplies horizontal, stacked and compact signatures. The supplied profile PNG remains unchanged as `public/brand/lpm-profile.png`. Previous L/ marks are superseded.
 
 **Display Font:** Radio Canada Big, with Arial and sans-serif fallbacks.
 
@@ -442,12 +370,12 @@ The official LPM initials and inclined contour are one inseparable vector in `pu
 
 ### Hierarchy
 
-- **Display:** the frontmatter role describes the desktop alien headline. At and below (1100px), it uses `clamp(60px, 7.3vw, 80px)`; at (700px), `clamp(46px, 11.8vw, 72px)`; and at (500px), `clamp(42px, 11.8vw, 60px)`. The legal display uses weight (700) and a fluid (48-80px) role.
+- **Display:** the frontmatter role describes the desktop hero headline. At and below (1100px), it uses `clamp(60px, 7.3vw, 80px)`; at (700px), `clamp(46px, 11.8vw, 72px)`; and at (500px), `clamp(42px, 11.8vw, 60px)`. The legal display uses weight (700) and a fluid (48-80px) role.
 - **Editorial emphasis:** the supporting hero phrase uses the italic editorial-emphasis role, stepping to (26px) and (24px) at the existing breakpoints. Emphasized phrases on the privacy route also use Newsreader Italic (400).
 - **Headline:** home section messages use the frontmatter role. Contact uses a fluid (48-76px) range. Team headings use weight (700) and fluid (36-52px) sizing.
 - **Title:** portfolio names use title. Service headings use pillar-title at weight (700), stepping to (30px) at (700px) and (32px) at (500px). Method, capability, and smaller headings keep the established contextual (23-26px) family.
 - **Body:** default reading text uses body; project, method, FAQ, and capability explanations use body-support; compact explanations and status use body-compact. Hero copy uses (17px), then (16px) at (1000px). Reading measures include hero (36ch desktop), service summaries (52ch), concepts (50ch), and legal introduction (65ch).
-- **Controls:** primary actions retain the button role, and form values use input. Masthead text links are regular Plex Sans at (14px); action links retain their stronger interface weight. Native service summaries use (14px) and section disclosures use (16px), with minimum targets (44px). Form labels use label; publication status uses mono data while consent remains sans metadata. Compact spatial controls retain their regular (12px) role and line-height (1.4).
+- **Controls:** primary actions retain the button role, and form values use input. Masthead text links are regular Plex Sans at (14px); action links retain their stronger interface weight. Every control keeps a minimum target of (44px). Form labels use label; publication status uses mono data while consent remains sans metadata. Compact spatial controls retain their regular (12px) role and line-height (1.4).
 - **Small print:** informational captions use regular Plex (13px). Decorative concept canvases contain miniature artwork lettering; the footer retains its compact legal line (11px). These are not defaults for new body copy or controls.
 
 ### Named Rules
@@ -458,29 +386,26 @@ The official LPM initials and inclined contour are one inseparable vector in `pu
 
 Home compositions use the full viewport width with fluid gutters `clamp(24px, 4.2vw, 80px)`. The television masthead separately uses (32px) gutters at (1100px) and (20px) at (700px). Reading sections retain the fluid root gutter in the current cascade. Visual grids remain uncapped; individual copy blocks keep readable measures. Legal reading content alone caps at (1056px). Minimum page width is (320px); anchor scrolling reserves (120px) above targets.
 
-One continuous theme-aware reading field connects services, the system introduction, portfolio, About/team, contact, and footer. Fine dividers organize content. Services form three open horizontal rows, each pairing a small optical mark with summary and native disclosure. The perspective scene is a bounded black object within the field. Portfolio uses equal columns with matching frames; contact pairs direct actions with the form.
+One continuous theme-aware reading field connects services, the system introduction, portfolio, About/team, contact, and footer. Fine dividers organize content. The approach pairs one chrome object with its text; the client story is a full-width dark scene within the field. Portfolio uses equal columns with matching frames; contact pairs direct actions with the form.
 
-Reading chapters use the frontmatter section spacing. System and contact introduce their content with a fine rule and (64px) inner top space, reducing to (48px) at (700px). Service headings leave (56px), then (36px). Service rows use (36px) vertical padding, then (28px). These are observed contextual relationships, not a uniform grid imposed on every component.
+Reading chapters use the frontmatter section spacing. System and contact introduce their content with a fine rule and (64px) inner top space, reducing to (48px) at (700px). These are observed contextual relationships, not a uniform grid imposed on every component.
 
-At (1000px), masthead links yield to the menu, the seven-stage system becomes vertical, method/capabilities use two columns, and contact becomes one outer column. At (760px), the team loses its sticky desktop pairing and each specialty shows its explanation in flow. At (700px), editorial pairs and portfolio stack; the portrait follows opening copy and actions. Service rows retain an optical-mark column until (500px), when their marks sit above the copy and the primary hero action fills its width. At (430px), form fields and method steps become one column. The (1100px) and (1600px) rules tune hero/service density.
+At (1000px), masthead links yield to the menu, and contact becomes one outer column. At (700px), editorial pairs and portfolio stack. At (500px), the primary hero action fills its width. At (430px), form fields and method steps become one column. The (1100px) and (1600px) rules tune hero/service density.
 
 ## Elevation & Depth
 
-Tonal layers, physically lit head geometry, and optical forms carry depth. Open reading content, service rows, and the transparent form container remain flat. The television masthead is frameless with no shadow or blur; its scrolled field and full-screen index remain dark. The current homepage markup exposes no spatial-portrait control surface; earlier glass-control treatments are historical rather than primitives for new screens.
+Tonal layers, chrome objects and the footer landscape carry depth. Open reading content and the transparent form container remain flat. The television masthead is frameless with no shadow or blur; its scrolled field and full-screen index remain dark.
 
 ### Shadow Vocabulary
 
 - **Floating contact:** `0 6px 22px rgba(17,19,24,.2)` separates the persistent circular action.
 - Legacy shared navigation elevation remains in the base stylesheet but is not the current home masthead treatment.
 
-
 ## Shapes
 
-The signature eye uses unequal elliptical corners (78% 18% 78% 18%) and slight rotation. The three service marks express communication, technology, and their union within this same optical vocabulary. An elliptical clipping field expands the perspective scene. The irregular clearing ray remains an authored signature, not a shape for ordinary interface containers.
+The common home radius is gently squared (8px): buttons and preview frames share it. Inputs and images use compact (4px) corners. The masthead, publication-status text, and the transparent form container are unboxed. Floating contact remains circular.
 
-The common home radius is gently squared (8px): buttons, preview frames, system nodes, and the perspective container share it. Inputs, inset perspective choices, concept canvases, and the small union mark use compact (4px) corners. Open rows, the masthead, publication-status text, and the transparent form container are unboxed. Stage markers and floating contact remain circular.
-
-Dividers mix active ink at (16%) with transparency; field borders strengthen that share to (35%). Fixed-dark objects use pale blue hairlines. Inline SVG icons normally use (21px), stroke (1.7), and rounded ends/joins; service disclosure icons use (18px). Theme icons use (20px) and stroke (1.6). Logo lettering and decorative typography remain identity/artwork.
+Dividers mix active ink at (16%) with transparency; field borders strengthen that share to (35%). Fixed-dark objects use pale blue hairlines. Inline SVG icons normally use (21px), stroke (1.7), and rounded ends/joins. Theme icons use (20px) and stroke (1.6). Logo lettering and decorative typography remain identity/artwork.
 
 ## Components
 
@@ -497,17 +422,13 @@ Confident, readable actions with restrained color changes.
 - Navigation actions keep minimum targets (44px). Shared keyboard focus remains visible; scene and station controls use their specific sky indicators.
 - Contact uses an active cobalt WhatsApp action with white text, direct email, and a labeled form on the same reading field.
 
-### Native Disclosures
-
-Service summaries reveal the existing service lists with native `details`/`summary`, so they remain usable without JavaScript. A blue-text summary and an (18px) plus icon identify the action; opening rotates the icon (45deg) over (180ms). All-capability and starting-path disclosures use full-width, divided rows with minimum height (76px). Preserve content in the HTML and native keyboard behavior.
-
 ### Chips
 
 Publication status is unboxed blue-text metadata in the current portfolio. Keep the conceptual status visible and noninteractive; it is not an action or decorative badge.
 
 ### Cards / Containers
 
-Ordinary service and team text remains on the continuous reading field. Portfolio frames use the active surface, a fine border, and common radius with (32px) padding, reducing to (24px) at (700px) and (18px) at (500px). The perspective scene is a bounded black container with (32px) padding, then (24px 20px) on mobile. The form container is transparent and square, starting after a fine top rule with (32px) inner top space, then (24px) at (700px); it has no shadow.
+Ordinary reading text remains on the continuous reading field. Portfolio frames use the active surface, a fine border, and common radius with (32px) padding, reducing to (24px) at (700px) and (18px) at (500px). The form container is transparent and square, starting after a fine top rule with (32px) inner top space, then (24px) at (700px); it has no shadow.
 
 ### Inputs / Fields
 
@@ -523,39 +444,7 @@ Channels remain real section anchors in the continuous page. Active links expose
 
 The user-requested retro-to-new treatment adds finite television transitions: power-on opens from a central point through a horizontal line over (720ms), and section changes use a tuning sweep with channel identification over (460ms). These are navigation feedback, not a new global visual world or a scroll-driven sequence. Reduced motion, forced colors, global pause, and hidden-page state bypass or cancel the effect while completing the requested destination. Direct hash arrivals skip the opening, and the replay control is disabled when motion is unavailable.
 
-### Perspective Scene
-
-The complete semantic journey stays readable in both states. Segmented controls select "Una pieza" or "El sistema" with pressed state; a text action toggles the same choice and a live caption explains it. The whole view is the server-rendered default. With motion allowed, JavaScript starts at one piece, then enables the scene. There is no autoplay loop or scroll takeover.
-
-Clipping and orbit transform transition over (1000ms) with `cubic-bezier(.16, 1, .3, 1)`; orbit opacity and node color use (600ms). Desktop attention widens horizontally; the vertical mobile journey changes the aperture direction and removes the orbit. No JavaScript and reduced motion show the complete static journey. A change to reduced motion restores the whole view. The 3D alien below is the additional user-requested motion treatment.
-
-### 3D Alien
-
-Use `grey-alien-head-3d-model.zip` supplied at the project root as the homepage's 3D base. Joel Dcosta's Grey Alien Head is CC BY 4.0; retain the visible linked credit and `public/models/supplied-alien-CREDITS.txt`. The web derivative has 67,070 vertices and 100,000 triangles and preserves its own UVs, normals and four PBR maps. The supplied head has no skeleton: rotate its centered volume instead of assuming head/neck bones. The user's later direction removes the raster alien from every homepage state. Retain original portrait assets as historical/source material, without rendering them as a fallback. The canvas has a semantic image role and description when the 3D scene is available; it remains hidden from assistive technology otherwise.
-
-`supplied-alien.ts` loads the new mesh with its original base color, normal, metallic/roughness and specular maps. A cobalt tint and physical studio lighting carry the site identity. The previous Grab3D rig, refinement and skin modules remain isolated to the historical `/alien-study/` route.
-
-`alien-scene.ts` uses a perspective camera, ACES tone mapping, studio reflections, and hemisphere/key/fill/rim lights. Yaw is horizontal input times (.32rad fine, .23rad coarse), pitch is vertical input times (.10rad), and roll is negative horizontal input times (.018rad). Camera travel is (.018 world units horizontal) and (.012 vertical). Input smoothing remains (110ms).
-
-One finite (2400ms) greeting runs on first visible initialization and is interrupted by input. It does not replay on resize or re-entry.
-
-The latest user direction confines `SiteTransmission` to the `#inicio` hero and requires full signal collapse, briefly making the alien unrecognizable. Its absolute layer fills the whole hero, including the text-side background, with no portrait-only clipping. The transparent top masthead lets that continuous scene show through. It does not continue beyond the hero into reading sections or the privacy route. This restores the user-confirmed full-width effect after the rejected portrait-only crop. At 24fps, a quieter coherent picture gives way to a (1080ms) failure in each (6800ms) cycle. Three (120ms) broken frames repeat three times, then the coherent view returns in one frame. The cycle also has a (600ms) tracking phase.
-
-`signal-pass.ts` caches the actual 3D scene in a `WebGLRenderTarget` and presents it through a full-screen `ShaderMaterial`. Eleven explicit UV bands enlarge, mirror, compress, and relocate distant parts of that rendered frame, with RGB splitting and tracking jumps. The former SVG backdrop-filter path is removed: Firefox can ignore SVG URL backdrop filters, as documented in [Mozilla bug 1961378](https://bugzilla.mozilla.org/show_bug.cgi?id=1961378). The target uses half-float color when supported, otherwise unsigned-byte color; tone mapping and output color conversion happen once in the final shader.
-
-Signal-only changes reuse the cached scene without redrawing the 3D mesh. The output pass presents changed phases/frames and active beam updates, while unchanged settled output stays idle. `site-transmission.ts` sends `lpm:signal-frame` to the portrait controller; presentation state attributes update only after the renderer draws. The separate 2D CRT noise, scanlines, and tracking bands continue at 24fps even while the head pose is held. The cursor aperture restores the coherent live 3D view and motion; pause also restores coherent output before holding the pose. Offscreen and hidden states do no output work.
-
-A cyan ion rim surrounds a fully clear irregular hole. The ray keeps half the original base diameter. Twelve random radial anchors, amplified folds and overlapping lobes produce a more extreme organic contour using cubic B-splines in angle and time. All light follows the neon ring as a cobalt/cyan corona; there is no vertical shaft. Target intervals are 1100ms instead of 440ms, reducing morph speed by 60%, sampled into a 192-point contour. The same 192 radii map the hero-space aperture into the portrait shader and remove the 2D static; all beam light stays outside the hole, with the hero's CSS clipping containing both layers. The beam's core is pixel-identical to disabling the effect.
-
-The scripts retain a shared pause-event listener that removes interference and freezes the head. The current markup has no visible pause control or dispatcher; earlier descriptions of that control are historical and this source drift is not canonized as an approved removal. Intersection observers suspend the transmission and head when their regions leave view; the head also stops drawing when settled. Hidden pages suspend both, and reduced motion stops animation. Forced colors hides the CRT layer. Reduced motion, absent JavaScript, loading, unavailable graphics, and failed alien assets leave a blank black image area with live text and actions intact; never substitute a raster alien. Initial reduced motion requests no 3D scene, model, maps, or WebGL context.
-
-Desktop places the head to the right of live copy; mobile centers it below the opening actions. Validate responsive framing, detailed cobalt skin, readable dark eyes, clean anatomy during turns, and stable text/actions. Original-image pixel equivalence is a retired depth-reconstruction check. Touch preserves vertical pan and pinch zoom. The current controller supports pointer/touch input but exposes no device-tilt action; the earlier inclination-control description is historical. The native pixel cursor remains.
-
 ### Native Pixel Cursor
-
-The orbit advertises dragging on hover with the open pixel palm `retro-grab.png` (editable SVG source, 32px, hotspot 16/16). Pressing closes it immediately via `:active`; active dragging retains the closed palm through pointer capture. Release restores the open palm. Both assets follow the existing cobalt/white/dark pixel style and apply only to fine hover pointers outside forced colours.
-
-While the system orbit is actively dragged, `retro-grabbing.png` uses a closed 32px pixel hand with a (16px, 16px) hotspot, matching the existing blue/white fill and dark outline. `retro-grabbing.svg` is its editable source. The cursor applies to the stage and all descendants during pointer capture, then restores the normal cursor on release/cancellation. Touch and forced-colours modes keep the native grabbing fallback.
 
 The user-requested old-school treatment uses native PNG cursors (32px), shared by the homepage and privacy route when a fine pointer can hover and forced colors are off. The arrow hotspot is (4px, 1px); interactive targets use the pixel hand with hotspot (14px, 1px). Selectable text and editable fields use the matching cobalt/white pixel I-beam with hotspot (16px, 16px). Each URL includes its standard `default` or `pointer` fallback. Coarse pointers and forced-colors mode retain native cursors.
 
@@ -566,9 +455,8 @@ Reading text and editable fields use the retro I-beam PNG with the native `text`
 ### Do:
 
 - **Do** use the supplied inseparable LPM vector and approved type roles, preserving fixed cobalt/sky artwork and separate active theme roles.
-- **Do** carry the gaze into optical geometry instead of relying on the portrait alone.
-- **Do** pair expressive headings with readable Plex copy, bounded measures, native disclosures, and open content groups.
-- **Do** keep the complete system readable in both perspective states and preserve live content without motion or JavaScript; the alien's fallback is a blank black image area.
+- **Do** pair expressive headings with readable Plex copy, bounded measures, and open content groups.
+- **Do** keep the complete system readable and preserve live content without motion or JavaScript.
 - **Do** preserve visible labels, consent, status feedback, keyboard focus, and direct WhatsApp access.
 - **Do** label illustrative portfolio work as conceptual until client material is approved for publication.
 - **Do** keep common home corners at (8px), fields at (4px), and reading chapters on one theme-aware field.
@@ -577,14 +465,12 @@ Reading text and editable fields use the retro I-beam PNG with the native `text`
 ### Don't:
 
 - **Don't** restore the retired warm-paper editorial world when extending this identity.
-- **Don't** add fake telemetry, arbitrary coordinates, terminal styling, sound, cursor followers, trails, `cursor: none`, or hijacked scrolling. The faint generative hero sky is explicitly approved.
+- **Don't** add fake telemetry, arbitrary coordinates, terminal styling, sound, cursor followers, trails, `cursor: none`, or hijacked scrolling.
 - **Don't** apply glass to reading or form surfaces.
 - **Don't** reintroduce decorative yellow, tilted service cards, or unrelated colored chapters into this approved refinement.
-- **Don't** add looping autoplay or unrelated animation sequences beyond the finite alien greeting, input-driven 3D character, hero-scoped CRT interference, perspective scene, and finite television power-on/channel transitions.
+- **Don't** add looping autoplay or unrelated animation sequences beyond the approved scenes above: the approach films, the client story, the case puzzles, the Nosotros values, the footer landscape and the finite television transitions.
 - **Don't** present concept imagery as approved client projects, results, or testimonials.
 - **Don't** promote miniature text inside decorative concept artwork into a reading or control type role.
-
-
 
 ## Portfolio con recorrido horizontal
 

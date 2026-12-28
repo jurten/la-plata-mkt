@@ -6,7 +6,7 @@
 .brand-logo--stacked { flex-direction: column; align-items: flex-start; gap: 14px; }
 .brand-logo--stacked .brand-logo__symbol { width: 170px; }
 .brand-logo--stacked .brand-logo__descriptor { font-size: 14px; }
-.television-nav .brand, .legal-header .brand { margin-right: auto; padding: 0; color: inherit; }
+.television-nav .brand { margin-right: auto; padding: 0; color: inherit; }
 .television-nav .nav { padding-block: 14px; }
 .television-nav .brand { min-height: 44px; }
 .television-nav .brand-logo__symbol { width: 72px; }
@@ -28,21 +28,12 @@
   .site-home .television-nav .primary-nav[data-gooey='ready'] > a[data-gooey-target] { color: LinkText; outline: 2px solid Highlight; outline-offset: 2px; }
 }
 /* Codrops example 18: a rotating field, using LPM's Hallazgo orbital mark. */
-.alien-hero .button-text { isolation: isolate; overflow: hidden; min-height: 52px; padding: 14px 22px; justify-content: center; border: 1px solid rgb(183 215 238 / 45%); border-radius: 999px; transition: border-color 180ms ease-out, background-color 180ms ease-out; }
-.alien-hero .button-text::after { content: ''; position: absolute; width: 300%; aspect-ratio: 1; top: 50%; left: 50%; z-index: -1; transform: translate(-50%, -50%); background: url('/brand/lpm-hallazgo-pattern.svg') center / 60px 60px repeat; opacity: 0; animation: approach-orbit 16s linear infinite paused; transition: opacity 240ms ease-out; pointer-events: none; }
-.alien-hero .button-text:is(:hover, :focus-visible) { border-color: #b7d7ee; background-color: #0b1428; color: #eef3ff; }
-.alien-hero .button-text:is(:hover, :focus-visible)::after { opacity: .18; animation-play-state: running; }
-@keyframes approach-orbit { to { transform: translate(-50%, -50%) rotate(-360deg); } }
-@media (prefers-reduced-motion: reduce) { .alien-hero .button-text::after { animation: none; } }
-@media (forced-colors: active) { .alien-hero .button-text { border-color: LinkText; } .alien-hero .button-text::after { display: none; } }
 .television-nav .station-toggle { border-left: 0; padding-left: 0; font-size: 15px; }
 .site-footer .footer-brand { display: inline-flex; padding-left: 0; color: var(--ink); }
-.site-footer .footer-brand:hover, .legal-header .brand:hover { color: var(--blue-text); }
+.site-footer .footer-brand:hover { color: var(--blue-text); }
 .station-testcard__brand { color: #eef3ff; }
-.alien-pillars .combined-center { width: 120px; height: 88px; padding: 12px; background: var(--bg); color: var(--blue-text); border-radius: 0; }
 .hero-subtitle { font-family: var(--serif); font-style: italic; font-weight: 400; }
-.legal-intro h1 em, .legal-cta h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; }
-.form-row > label, .concept-label, .tags, .team-roster__category, .system-node-marker, .footer-bottom { font-family: var(--mono); font-weight: 400; }
+.concept-label, .team-roster__category, .footer-bottom { font-family: var(--mono); font-weight: 400; }
 @media (min-width: 1001px) {
   .television-nav .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
   .television-nav .brand { margin-right: 0; justify-self: start; }
@@ -55,9 +46,8 @@
 }
 @media (max-width: 700px) {
   .television-nav .nav { padding-block: 8px; }
-  .television-nav .brand-logo--horizontal, .legal-header .brand-logo--horizontal { gap: 0; }
-  .television-nav .brand-logo__descriptor, .legal-header .brand-logo__descriptor { display: none; }
-  .legal-header .brand-logo__symbol { width: 96px; }
+  .television-nav .brand-logo--horizontal { gap: 0; }
+  .television-nav .brand-logo__descriptor { display: none; }
   .television-nav .brand-logo__symbol { width: 64px; }
   .television-nav .station-toggle, html[data-menu-state='ready'] .television-nav .station-toggle { padding-left: 0; }
 }

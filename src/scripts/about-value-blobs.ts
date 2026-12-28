@@ -1,11 +1,13 @@
 import { createValueSound } from './about-value-sound';
-import { Renderer, Program, Mesh, Triangle, RenderTarget } from 'ogl';
+import { Renderer, Program, Mesh, Triangle, RenderTarget, Texture } from 'ogl';
 import { vertex, fragment as heroWarpFragment } from './warp-text-shaders';
 
 // Map each shader's last visible change to the same end-of-motion frame.
 const finalPhase = [.62, .65, .75];
 
-// Three light narratives. The second pass retains the hero's optical material.
+// Drops of liquid chrome that become the object each value stands for. The metal
+// takes the object's outline and relief from its shape map, then settles into the
+// rendered object. The second pass keeps the hero's optical material.
 const sculptureFragment = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -13,93 +15,118 @@ out vec4 fragColor;
 uniform vec2 uResolution;
 uniform float uKind;
 uniform float uSceneTime;
-vec2 turn(vec2 p, float a) { return mat2(cos(a),-sin(a),sin(a),cos(a))*p; }
-const vec3 blue=vec3(.10,.28,1.0);
-const vec3 sky=vec3(.38,.73,1.0);
-const vec3 ice=vec3(.82,.95,1.0);
-const float PI=3.14159265359;
-vec3 lineLight(float distance,vec3 color) {
-  float d=abs(distance);
-  return color*(exp(-d*36.0)*.40+exp(-d*110.0)*.75)+ice*exp(-d*520.0)*.9;
+uniform sampler2D uObject;
+uniform sampler2D uShape;
+const float SIZE=.83;
+// A sphere's profile: distance at the rim, level at the centre so no point shows.
+float drop(vec2 p,vec2 center,float radius) {
+  float d=length(p-center);
+  return d>radius?radius-d:(radius*radius-d*d)/(2.0*radius);
 }
-vec3 orb(vec2 p,float radius,vec3 color) {
-  float distance=dot(p,p)/(radius*radius);
-  return color*exp(-distance*1.25)*.8+color*exp(-distance*5.0)*.9+ice*exp(-distance*20.0);
+float join(float a,float b,float k) {
+  float h=clamp(.5+.5*(a-b)/k,0.0,1.0);
+  return mix(b,a,h)+k*h*(1.0-h);
 }
-float resultRadius(float angle) { return .25+.045*cos(angle*4.0); }
-float aperture(vec2 p) {
-  vec2 q=turn(p,.22);
-  return (length(q/vec2(.30,.215))-1.0)*.215;
+float ripple(vec2 p) {
+  return sin(p.x*9.0+uSceneTime*1.7)*sin(p.y*8.0-uSceneTime*1.3)+.5*sin((p.x+p.y)*15.0+uSceneTime*2.3);
 }
-vec3 combine(vec2 p,float phase) {
-  float approach=smoothstep(.20,.48,phase);
-  float born=smoothstep(.47,${finalPhase[0]},phase);
-  float separation=mix(.27,.018,approach);
-  float floatY=.025*sin(uSceneTime*.9)*(1.0-approach);
-  vec3 sources=orb(p-vec2(-separation,floatY),.105,blue);
-  sources+=orb(p-vec2(separation,-floatY),.105,sky);
-  float angle=atan(p.y,p.x);
-  float outline=length(p)-resultRadius(angle);
-  vec3 result=lineLight(outline,mix(blue,sky,.5+.5*sin(angle)));
-  result+=orb(p,.13,blue)*.25;
-  float contact=exp(-pow((phase-.49)/.04,2.0));
-  vec3 flare=orb(p,.18,sky)*contact*.85;
-  return sources*(1.0-born)+result*born+flare;
+// Two perspectives meet.
+float combine(vec2 p,float phase) {
+  float approach=smoothstep(.10,.46,phase);
+  float apart=mix(.27,.11,approach);
+  float drift=.028*sin(uSceneTime*.9)*(1.0-approach);
+  return join(drop(p,vec2(-apart,drift),.20),drop(p,vec2(apart,-drift),.20),.10);
 }
-vec3 discover(vec2 p,float phase) {
-  float reveal=smoothstep(.18,${finalPhase[1]},phase);
-  float wipe=mix(-.48,.48,reveal);
-  float clarity=1.0-smoothstep(wipe-.065,wipe+.065,p.x);
-  float d=aperture(p);
-  vec3 blurred=sky*exp(-pow(d/.075,2.0))*.7;
-  blurred+=blue*exp(-dot(p,p)/.12)*.24;
-  vec3 sharp=lineLight(d,mix(blue,sky,.5+.5*p.y));
-  sharp+=orb(p,.045,sky)*.85;
-  float scan=exp(-pow((p.x-wipe)/.025,2.0))*exp(-dot(p,p)/.11);
-  scan*=smoothstep(.02,.15,reveal)*(1.0-smoothstep(.84,.99,reveal));
-  return mix(blurred,sharp,clarity)+ice*scan*.32;
+// One closed drop opens into a lens.
+float discover(vec2 p,float phase) {
+  float spread=smoothstep(.12,.44,phase);
+  vec2 center=mix(vec2(0.0),vec2(-.10,.10),spread);
+  return drop(p,center,mix(.22,.27,spread));
 }
-vec3 articulate(vec2 p,float phase) {
-  float joined=smoothstep(.18,.64,phase);
-  float separation=mix(.09,0.0,joined);
-  vec3 light=vec3(0.0);
-  for(int i=0;i<3;i++) {
-    float orientation=PI*.5+float(i)*PI*2.0/3.0;
-    vec2 direction=vec2(cos(orientation),sin(orientation));
-    vec2 q=p-direction*separation;
-    q=turn(q,(1.0-joined)*(float(i)-1.0)*.34);
-    float angle=atan(q.y,q.x);
-    float delta=atan(sin(angle-orientation),cos(angle-orientation));
-    float mask=1.0-smoothstep(PI/3.0-.065,PI/3.0+.065,abs(delta));
-    float radius=.26+.04*cos((angle-PI*.5)*3.0);
-    vec3 color=i==0?sky:(i==1?blue:mix(blue,sky,.5));
-    light+=lineLight(length(q)-radius,color)*mask;
-  }
-  float resolved=smoothstep(.60,${finalPhase[2]},phase);
-  light+=orb(p,.095,sky)*resolved*.4;
-  return light;
+// Three parts find their place, already in the positions of the gears.
+float articulate(vec2 p,float phase) {
+  float approach=smoothstep(.12,.52,phase);
+  vec2 a=mix(vec2(-.27,-.15),vec2(-.129,-.133),approach);
+  vec2 b=mix(vec2(.05,.27),vec2(.042,.228),approach);
+  vec2 c=mix(vec2(.34,-.10),vec2(.232,-.029),approach);
+  return join(join(drop(p,a,.21),drop(p,b,.14),.04),drop(p,c,.145),.04);
+}
+// Depth inside the metal, positive within it.
+float metal(vec2 p,float phase) {
+  return uKind<.5?combine(p,phase):(uKind<1.5?discover(p,phase):articulate(p,phase));
+}
+float relief(float depth) {
+  if(depth<0.0) return depth*3.0;
+  return sqrt(.4*depth);
+}
+// A studio of white softboxes and black flags, in neutral silver.
+vec3 chrome(vec3 n) {
+  vec3 r=reflect(vec3(0.0,0.0,-1.0),n);
+  float sweep=r.y+r.x*.28;
+  float light=mix(.24,.66,smoothstep(-.7,.7,sweep));
+  light+=.52*smoothstep(.22,.42,sweep)*(1.0-smoothstep(.62,.84,sweep));
+  light-=.36*smoothstep(-.56,-.38,sweep)*(1.0-smoothstep(-.24,-.10,sweep));
+  light+=.34*smoothstep(-.90,-.78,sweep)*(1.0-smoothstep(-.70,-.58,sweep));
+  light+=.26*smoothstep(.55,.80,r.x)*(1.0-smoothstep(.88,.98,r.x));
+  light*=mix(.22,1.0,smoothstep(.04,.42,n.z));
+  return vec3(.985,.99,1.0)*clamp(light,.04,1.0);
 }
 void main() {
   vec2 p=(vUv-.5)*vec2(uResolution.x/uResolution.y,1.0)*.86;
   float phase=mod(uSceneTime,11.0)/11.0;
   float envelope=smoothstep(0.0,.045,phase)*(1.0-smoothstep(.89,.995,phase));
-  vec3 light=uKind<.5?combine(p,phase):(uKind<1.5?discover(p,phase):articulate(p,phase));
-  vec3 background=vec3(.03137,.05490,.14118);
-  // Soft exposure preserves luminous blue edges without blowing out the field.
-  vec3 color=background+(1.0-exp(-light*1.35))*envelope;
-  fragColor=vec4(color,1.0);
+  float finish=uKind<.5?${finalPhase[0]}:(uKind<1.5?${finalPhase[1]}:${finalPhase[2]});
+  float form=smoothstep(finish-.24,finish-.055,phase);
+  float settle=smoothstep(finish-.13,finish,phase);
+
+  vec2 uv=p/SIZE+.5;
+  vec2 inside=step(vec2(0.0),uv)*step(uv,vec2(1.0));
+  float within=inside.x*inside.y;
+  vec4 shape=texture(uShape,clamp(uv,0.0,1.0));
+  float objectDepth=(shape.r-.5)*.4*SIZE-(1.0-within)*length(uv-clamp(uv,0.0,1.0));
+
+  // The surface is restless only while it changes form.
+  float restless=.25+form*(1.0-form)*4.0;
+  float wave=ripple(p)*.0065*restless*(1.0-settle);
+  float free=metal(p,phase);
+  float depth=mix(free,objectDepth,form)+wave;
+
+  const vec2 e=vec2(.004,0.0);
+  float hx=relief(metal(p+e.xy,phase)+ripple(p+e.xy)*.0065*restless)-relief(metal(p-e.xy,phase)+ripple(p-e.xy)*.0065*restless);
+  float hy=relief(metal(p+e.yx,phase)+ripple(p+e.yx)*.0065*restless)-relief(metal(p-e.yx,phase)+ripple(p-e.yx)*.0065*restless);
+  vec3 liquid=normalize(vec3(-hx,-hy,e.x*2.0));
+  vec2 tilt=shape.gb*2.0-1.0;
+  vec3 solid=vec3(tilt,sqrt(max(.02,1.0-dot(tilt,tilt))));
+  vec3 n=normalize(mix(liquid,solid,form));
+
+  float pixel=.86/uResolution.y;
+  float cover=smoothstep(-pixel,pixel,depth);
+  vec4 poured=vec4(chrome(n)*cover,cover);
+
+  // The finished object surfaces through the metal, from the upper left.
+  vec4 object=texture(uObject,clamp(uv+tilt*.03*(1.0-settle),0.0,1.0))*within;
+  float front=dot(p,vec2(.55,-.55))+ripple(p)*.03+.5;
+  float surfaced=smoothstep(front-.16,front+.16,settle*1.5-.25);
+  fragColor=mix(poured,object,surfaced)*envelope;
 }`;
 
 const playTime = 3.3;
 const cycle = 11;
 const stagger = 2.2;
 
-function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void) {
+function createValueBlob(host: HTMLElement, kind: number, onReady: () => void, onFailure: () => void) {
   const endTime = finalPhase[kind] * cycle;
   let renderer: Renderer | undefined, target: RenderTarget | undefined;
+  let objectTexture: Texture | undefined, shapeTexture: Texture | undefined;
   let geometry: Triangle | undefined, sculpture: Program | undefined, warp: Program | undefined;
   let sculptureMesh: Mesh | undefined, warpMesh: Mesh | undefined, canvas: HTMLCanvasElement | undefined;
   let failed = false, inactive = true, slot = 0, sceneTime = .88;
+  // The still image doubles as the texture, so the object is downloaded once.
+  const object = host.querySelector<HTMLImageElement>('.about-value__still')!;
+  const shape = new Image();
+  let loaded = false;
+  shape.src = host.dataset.valueShape!;
+  Promise.all([object.decode(), shape.decode()]).then(() => { loaded = true; onReady(); }, () => onContextLost());
   let previous = -1;
   const resolution = new Float32Array([1, 1]);
   const clicks = Array.from({ length: 4 }, () => [0.5, 0.5, 0, 0]);
@@ -151,7 +178,9 @@ function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void)
       gl.clearColor(0, 0, 0, 0);
       target = new RenderTarget(gl, { width: 1, height: 1, depth: false, premultiplyAlpha: true });
       geometry = new Triangle(gl);
-      sculpture = new Program(gl, { vertex, fragment: sculptureFragment, depthTest: false, depthWrite: false, uniforms: { uResolution: { value: resolution }, uKind: { value: kind }, uSceneTime: { value: sceneTime } } });
+      objectTexture = new Texture(gl, { image: object, premultiplyAlpha: true, minFilter: gl.LINEAR_MIPMAP_LINEAR });
+      shapeTexture = new Texture(gl, { image: shape, generateMipmaps: false, minFilter: gl.LINEAR });
+      sculpture = new Program(gl, { vertex, fragment: sculptureFragment, depthTest: false, depthWrite: false, uniforms: { uResolution: { value: resolution }, uKind: { value: kind }, uSceneTime: { value: sceneTime }, uObject: { value: objectTexture }, uShape: { value: shapeTexture } } });
       warp = new Program(gl, { vertex, fragment: heroWarpFragment, transparent: true, depthTest: false, depthWrite: false, uniforms: {
         uTextTexture: { value: target.texture }, uResolution: { value: resolution }, uPointer: { value: new Float32Array([.5, .5]) }, uPointerActive: { value: 0 },
         uTime: { value: kind * 2.7 }, uWarpStrength: { value: .45 }, uWarpScale: { value: 1 }, uSpeed: { value: .55 },
@@ -171,7 +200,7 @@ function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void)
     inactive = false;
     if (!createRenderer() || !canvas || !warp || !sculpture) return;
     const progress = Math.min(playTime, Math.max(0, seconds));
-    // The final half second fades through the shader's navy background.
+    // The final half second fades the object out and the drops back in.
     const reset = Math.max(0, (seconds - (cycle - .55)) / .55);
     const next = reset ? (8.8 + reset * 3.08) % cycle : .88 + (endTime - .88) * (progress / playTime);
     const interactive = pointer.active > .001 || pointer.target || clicks.some(click => click[3]);
@@ -215,7 +244,7 @@ function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void)
   host.addEventListener('pointercancel', leave);
   host.addEventListener('pointerdown', ripple);
   return {
-    draw, fallback, available: () => !failed,
+    draw, fallback, available: () => !failed, ready: () => loaded,
     destroy() {
       layout.disconnect();
       host.removeEventListener('pointermove', move);
@@ -224,6 +253,7 @@ function createValueBlob(host: HTMLElement, kind: number, onFailure: () => void)
       host.removeEventListener('pointerdown', ripple);
       canvas?.removeEventListener('webglcontextlost', onContextLost);
       geometry?.remove(); sculpture?.remove(); warp?.remove();
+      for (const texture of [objectTexture, shapeTexture]) if (renderer && texture) renderer.gl.deleteTexture(texture.texture);
       if (renderer && target) {
         renderer.gl.deleteFramebuffer(target.buffer);
         target.textures.forEach(texture => renderer!.gl.deleteTexture(texture.texture));
@@ -239,18 +269,20 @@ export function initValueBlobs(root: HTMLElement) {
   const stacked = matchMedia('(max-width: 760px)');
   const hosts = [...root.querySelectorAll<HTMLElement>('[data-value-visual]')];
   const sound = createValueSound();
-  const scenes = hosts.map((host, i) => createValueBlob(host, i, refresh));
+  const scenes = hosts.map((host, i) => createValueBlob(host, i, refresh, refresh));
   const visible = hosts.map(() => false);
   // Time since each scene started. Negative while it waits for its turn or
   // fades back to the start before a replay. Null until it first plays.
   const clocks = hosts.map<number | null>(() => null);
   const replaying = hosts.map(() => false);
-  // Reuses the shader's own fade through navy back to the first frame.
+  // Reuses the shader's own fade back to the first frame.
   const rewind = .55;
   let nextStartAt = 0;
   let frame = 0, last = 0, elapsed = 0;
   const page = document.documentElement;
   const active = (i: number) => visible[i] && scenes[i].available();
+  // The visible scenes start together once their metal has loaded, so their order holds.
+  const loading = () => scenes.some((scene, i) => active(i) && !scene.ready());
   // Marks a finished scene so the cursor shows it can be replayed.
   const setReplayable = (i: number, value: boolean) => {
     if (hosts[i].hasAttribute('data-value-replayable') !== value) hosts[i].toggleAttribute('data-value-replayable', value);
@@ -292,7 +324,7 @@ export function initValueBlobs(root: HTMLElement) {
       hosts.forEach((_, i) => setReplayable(i, false));
     }
     const run = available && !document.hidden && !root.closest('[inert]') &&
-      !page.dataset.navArrival && !page.dataset.navigationPhase && visible.some((_, i) => active(i));
+      !page.dataset.navArrival && !page.dataset.navigationPhase && !loading() && visible.some((_, i) => active(i));
     if (!run) {
       cancelAnimationFrame(frame);
       last = frame = 0;
