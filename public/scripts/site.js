@@ -90,7 +90,8 @@ const contactSection = document.querySelector('#contacto');
 if (floatingContact && 'IntersectionObserver' in window) {
   const hero = document.querySelector('#inicio');
   const reveal = document.querySelector('[data-hero-reveal]');
-  let pastHero = !hero || hero.getBoundingClientRect().bottom <= 0;
+  // Pages without a hero offer it once the visitor starts to scroll, so it never covers the opening.
+  let pastHero = hero ? hero.getBoundingClientRect().bottom <= 0 : scrollY > 0;
   const contactBounds = contactSection?.getBoundingClientRect();
   let contactVisible = !!contactBounds && contactBounds.top < innerHeight && contactBounds.bottom > 0;
   const coveredControls = new Set();
@@ -109,6 +110,7 @@ if (floatingContact && 'IntersectionObserver' in window) {
     syncFloatingContact();
   }, { threshold: 0 });
   if (hero) sections.observe(hero);
+  else window.addEventListener('scroll', () => { pastHero = true; syncFloatingContact(); }, { passive: true, once: true });
   if (contactSection) sections.observe(contactSection);
   const controlClearance = new IntersectionObserver(entries => {
     for (const entry of entries) {

@@ -9,10 +9,10 @@ const t = getTranslator(Astro.url.pathname);
 const locale = getLocale(Astro.url.pathname);
 const filters = usefulWorkFilters();
 ---
-<section class:list={['work-showcase', { 'work-showcase--standalone': standalone }]} id="trabajo" data-work-list aria-labelledby="work-title">
+<section class:list={['work-showcase', { 'work-showcase--standalone': standalone }]} id="trabajo" data-work-list data-image-lens aria-labelledby="work-title">
   <div class="work-showcase__inner">
     <header class="work-index-heading">
-      {standalone ? <h1 id="work-title">{t('Trabajos')}</h1> : <h2 id="work-title">{t('Trabajos')}</h2>}
+      {standalone ? <h1 class="page-title" id="work-title">{t('Trabajos')}</h1> : <h2 id="work-title">{t('Trabajos')}</h2>}
       {filters.length > 0 && <div class="work-filters" role="group" aria-label={t('Filtrar por servicio')} hidden>
         {filters.map(service => <button type="button" data-work-filter={service.id} aria-pressed={service.id === 'all'}>{t(service.label)}</button>)}
       </div>}
@@ -23,15 +23,14 @@ const filters = usefulWorkFilters();
         const detail = projectDetails[project.type];
         return <article id={project.id} class="work-index-item" data-work-item data-services={detail.filters.join(' ')}>
           <a class="work-project-link" href={projectPath(project, locale)} data-work-link data-no-transition>
-            <div class="work-project-image" style={`view-transition-name: work-${project.type}`}><img data-skeleton src={projectImage(project)} alt={t(project.title)} width="1440" height="810" loading="eager" data-work-media /></div>
-            <div class="work-project-caption"><h3>{t(project.category)}</h3><Icon name="arrow" /></div>
+            <div class="work-project-image" style={`view-transition-name: work-${project.type}`}><img data-skeleton src={projectImage(project)} alt={t(project.title)} width="1440" height="810" loading="eager" data-lens-image /></div>
+            <div class="work-project-caption"><h3 class="block-title">{t(project.category)}</h3><Icon name="right" /></div>
             <p class="work-project-title">{t(project.title)}</p>
             <dl class="work-project-meta"><div><dt>{t('Rubro')}</dt><dd>{t(detail.industry)}</dd></div><div><dt>{t('Servicios')}</dt><dd>{detail.services.map(service => t(service)).join(' · ')}</dd></div></dl>
-            <span class="work-concept-label">{t('Caso de cliente')}</span>
           </a>
         </article>;
       })}
     </div>
   </div>
 </section>
-<script>import '../scripts/work-showcase'; import '../scripts/work-curve';</script>
+<script>import '../scripts/work-showcase'; import '../scripts/image-lens';</script>
