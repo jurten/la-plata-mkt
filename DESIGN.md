@@ -162,19 +162,6 @@ components:
     padding: 14px 22px
   button-outline-hover:
     backgroundColor: '{colors.surface}'
-  button-text:
-    backgroundColor: transparent
-    textColor: '{colors.ink}'
-    typography: '{typography.button}'
-    padding: 14px 0
-  button-text-hover:
-    textColor: '{colors.blue-text}'
-  nav-cta:
-    backgroundColor: '{colors.blue}'
-    textColor: '#fff'
-    typography: '{typography.navigation-action}'
-    rounded: '{rounded.small}'
-    padding: 10px 16px
   input:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.ink}'
