@@ -119,6 +119,5 @@
 .contact-form:is([data-state="error"],[data-state="spam"],[data-state="invalid"],[data-state="rate_limit"]) .form-status { color: var(--error); }
 .form-buttons { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px; }
 .form-buttons [hidden] { display: none; }
-.form-buttons button.text-link { padding: 0; background: transparent; border: 0; font-family: inherit; }
 @media (max-width: 1000px) { .contact-page { gap: 40px; } }
 @media (max-width: 700px) { .contact-page { grid-template-columns: 1fr; gap: 40px; } .form-fields { grid-template-columns: 1fr; } }

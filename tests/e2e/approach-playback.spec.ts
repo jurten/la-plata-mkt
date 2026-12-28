@@ -52,7 +52,7 @@ test('espera mientras alguien lee, con el menú abierto o fuera de pantalla', as
   await expect(root.locator('[aria-current] [data-approach-clock]')).toHaveCSS('animation-play-state', 'paused');
   await page.mouse.move(2, 2);
   await expect(root).toHaveAttribute('data-approach-playback', 'running');
-  await page.locator('#enfoque-marketing .inline-link').focus();
+  await page.locator('#enfoque-marketing .button').focus();
   await expect(root).toHaveAttribute('data-approach-playback', 'waiting');
   await page.evaluate(() => (document.activeElement as HTMLElement).blur());
   await expect(root).toHaveAttribute('data-approach-playback', 'running');

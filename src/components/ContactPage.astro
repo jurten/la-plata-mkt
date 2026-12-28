@@ -23,7 +23,7 @@ const siteKey = readRuntimeEnv('PUBLIC_TURNSTILE_SITE_KEY', import.meta.env.PUBL
       <div class="privacy-field"><label><input type="checkbox" name="privacyAccepted" required aria-describedby="error-privacyAccepted" /><span>{t('Leí y acepto la')} <a href={pagePath('privacy', locale)} target="_blank" rel="noopener">{t('política de privacidad')}</a></span></label><span class="field-error" id="error-privacyAccepted" data-error="privacyAccepted"></span></div>
       <div data-turnstile role="group" aria-label={t('Verificación antispam')}></div>
       <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
-      <div class="form-buttons"><button class="button button-primary" type="submit" disabled>{t('Enviar mensaje')}</button><button class="text-link" type="button" data-new-inquiry hidden>{t('Escribir otra consulta')}</button></div>
+      <div class="form-buttons"><button class="button button-primary" type="submit" disabled>{t('Enviar mensaje')}</button><button class="button button-outline" type="button" data-new-inquiry hidden>{t('Escribir otra consulta')}</button></div>
       <noscript><p>{t('Para usar el formulario necesitás JavaScript. También podés escribirnos por email o WhatsApp.')}</p></noscript>
     </form>
   </section>
