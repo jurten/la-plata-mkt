@@ -9,6 +9,8 @@ const panels = ['#enfoque-marketing', '#enfoque-tecnologia', '#enfoque-metodo'];
 async function open(page: Page, path = '/') {
   await page.route('https://js.hs-scripts.com/**', route => route.fulfill({ body: '' }));
   await page.goto(path);
+  // Playwright scrolls the page itself if the opening transition still covers its target.
+  await expect(page.locator('[data-page-transition]')).toBeHidden();
   await page.evaluate(() => document.fonts.ready);
   const root = page.locator('[data-approach]');
   await expect(root).toHaveAttribute('data-approach-enabled', '');
