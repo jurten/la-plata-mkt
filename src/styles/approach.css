@@ -26,8 +26,10 @@
 @media (forced-colors: active) { .approach-method li::before, .approach-method li::after { background: CanvasText !important; } }
 .approach-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .approach-service-list { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 24px 0 12px; list-style: none; max-width: 52ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.approach-service-list li { padding: 0; }
-.approach-copy > .inline-link { color: var(--blue-text); }
+/* Services are read, not pressed: a dot marks each one, and only the button has a box. */
+.approach-service-list li { position: relative; padding: 0 0 0 18px; }
+.approach-service-list li::before { content: ''; position: absolute; top: calc(.75em - 3px); left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-text); }
+.approach-copy > .button { margin-top: 12px; }
 .approach-stage { position: relative; padding-block: clamp(16px, 3svh, 40px) clamp(24px, 4svh, 56px); }
 .approach-copy h3 { margin: 0; font: 700 clamp(40px, 5.2vw, 76px)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 .approach-copy p { max-width: 34ch; margin: 24px 0 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
@@ -100,10 +102,9 @@
   [data-approach-enabled] .approach-sentence { display: block; text-align-last: justify; }
   html[lang^='es'] [data-approach-enabled] #enfoque-metodo .approach-copy p { font-size: 7.35cqi; }
   [data-approach-enabled] .approach-copy br.approach-line { display: none; }
-  [data-approach-enabled] .approach-service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: none; margin: clamp(16px, 3svh, 32px) 0 0; font-size: clamp(14px, 2.2cqi, 19px); }
-  [data-approach-enabled] .approach-service-list li { padding-block: clamp(6px, 1.2svh, 12px); border-top: 1px solid var(--line); }
+  [data-approach-enabled] .approach-service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2svh, 12px) 24px; max-width: none; margin: clamp(16px, 3svh, 32px) 0 0; font-size: clamp(14px, 2.2cqi, 19px); }
   [data-approach-enabled] .approach-service-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  [data-approach-enabled] .approach-copy > .inline-link { display: flex; min-height: clamp(44px, 7svh, 60px); border-top: 1px solid var(--line); font-size: clamp(15px, 2.4cqi, 20px); }
+  [data-approach-enabled] .approach-copy > .button { margin-top: clamp(16px, 3svh, 32px); font-size: clamp(15px, 2.2cqi, 19px); }
 }
 
 @media (max-width: 700px) {
