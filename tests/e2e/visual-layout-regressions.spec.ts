@@ -14,8 +14,8 @@ for (const route of ['/', '/privacidad/']) {
         clipped: [...document.querySelectorAll('h1, h2, h3, h4, input, textarea')].filter((node) => {
           const element = node as HTMLElement;
           // Screen-reader headings are clipped on purpose. Stage names are scaled down,
-          // which scrollWidth ignores; system-journey.spec.ts measures them as drawn.
-          if (element.matches('.approach-sr-only, [data-system-journey] *')) return false;
+          // which scrollWidth ignores; system-story.spec.ts measures them as drawn.
+          if (element.matches('.approach-sr-only, [data-system-story] *')) return false;
           return element.scrollWidth > element.clientWidth + 1;
         }).map((node) => node.textContent),
       }));

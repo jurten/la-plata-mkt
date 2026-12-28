@@ -203,13 +203,15 @@ components:
 
 # Design System: La Plata Marketing
 
-## The complete system as a journey, 2026-12-23
+## The complete system as one client's story, 2026-12-27
 
-The user chose three references for "El sistema completo": MyBox's numbered expanding bands, Lento's colour flooding the stages, and GreenSock's light travelling a path. `SystemJourney.tsx` joins them in a single motion. A light follows a winding route through the seven stages, pulls a cobalt liquid front behind it and opens each band as it enters. The light is also the clock: it crosses each open band in 6.5 seconds, the finished system stays lit for 3.2 seconds, and the liquid then recedes to the start.
+After trying six directions, the user chose the client story for "El sistema completo". `SystemStory.tsx` follows Sofía, an invented client of an invented business, Casa Norte, from the ad to the sale. The scene has one device and one message. The device is a phone for the first four stages and reshapes into the business's screen for the last three. The message changes shape with it: ad button, form field, chat bubble, contact card, card on a board and confirmed sale. The message and the replies always step slightly out of the screen, so they are what the eye follows.
 
-Scrolling never drives it. Choosing a band, or reaching one with the keyboard, sends the light there and ends the automatic advance. There is no visible pause button, following the user's earlier request for this section. Up to 1250px the same journey runs downwards in rows. Both layouts keep a constant height, so opening a stage never moves the page. Shades step from night to cobalt, with Venta in the pure brand cobalt.
+On wide screens the title, stage list and current text share the left column, and the open stage's line shows the time left. Below 900px the list becomes seven progress marks above the text. Below 1200px the business's screen is a tall one. The device rests on a pool of brand sky (`#b7d7ee`) that spreads with it. Every measure inside the scene is in em, so it scales as one drawing, and the section keeps a constant height.
 
-The server renders every stage. React hydrates from the bundle one screen before the section, because the CSP rejects Astro's inline island loader. Reduced motion and the global pause make each choice instant; forced colours keep the bands without the artwork; no JavaScript shows all seven stages open. Geometry lives in `src/lib/system-journey.ts`. This supersedes the desktop cylinder and the Circular Gallery for this section; the starfield and its liquid edges remain. No dependency is added.
+Time or a click moves the story; scrolling never does. Choosing a stage holds it, pressing the message moves to the next stage, and a visible Pausar / Reproducir control follows the approved mockup. Timings live in `src/lib/system-story.ts`. Changes of shape are CSS transitions keyed to `data-stage` and `data-b1` to `data-b5`.
+
+The server renders every stage. React hydrates from the bundle one screen before the section, because the CSP rejects Astro's inline island loader. Reduced motion and the global pause show how each stage ends; forced colours keep the list without the scene; no JavaScript shows all seven texts. The scene is hidden from assistive technology because the list carries the same information. "Historia de ejemplo" stays visible: nothing in the story is a client or a result. The kitchen photograph is licensed in `public/licenses/pexels-cocina.txt`. No dependency is added. This supersedes the light-led bands of 2026-12-23.
 
 ## Touch portfolio Coverflow, 2026-11-20
 

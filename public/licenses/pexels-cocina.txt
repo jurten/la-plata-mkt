@@ -1,0 +1,7 @@
+Kitchen photograph, used in "El sistema completo"
+Files: public/system/cocina-anuncio.webp, public/system/cocina-web.webp
+Photographer: Keegan Checks
+Source: https://www.pexels.com/photo/contemporary-kitchen-design-with-blue-cabinets-10117737/
+License: https://www.pexels.com/license/ (free commercial use, modification allowed, attribution not required)
+
+Changes: cropped, and the teal cabinets recoloured to the brand's cobalt.
