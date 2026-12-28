@@ -93,12 +93,13 @@ test('native project zoom is enabled on supporting browsers', async ({ page, bro
 test('curve enhancement restores original media with reduced motion and context loss', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'WebGL support differs in headless Firefox');
   await page.goto('/trabajos/');
-  await expect(page.locator('[data-work-curved]')).toHaveCount(4);
+  // Only the images on screen are curved: the first row of two.
+  await expect(page.locator('[data-work-curved]')).toHaveCount(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.work-curve-canvas')).toHaveCount(0);
   await expect(page.locator('[data-work-curved]')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('[data-work-curved]')).toHaveCount(4);
+  await expect(page.locator('[data-work-curved]')).toHaveCount(2);
   await page.locator('.work-curve-canvas').dispatchEvent('webglcontextlost');
   await expect(page.locator('[data-work-curved]')).toHaveCount(0);
   await expect(page.locator('.work-curve-canvas')).toHaveCount(0);
