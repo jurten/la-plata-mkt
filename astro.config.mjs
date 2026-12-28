@@ -35,4 +35,10 @@ export default defineConfig({
   devToolbar: { enabled: false },
   server: { host: '127.0.0.1' },
   security: { allowedDomains },
+  vite: {
+    build: {
+      // The CSP only runs scripts served as files, so never inline the small ones.
+      assetsInlineLimit: (filePath) => (/\.m?js$/.test(filePath) ? false : undefined),
+    },
+  },
 });

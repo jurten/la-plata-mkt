@@ -172,6 +172,22 @@ export function verifyPrerenderedHtmlPages(renderedPages, explicitPublicSiteValu
   return artifactMode;
 }
 
+// The CSP has no 'unsafe-inline' for scripts: browsers silently drop inline ones.
+export function verifyNoInlineScripts({ path, html }) {
+  const visit = (node) => {
+    if (node.tagName === 'script') {
+      const attributes = new Map((node.attrs ?? []).map((attribute) => [attribute.name, attribute.value]));
+      const isData = /^application\/(?:ld\+)?json$/i.test(trimHtmlWhitespace(attributes.get('type') ?? ''));
+      if (!attributes.has('src') && !isData) {
+        const code = (node.childNodes ?? []).map((child) => child.value ?? '').join('').trim();
+        throw new Error(`${path} tiene un script inline que la CSP bloquea: ${code.slice(0, 120)}`);
+      }
+    }
+    for (const child of node.childNodes ?? []) visit(child);
+  };
+  visit(parse(html, { scriptingEnabled: true }));
+}
+
 export async function verifyBuild() {
   const generatedConfig = JSON.parse(await readFile('dist/server/wrangler.json', 'utf8'));
   if (generatedConfig.keep_vars !== true) {
@@ -181,6 +197,7 @@ export async function verifyBuild() {
   const renderedPages = await Promise.all(
     pageFiles.map(async (page) => ({ ...page, html: await readFile(page.path, 'utf8') })),
   );
+  renderedPages.forEach(verifyNoInlineScripts);
   const artifactMode = verifyPrerenderedHtmlPages(renderedPages, process.env.PUBLIC_SITE_URL);
   console.log(`Verified ${renderedPages.length} prerendered HTML pages (${artifactMode}).`);
 }
