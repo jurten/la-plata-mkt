@@ -203,6 +203,28 @@ components:
 
 # Design System: La Plata Marketing
 
+## Full spaces, 2026-12-28
+
+The user pointed out that too much empty space recurs across the site and authorized fixing six places, including landing sections and the shared footer. The rule for them: each one fits in the window of a common monitor (1366×650, 1920×757 and 1920×950 are the reference windows), and inside it type is large and visuals fill their column.
+
+- **Projects on the landing:** on the desktop rail every panel uses the height between the menu and the progress line. The mock pages are drawn in container units, so they grow with the panel, and each card settles before it rests. The closing sentence is a cobalt panel in display type.
+- **Cómo trabajamos:** the user said the two loose columns felt random, because the title promised a method and the text began with the audience. It is now an ordered list of four steps named with verbs (Conversamos, Diagnosticamos, Definimos, Trabajamos) on one continuous line, horizontal on desktop and vertical below 1000px. The audience is a short note beside the title.
+- **Trabajos:** two large projects per row, or three when a filter leaves three, so no project sits alone. `work-showcase.ts` writes the count to `data-visible`.
+- **Nosotros:** a one-line title over the three portraits in one row.
+- **Footer:** a display title with large WhatsApp and email rows; navigation and location share the other column.
+
+`tests/e2e/full-spaces.spec.ts` measures all of this. Touch, reduced-motion and dark presentations keep their structure.
+
+## The complete system as one client's story, 2026-12-27
+
+After trying six directions, the user chose the client story for "El sistema completo". `SystemStory.tsx` follows Sofía, an invented client of an invented business, Casa Norte, from the ad to the sale. The scene has one device and one message. The device is a phone for the first four stages and reshapes into the business's screen for the last three. The message changes shape with it: ad button, form field, chat bubble, contact card, card on a board and confirmed sale. The message, the replies and the cards always stay inside the device's screen, at the user's request.
+
+After the first review the user asked for larger stage names, a title in one line, no Pausar button and less empty space, and noted that empty space recurs across the site. They then asked for it to fit on a standard monitor. From 900px one unit, `--u`, comes from the window's height and width and sizes the title, the list and the scene, so the whole story is visible at once and links to `#sistema` arrive with everything in the window. The title holds one line; from 1200px the phone rises beside it. The stage names are display type (about 45px in a 1920×757 window) in a list as tall as the scene, and the open stage's line shows the time left. A pool of brand sky (`#b7d7ee`) fills the scene's column; during the phone stages it carries the caption in large type beside the phone, and from 1200px the business's screen takes the scene with the caption above it, in the title's row. Below 900px the list becomes seven progress marks above the text. Below 1200px the business's screen is a tall one. Every measure inside the scene is in em, so it scales as one drawing, and the section keeps a constant height.
+
+Time or a click moves the story; scrolling never does. Choosing a stage holds it, which is also how a visitor stops the automatic advance, and pressing the message moves to the next stage. There is no separate pause control, at the user's request. Timings live in `src/lib/system-story.ts`. Changes of shape are CSS transitions keyed to `data-stage` and `data-b1` to `data-b5`.
+
+The server renders every stage. React hydrates from the bundle one screen before the section, because the CSP rejects Astro's inline island loader. Reduced motion and the global pause show how each stage ends; forced colours keep the list without the scene; no JavaScript shows all seven texts. The scene is hidden from assistive technology because the list carries the same information. "Historia de ejemplo" stays visible: nothing in the story is a client or a result. The kitchen photograph is licensed in `public/licenses/pexels-cocina.txt`. No dependency is added. This supersedes the light-led bands of 2026-12-23.
+
 ## Touch portfolio Coverflow, 2026-11-20
 
 The user selected Swiper Coverflow as the only mobile/tablet treatment and removed the comparison selector, navigation arrows, visible counter, swipe hint and team link beneath the gallery. At widths up to 1250px or with coarse/non-hover input, horizontal swipes explore the three existing conceptual projects while vertical panning stays native. The closing desktop panel is hidden in this touch presentation. Keep only the gallery and existing project information/actions, with a modest gap before Nosotros; desktop retains its Trionn sequence.

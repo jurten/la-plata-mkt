@@ -67,7 +67,8 @@ async function initializePortfolio() {
       gsap.set(stage, { x: -exit * innerWidth });
       gsap.set(progressBar, { scaleX: progress });
       projects.forEach((project, index) => {
-        const entry = gsap.utils.clamp(0, 1, (rail - (index - .65) * innerWidth * .5) / (innerWidth * .45));
+        // Settled by the time its panel is fully in view, so it never rests over the progress line.
+        const entry = gsap.utils.clamp(0, 1, (rail - (index - .65) * innerWidth * .5) / (innerWidth * .32));
         const inner = project.querySelector<HTMLElement>('.featured-project-inner');
         gsap.set(inner, { y: (1 - entry) * 180, rotationX: (1 - entry) * -12, transformPerspective: 1200 });
       });

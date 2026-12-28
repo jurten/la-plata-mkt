@@ -27,12 +27,16 @@ const locale = getLocale(Astro.url.pathname);
             <div class="featured-project-inner">
               <a class="featured-shot" href={projectPath(project, locale)} tabindex="-1" aria-hidden="true"><img src={projectImage(project)} alt="" width="1440" height="810" loading="lazy" decoding="async" draggable="false" /></a>
               <div class="concept-description">
-                <div class="concept-caption"><span>{t(project.category)}</span><span class="concept-label">{t("Caso de cliente")}</span></div>
-                <h3>{t(project.title)}</h3>
-                <p>{t(project.summary)}</p>
-                <div class="featured-project-links">
-                  <FeaturedLink href={projectPath(project, locale)} label={t("Ver el trabajo")} />
-                  <FeaturedLink href={whatsappHref} label={t("Tengo un proyecto parecido")} />
+                <div class="concept-heading">
+                  <div class="concept-caption"><span>{t(project.category)}</span><span class="concept-label">{t("Caso de cliente")}</span></div>
+                  <h3>{t(project.title)}</h3>
+                </div>
+                <div class="concept-body">
+                  <p>{t(project.summary)}</p>
+                  <div class="featured-project-links">
+                    <FeaturedLink href={projectPath(project, locale)} label={t("Ver el trabajo")} />
+                    <FeaturedLink href={whatsappHref} label={t("Tengo un proyecto parecido")} />
+                  </div>
                 </div>
               </div>
             </div>
@@ -41,7 +45,7 @@ const locale = getLocale(Astro.url.pathname);
         </div>
         </div>
         <div class="featured-panel featured-closing">
-          <div><p>{t("Cada negocio necesita")}<br />{t("una conexión distinta")}</p><FeaturedLink href="#nosotros" label={t("Conocé al equipo")} /></div>
+          <div><p>{t("Cada negocio necesita")}{" "}{t("una conexión distinta")}</p><FeaturedLink href="#nosotros" label={t("Conocé al equipo")} /></div>
         </div>
       </div>
       <div class="featured-progress" aria-hidden="true"><span>{t("Explorá las conexiones")}</span><div><i></i></div><span>{t("Nosotros")} <Icon name="right" /></span></div>

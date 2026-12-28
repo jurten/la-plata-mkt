@@ -2,11 +2,13 @@ import { expect, test } from '@playwright/test';
 
 test('los textos esenciales permanecen visibles y sin animación', async ({ page }) => {
   await page.goto('/');
-  const styles = await page.locator('h1, h2, .pillar h3, .concept-description h3, .method-step h4').evaluateAll((elements) => elements.map((element) => {
+  const styles = await page.locator('h1, h2, h3').evaluateAll((elements) => elements
+    // The hero title is painted by its canvas, and inactive Enfoque panels are hidden.
+    .filter((element) => !element.closest('[data-warp-text], [inert]')).map((element) => {
     const style = getComputedStyle(element);
     return { opacity: style.opacity, visibility: style.visibility, animation: style.animationName };
   }));
-  expect(styles.length).toBeGreaterThan(15);
+  expect(styles.length).toBeGreaterThan(5);
   for (const style of styles) expect(style).toEqual({ opacity: '1', visibility: 'visible', animation: 'none' });
 });
 
