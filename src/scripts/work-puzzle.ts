@@ -22,8 +22,9 @@ if (root) {
       timeline.from(piece, { ...SCATTER[index % SCATTER.length], scale: .82, opacity: 0, duration: .9, ease: 'back.out(1.3)' }, index * .16);
     });
     timeline.from(labels, { opacity: 0, y: 14, duration: .5, stagger: .08, ease: 'power2.out' }, '>-.5');
-    const arrival = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const arrival = new IntersectionObserver(entries => {
+      // A busy page can deliver several records at once, oldest first.
+      if (!entries.some(entry => entry.isIntersecting)) return;
       arrival.disconnect();
       timeline.play();
     }, { threshold: .4 });
