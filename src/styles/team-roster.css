@@ -4,8 +4,8 @@
 .about-section[data-team-layout] > .wrap { height: 100%; }
 .team-roster { position: relative; min-width: 0; min-height: var(--scene-height, 100svh); padding-block: clamp(112px, 14svh, 160px) clamp(24px, 5svh, 56px); color: var(--ink); }
 .team-roster__header, .team-roster__footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.team-roster__header h2 { font: 500 clamp(24px, 2.2vw, 32px)/1.1 var(--display); letter-spacing: -.025em; }
-.team-roster__stage { position: relative; min-height: 0; margin-block: 40px; }
+.team-roster__header h2 { font: 700 clamp(40px, 5.2vw, 76px)/1.02 var(--display); letter-spacing: -.035em; }
+.team-roster__stage { position: relative; min-height: 0; margin-block: clamp(20px, 3.4svh, 40px); }
 .flowing-team { --flowing-band-color: var(--brand-cobalt, #1536f1); --flowing-band-ink: #fff; }
 .flowing-team__list { position: relative; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); height: 100%; min-height: 0; margin: 0; padding: 0; list-style: none; }
 .flowing-team__row { position: relative; min-width: 0; min-height: 100px; overflow: hidden; border-top: 1px solid var(--line); container-type: size; }
@@ -53,7 +53,6 @@
 }
 @media (max-width: 700px) {
   .team-roster { padding-top: 96px; padding-bottom: 16px; }
-  .team-roster__header h2 { font-size: 24px; }
   .team-roster__header, .team-roster__footer { gap: 12px; }
   .team-roster__stage { margin-block: 24px; }
   .flowing-team__choice { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 10px; padding: 12px 6px; }

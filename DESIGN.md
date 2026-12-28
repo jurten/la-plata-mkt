@@ -205,7 +205,7 @@ components:
 
 ## Inner pages: one role, one look, 2026-12-28
 
-The user asked for coherence across pages, in layout, styles and effects. These rules cover every page built on `SiteLayout.astro` (Trabajos, cases, Nosotros, Contacto, Privacidad, 404). The landing keeps its own rules. Where an older section disagrees about these pages, this one wins. `src/styles/page-roles.css` defines the roles; a page picks a role and does not set its own values.
+The user asked for coherence across pages, in layout, styles and effects. These rules cover every page built on `SiteLayout.astro` (Trabajos, cases, Nosotros, Contacto, Privacidad, 404). The landing keeps its own rules, and since 2026-12-28 shares the link style (blue, never capitals, same arrows), the 4px image corners, the left margin and the size of its section titles, “El Equipo” included. Where an older section disagrees about these pages, this one wins. `src/styles/page-roles.css` defines the roles; a page picks a role and does not set its own values.
 
 **Styles**
 
@@ -215,6 +215,7 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 - **Actions:** one solid button for the page's main step; `.text-link` for everything else.
 - **Arrows:** → another page here, ← back, ↗ leaves the site, ↓ further down.
 - **Images:** 4px corners, on the page margins.
+- **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. The clay puzzle belongs to the cases, in each client's colours.
 - **Focus:** one 2px outline, 4px away.
 - **Cases** open with the client's name, the same words as the card in Trabajos, and the site directly under it.
 
@@ -224,7 +225,7 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 | --- | --- |
 | Changing page | The curtain. The image zoom is only for a project whose image carries over (Trabajos ↔ its case) |
 | Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`) |
-| A scene arriving | It plays once on its own clock: the Nosotros lights, the Brios pieces, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
+| A scene arriving | It plays once on its own clock: the Nosotros chrome, the puzzle in each case, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
 | Pointing | Only things that can be clicked react |
 | First scroll | The floating WhatsApp button appears. It is absent where the page already ends in a contact action (Contacto, Privacidad, 404) |
 
