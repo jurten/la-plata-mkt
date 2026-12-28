@@ -151,6 +151,8 @@ for (const path of ['/', '/en/']) {
           for (const part of el.querySelectorAll('.story-frame, .story-token, .story-reply, .story-reminder')) {
             if (part.checkVisibility({ visibilityProperty: true }) && over(caption, part.getBoundingClientRect())) found.push(`caption ${at} under ${part.className}`);
           }
+          const heading = el.querySelector('.story-title')!.getBoundingClientRect();
+          if (over(heading, caption) || over(heading, el.querySelector('.story-frame')!.getBoundingClientRect())) found.push(`title covered ${at}`);
           if (caption.left < 0 || caption.right > innerWidth) found.push(`caption off screen ${at}`);
           if (token.left < 0 || token.right > innerWidth) found.push(`token off screen ${at}`);
           const face = el.querySelector('.story-face[data-on]')!;
@@ -163,7 +165,7 @@ for (const path of ['/', '/en/']) {
         const line = text(title);
         const box = el.getBoundingClientRect();
         if (title.offsetHeight > parseFloat(getComputedStyle(title).fontSize) * 1.2 || line.right > box.right + 1) found.push('title wraps or overflows');
-        if (line.width < box.width * (innerHeight > 700 ? .9 : .7)) found.push(`title ${Math.round(line.width)} of ${Math.round(box.width)}`);
+        if (line.width < box.width * (innerWidth < 1200 ? .9 : .48)) found.push(`title ${Math.round(line.width)} of ${Math.round(box.width)}`);
         const names = [...el.querySelectorAll('.story-name')].map(name => ({ size: parseFloat(getComputedStyle(name).fontSize), right: text(name).right }));
         if (innerWidth >= 900) {
           const scene = el.querySelector('.story-scene')!.getBoundingClientRect();
@@ -178,6 +180,21 @@ for (const path of ['/', '/en/']) {
       if (found.length) problems[`${width}x${height}`] = found;
     }
     expect(problems).toEqual({});
+  });
+}
+
+// Browser windows on common monitors: 1366x768, 1536x864, 1440x900 and 1920x1080, with and without extra toolbars.
+for (const [width, height] of [[1280, 650], [1366, 650], [1440, 780], [1536, 730], [1920, 757], [1920, 950], [2560, 1300]]) {
+  test(`la historia completa entra en una ventana de ${width}×${height} al llegar por su enlace`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const story = await openStory(page);
+    await page.locator('a[href="#sistema"]').first().evaluate(link => (link as HTMLAnchorElement).click());
+    await expect.poll(() => page.locator('#sistema').evaluate(el => Math.abs(Math.round(el.getBoundingClientRect().top)))).toBeLessThanOrEqual(2);
+    const header = await page.locator('header').first().evaluate(el => el.getBoundingClientRect().bottom);
+    const box = (await story.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(header);
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
   });
 }
 

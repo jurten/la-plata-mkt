@@ -6,7 +6,9 @@
 .system-orbit-transition path { fill: var(--bg); }
 .system-orbit-transition-bottom { inset: auto 0 -1px; transform: scaleY(-1); }
 
-/* The title crosses the whole section in one line; --title is its measured width in em. */
+/* --u is the drawing's unit on wide screens. Registered, so its container units resolve once, on .story. */
+@property --u { syntax: '<length>'; inherits: true; initial-value: 14px; }
+/* The title holds one line; --title is its measured width in em. */
 [data-system-story] { container-type: inline-size; }
 .story { --morph: cubic-bezier(.7, 0, .15, 1); --title: 8.75; --shift: 0em; --lift: 0em; display: grid; gap: 24px; }
 .story:lang(en) { --title: 9.35; }
@@ -44,20 +46,33 @@
 
 /* Side by side: the list is as tall as the scene, and its names share out whatever the open stage leaves. */
 @media (min-width: 900px) {
-  .story { --name: clamp(32px, min(4vw, calc((100svh - 290px) / 7.7)), 96px); --text: clamp(19px, 1.4vw, 32px); --points: clamp(17px, 1.15vw, 25px); grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); gap: clamp(20px, 2vw, 40px) clamp(28px, 2.5vw, 56px); }
-  .story-title { grid-column: 1 / -1; }
-  .story-guide { display: flex; }
-  .story-stages { display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: calc(var(--name) * 7.7 + var(--text) * 2.64 + var(--points) * 4.2 + 32px); }
-  .story-stages button { display: block; min-height: 40px; font: 500 var(--name)/1.1 var(--display); letter-spacing: -.03em; }
+  /* Cancels the page's 120px scroll padding: links arrive at the section's edge, with the whole story in the window. */
+  .system-section { scroll-margin-top: -120px; }
+  .story { --u: clamp(11px, min(calc((100cqi - 28px) * .0164), calc((100svh - 172px - 11cqi) / 42)), 19px); --name: min(calc(var(--u) * 3.3), 4.2cqi); --text: max(17px, calc(var(--u) * 1.4)); --points: max(15px, calc(var(--u) * 1.15)); grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); gap: 20px clamp(28px, 2.5vw, 56px); }
+  .story-title { grid-area: 1 / 1 / 2 / -1; }
+  .story-guide { display: flex; grid-area: 2 / 1; }
+  .story-scene { grid-area: 2 / 2; }
+  .story-note { grid-area: 3 / 1; font-size: 15px; }
+  .story-stages { display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: calc(var(--name) * 7.7 + var(--text) * 2.6 + var(--points) * 4.05 + 14px); }
+  .story-stages button { display: block; font: 500 var(--name)/1.1 var(--display); letter-spacing: -.03em; }
   .story-name { position: relative; display: block; }
   .story-name::after { content: ''; position: absolute; inset: auto 0 -.02em; height: max(2px, .055em); background: #eef3ff; transform: scaleX(0); transform-origin: 0 0; }
   [data-active] .story-name::after { transform: scaleX(var(--story-progress, 0)); }
   .story-heading { display: none; }
   .story-detail { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 700ms var(--motion-ease-out), opacity 180ms ease, visibility 0s 700ms; }
   .story-detail > div { min-height: 0; overflow: hidden; }
-  .story-detail p { padding-top: 12px; }
-  .story-detail ul { gap: 0; padding-bottom: 8px; }
+  .story-detail p { padding-top: 6px; line-height: 1.3; }
+  .story-detail ul { gap: 0; margin-top: 4px; padding-bottom: 4px; line-height: 1.35; }
   .story-stages [data-active] .story-detail { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 700ms var(--motion-ease-out), opacity 420ms ease 200ms, visibility 0s; }
+}
+
+/* On a computer the whole story fits in the window: the title shares its row with the top of the device. */
+@media (min-width: 1200px) {
+  .system-section .perspective-study { --edge: clamp(72px, 12svh, 170px); padding-block: max(100px, calc(var(--edge) + 12px)); }
+  .system-orbit-transition { height: var(--edge); }
+  .story { --u: clamp(11px, min(calc((100cqi - 56px) * .0106), calc((88svh - 52px) / 42), calc((100svh - 146px) / 42)), 28px); --name: calc(var(--u) * 3.1); --text: max(17px, calc(var(--u) * 1.45)); grid-template-rows: auto 1fr; row-gap: calc(var(--u) * 1.1); }
+  .story-title { z-index: 1; justify-self: start; font-size: calc(var(--u) * 6.8); line-height: .9; pointer-events: none; }
+  .story-scene { grid-area: 1 / 2 / 3 / 3; }
 }
 
 /* The scene. Everything inside is measured in em from its centre, so it scales as one drawing. */
@@ -253,7 +268,7 @@
 /* With room beside it, the device moves aside: the sky fills the scene and carries the caption in large type. */
 @media (min-width: 640px) {
   .story { --phone: 19cqi; --shift: var(--phone); }
-  .story-stagebox { margin: 0; font-size: clamp(11.5px, min(calc(100cqi / 42), calc((100svh - 100px) / 42)), 19px); }
+  .story-stagebox { margin: 0; font-size: clamp(11.5px, calc(100cqi / 42), 19px); }
   .story .story-blob, .story[data-stage] .story-blob { width: 100cqi; height: 37em; margin: -18.5em 0 0 -50cqi; border-radius: 30% 36% 32% 28% / 44% 50% 42% 48%; rotate: none; }
   .story[data-stage='1'] .story-blob, .story[data-stage='5'] .story-blob { border-radius: 36% 29% 27% 35% / 50% 43% 49% 41%; }
   .story[data-stage='2'] .story-blob { border-radius: 28% 34% 36% 30% / 41% 51% 45% 49%; }
@@ -266,27 +281,28 @@
   .story-stagebox .story-moment small { margin-bottom: .5em; color: #2f3e68; font-size: max(1.15em, 16px); }
 }
 
+@media (min-width: 900px) { .story-stagebox { font-size: var(--u); } }
+
 /* Wide enough for the business to have a desktop screen, which takes the whole scene. */
 @media (min-width: 1200px) {
   .story { --phone: 24cqi; }
   /* Replies belong to the phone, so they fade where they were while the device moves on. */
   .story-reply { --shift: var(--phone); --lift: 0em; }
-  .story[data-side='business'] { --shift: 0em; --lift: -1.6em; }
-  .story-stagebox { font-size: clamp(12px, min(calc(100cqi / 65), calc((100svh - 100px) / 42)), 26px); }
-  /* Behind the business's screen it shows above and beside it, never under the caption. */
-  .story[data-side='business'] .story-blob { height: 38.4em; margin-top: -21.4em; }
-  .story-moment span { width: calc(68cqi - 13em); }
+  .story[data-side='business'] { --shift: 0em; --lift: 3.6em; }
+  /* The sky starts under the title; only the phone rises beside it. */
+  .story .story-blob, .story[data-stage] .story-blob { height: 34.8em; margin-top: -13.8em; }
+  .story[data-side='business'] .story-blob { height: 33.5em; margin-top: -13.15em; }
+  .story-moment span { top: calc(50% + 3.6em); width: calc(68cqi - 13em); }
   .story-moment b { font-size: 5.6em; }
   .story-stagebox .story-moment small { font-size: max(1.5em, 16px); }
-  [data-side='business'] .story-frame { width: 62em; height: 38em; }
-  /* The business's screen is drawn a fifth larger than the phone's. */
-  .story-screen:is(.story-screen-4, .story-screen-5, .story-screen-6) { width: 50.84em; height: 30.84em; font-size: 1.2em; }
-  .story-face:is(.story-face-person, .story-face-sale) { font-size: 1.2em; }
+  [data-side='business'] .story-frame { width: 62em; height: 34.5em; }
+  .story-screen:is(.story-screen-4, .story-screen-5, .story-screen-6) { width: 56.48em; height: 31.02em; font-size: 1.08em; }
+  .story-face:is(.story-face-person, .story-face-sale) { font-size: 1.08em; }
 
-  /* The caption returns under the screen, in one line. */
-  .story-moment span:nth-child(n+5) { inset: calc(50% + 19.4em) 0 auto; display: flex; justify-content: center; align-items: baseline; gap: .8em; width: auto; color: #eef3ff; translate: none; }
-  .story-moment span:nth-child(n+5) b { font-size: 1.7em; line-height: 1.1; letter-spacing: -.025em; }
-  .story-stagebox .story-moment span:nth-child(n+5) small { margin: 0; color: #a9b9e2; font-size: max(1.15em, 16px); }
+  /* The caption closes the title's row, over the screen's right corner. */
+  .story-moment span:nth-child(n+5) { inset: 0 0 auto auto; display: flex; flex-direction: column; justify-content: flex-end; width: auto; height: 6.1em; color: #eef3ff; text-align: right; translate: none; }
+  .story-moment span:nth-child(n+5) b { font-size: 2.3em; line-height: 1.1; letter-spacing: -.03em; }
+  .story-stagebox .story-moment span:nth-child(n+5) small { margin: 0 0 .1em; color: #a9b9e2; font-size: max(1.15em, 15px); }
 
   .story-side { inset: 0 auto 0 0; display: block; width: 10.8em; height: auto; padding: 1.3em .8em; }
   .story-side p { margin-bottom: 1.6em; padding-left: .5em; }
@@ -294,12 +310,12 @@
   .story-side > [data-here] { background: #fff; color: #0b1430; font-weight: 600; }
   .story-main { inset: 0 1.4em 0 12.2em; }
   .story-main h4 { top: .85em; }
-  .story-search { display: block; inset: 4.4em auto auto 0; width: 17.6em; padding: .55em 1em; border: 1px solid #ccd7f0; border-radius: .7em; color: #55627f; }
-  .story-people { inset: 7.7em auto auto 0; width: 17.6em; }
+  .story-search { display: block; inset: 4.4em auto auto 0; width: 20em; padding: .55em 1em; border: 1px solid #ccd7f0; border-radius: .7em; color: #55627f; }
+  .story-people { inset: 7.7em auto auto 0; width: 20em; }
   .story-people > div { height: 4.3em; }
   .story-people > div:nth-child(n+2) { display: flex; }
   .story-people > div:nth-child(5) { border: 0; }
-  .story[data-stage='4'] .story-token { --x: 19.4em; --y: .1em; width: 25.8em; height: 33.4em; }
+  .story[data-stage='4'] .story-token { --x: 18.7em; --y: 0em; width: 26.7em; height: 30.6em; }
   .story-face-person { padding: 1.5em; }
   .story-face-person :is(dl, ul) { gap: .65em; margin-top: 1.4em; }
   .story-face-person :is(ul, blockquote) { padding-top: 1.3em; }
@@ -312,22 +328,22 @@
   .story-lanes strong + p { margin-top: 10.6em; }
   /* The place her card leaves behind, or is about to take. */
   .story-lanes > div::before { content: ''; position: absolute; inset: 3.7em .7em auto; height: 8.9em; border: 1.5px dashed #a9b9dd; border-radius: .9em; }
-  .story[data-stage='5'] .story-token { --x: -8.7em; --y: -2.7em; width: 15.4em; height: 10.7em; }
-  .story[data-stage='5'][data-b2] .story-token { --x: 6.45em; --y: -2.7em; }
-  .story[data-stage='5'][data-b4] .story-token { --x: 21.6em; --y: -2.7em; }
+  .story[data-stage='5'] .story-token { --x: -9.85em; --y: -2.4em; width: 16.1em; height: 9.6em; }
+  .story[data-stage='5'][data-b2] .story-token { --x: 5.85em; --y: -2.4em; }
+  .story[data-stage='5'][data-b4] .story-token { --x: 21.55em; --y: -2.4em; }
   [data-stage='5'] .story-face-person { padding: 1em .9em; }
   [data-stage='5'] .story-face-person header { gap: .6em; white-space: nowrap; }
   [data-stage='5'] .story-face-person header strong { font-size: 1em; }
   .story-face-person .story-task { top: 5.3em; left: 1em; }
-  .story-reminder { --x: 13em; --y: -14.4em; font-size: 1.15em; }
+  .story-reminder { --x: 14em; --y: -14.3em; font-size: 1.05em; }
 
-  .story-route { inset: 4.8em auto auto 0; width: 17.6em; }
+  .story-route { inset: 4.8em auto auto 0; width: 20em; }
   .story-origin { display: block; }
   .story-origin img { width: 100%; height: 8.6em; margin-bottom: .7em; object-position: 50% 78%; }
   .story-route ol { margin-top: 1.4em; }
   .story-route li { height: 2.8em; }
   .story-route li + li::after { height: 2.1em; }
-  .story[data-stage='6'] .story-token { --x: 19.4em; --y: .1em; width: 25.8em; height: 30em; }
+  .story[data-stage='6'] .story-token { --x: 18.7em; --y: 0em; width: 26.7em; height: 28em; }
   .story-face-sale svg { width: 6.6em; margin-bottom: 1.4em; }
 }
 
