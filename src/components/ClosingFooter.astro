@@ -1,0 +1,48 @@
+---
+// The shared closing footer: the page dissolves into a grainy La Plata skyline.
+import '../styles/contact-footer.css';
+import { getLocale, getTranslator } from '../lib/i18n';
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+interface Props {
+  whatsappHref: string;
+  whatsappDisplay: string;
+  contactEmail: string;
+  links: { href: string; label: string }[];
+  brandHref: string;
+  topHref: string;
+}
+const { whatsappHref, whatsappDisplay, contactEmail, links, brandHref, topHref } = Astro.props;
+const t = getTranslator(Astro.url.pathname);
+// Where the buildings stand along the title, in ems: above its low letters.
+const [cathedral, museum] = getLocale(Astro.url.pathname) === 'en' ? [2.08, 2.74] : [2.44, 3.77];
+---
+<footer class="site-footer closing-footer" id="contacto" aria-labelledby="contact-title" data-footer-scene>
+  <div class="wrap">
+    <h2 id="contact-title" data-cathedral={cathedral} data-museum={museum}>{t("Hablemos")}</h2>
+    <div class="footer-directory">
+      <div class="footer-direct" role="group" aria-label={t("Canales de contacto directo")}>
+        <p>{t("La primera reunión es gratuita.")}</p>
+        <a class="footer-whatsapp" href={whatsappHref} aria-label={t("Escribir a La Plata Marketing por WhatsApp al {phone}", { phone: whatsappDisplay })}>
+          <span>{t("Por WhatsApp")}<strong>{whatsappDisplay}</strong></span><Icon />
+        </a>
+        <a class="footer-email" href={`mailto:${contactEmail}`} aria-label={t("Escribir por email a {email}", { email: contactEmail })}><span>{contactEmail}</span><Icon /></a>
+      </div>
+      <nav class="footer-explore" aria-label={t("Explorá La Plata Marketing")}>
+        <h3>{t("Navegá")}</h3>
+        {links.map(link => <a href={link.href}>{link.label}</a>)}
+      </nav>
+      <div class="footer-location">
+        <h3>{t("Desde La Plata")}</h3>
+        <p>{t("Trabajamos de forma remota con negocios de otras ciudades. Para proyectos locales, también podemos coordinar encuentros presenciales.")}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a class="footer-brand" href={brandHref} aria-label={t("La Plata Marketing, volver arriba")}><BrandLogo variant="horizontal" /></a>
+      <span>© 2026 LPM / La Plata, Argentina</span>
+      <a class="footer-top-link" href={topHref}>{t("Volver arriba")} <Icon name="arrow" /></a>
+    </div>
+  </div>
+  <canvas class="footer-landscape" aria-hidden="true"></canvas>
+</footer>
+<script>import '../scripts/footer-scene';</script>

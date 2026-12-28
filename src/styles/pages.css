@@ -124,4 +124,3 @@
 @media (max-width: 1000px) { .contact-page { gap: 40px; } }
 @media (max-width: 700px) { .contact-page { grid-template-columns: 1fr; padding-block: 40px 72px; gap: 40px; } .contact-intro h1 { font-size: clamp(44px,11vw,60px); } .contact-intro .contact-location { margin-top: 24px; } .form-fields { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .contact-intro .contact-location { display: none; } .contact-location-mobile { display: block; color: var(--muted); font-size: 15px; } }
-@media (max-width: 700px) { .closing-footer .footer-direct { order: 0; } .closing-footer .footer-explore { order: 1; } .closing-footer .footer-location { order: 2; } }
