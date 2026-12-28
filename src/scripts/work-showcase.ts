@@ -3,6 +3,7 @@ function initializeWorkShowcase() {
     const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-work-filter]')];
     const items = [...root.querySelectorAll<HTMLElement>('[data-work-item]')];
     const status = root.querySelector<HTMLElement>('[data-work-status]');
+    const grid = root.querySelector<HTMLElement>('.work-index-grid')!;
     const select = (value: string) => {
       filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workFilter === value)));
       let visible = 0;
@@ -10,6 +11,8 @@ function initializeWorkShowcase() {
         item.hidden = value !== 'all' && !item.dataset.services?.split(' ').includes(value);
         if (!item.hidden) visible++;
       });
+      // The grid keeps its rows full for whatever the filter leaves.
+      grid.dataset.visible = String(visible);
       if (status) status.textContent = (status.dataset.countLabel ?? '{count}').replace('{count}', String(visible));
       window.dispatchEvent(new Event('lpm:work-layout'));
     };
