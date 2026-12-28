@@ -13,6 +13,13 @@ test('la información clave mantiene el texto estático y privacidad enlaza a co
   await expect(page.locator('main').getByRole('link', { name: 'Volver a contacto' })).toHaveAttribute('href', '/contacto/');
 });
 
+test('los trabajos de la landing conservan su texto estático', async ({ page }) => {
+  await page.goto('/#trabajo');
+  await expect(page.locator('#brios-veterinaria h3')).toBeVisible();
+  // The rail moves these panels itself; splitting their text would fight it.
+  await expect(page.locator('.featured-stage .text-reveal-line')).toHaveCount(0);
+});
+
 test('las máscaras conservan el título de contacto y sus enlaces', async ({ page }) => {
   await page.goto('/#contacto');
   const title = page.locator('#contact-title');

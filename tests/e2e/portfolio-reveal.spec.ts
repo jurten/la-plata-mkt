@@ -4,62 +4,57 @@ for (const width of [390, 820, 1440]) {
   test(`work gallery uses native vertical flow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/trabajos/');
-    await expect(page.locator('[data-work-item]')).toHaveCount(4);
-    await expect(page.locator('[data-work-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-work-item]')).toHaveCount(2);
     expect(await page.locator('.work-index-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width < 701 ? 1 : 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const image of await page.locator('img[data-work-media]').all()) expect(await image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   });
 }
 
-test('service filters expose relevant projects and support keyboard reset', async ({ page }) => {
-  await page.goto('/trabajos/');
-  const web = page.locator('[data-work-filter="web"]');
-  await web.focus(); await page.keyboard.press('Enter');
-  await expect(page.locator('[data-work-item]:visible')).toHaveCount(2);
-  await expect(page.locator('#proyecto-juridico')).toBeVisible();
-  await expect(page.locator('#brios-veterinaria')).toBeVisible();
-  await expect(page.locator('[data-work-status]')).toHaveText('2 trabajos');
-  await expect(web).toBeFocused();
-  await page.locator('[data-work-filter="systems"]').click();
-  await expect(page.locator('[data-work-item]:visible')).toHaveCount(2);
-  await page.locator('[data-work-filter="all"]').click();
-  await expect(page.locator('[data-work-item]:visible')).toHaveCount(4);
+test('gallery lists only delivered client work, without filters that would not narrow it', async ({ page }) => {
+  for (const route of ['/trabajos/', '/en/work/']) {
+    await page.goto(route);
+    await expect(page.locator('#brios-veterinaria')).toBeVisible();
+    await expect(page.locator('#laumann-asociados')).toBeVisible();
+    await expect(page.locator('[id^="proyecto-"]')).toHaveCount(0);
+    await expect(page.locator('.work-filters')).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText(/estudio conceptual|concept stud/i);
+  }
+  expect((await page.request.get('/trabajos/proyecto-juridico/')).status()).toBe(404);
 });
 
 test('project opens a full case, retains its language and returns to its source', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/trabajos/');
-  await page.locator('#proyecto-juridico [data-work-link]').click();
-  await expect(page).toHaveURL('/trabajos/proyecto-juridico/');
-  await expect(page.locator('h1')).toHaveText('Credibilidad que convierte');
+  await page.locator('#laumann-asociados [data-work-link]').click();
+  await expect(page).toHaveURL('/trabajos/laumann-asociados/');
+  await expect(page.locator('h1')).toHaveText('Lo legal, en palabras simples');
+  await expect(page.locator('.work-case-reel video[data-work-motion]')).toHaveAttribute('src', /legal-transition.mp4$/);
+  await expect.poll(() => page.locator('.work-case-reel video').evaluate(v => !(v as HTMLVideoElement).paused)).toBe(true);
   await page.locator('.work-chapters a[href="#problema"]').click();
   await expect(page.locator('#problema')).toBeInViewport();
-  await expect(page.locator('.work-case')).toContainText('sin representar un encargo ni resultados de un cliente');
-  await expect(page.locator('#enlaces')).toHaveCount(0);
-  await expect(page.locator('[data-language-switcher] a[lang="en"]')).toHaveAttribute('href', /\/en\/work\/proyecto-juridico\//);
+  await expect(page.locator('#alcance li')).toHaveCount(5);
+  await expect(page.locator('#enlaces a')).toHaveAttribute('href', 'https://laumannasociados.com.ar/');
+  await expect(page.locator('[data-language-switcher] a[lang="en"]')).toHaveAttribute('href', /\/en\/work\/laumann-asociados\//);
   await page.locator('[data-work-back]').first().click();
-  await expect(page).toHaveURL('/trabajos/#proyecto-juridico');
-  await expect(page.locator('#proyecto-juridico')).toBeInViewport();
-  await page.goto('/en/work/proyecto-inmobiliario/');
+  await expect(page).toHaveURL('/trabajos/#laumann-asociados');
+  await expect(page.locator('#laumann-asociados')).toBeInViewport();
+  await page.goto('/en/work/laumann-asociados/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#problema h2')).toHaveText('The challenge');
-  await expect(page.locator('.work-case-cover img')).toHaveAttribute('src', /real-estate.en.png$/);
+  await expect(page.locator('h1')).toHaveText('Legal matters, in plain words');
   expect(errors).toEqual([]);
 });
 
-test('client cases are labelled as delivered work without the concept disclaimer', async ({ page }) => {
+test('client cases are labelled as delivered work', async ({ page }) => {
   await page.goto('/trabajos/');
   await expect(page.locator('#brios-veterinaria .work-concept-label')).toHaveText('Caso de cliente');
-  await expect(page.locator('#proyecto-juridico .work-concept-label')).toHaveText('Estudio conceptual');
   await page.locator('#brios-veterinaria [data-work-link]').click();
   await expect(page).toHaveURL('/trabajos/brios-veterinaria/');
   await expect(page.locator('h1')).toHaveText('Cuidado cercano, a un mensaje de distancia');
   await expect(page.locator('.work-case-toolbar')).toContainText('Caso de cliente');
-  await expect(page.locator('.work-case .work-disclosure')).toHaveCount(0);
-  await expect(page.locator('.work-case')).not.toContainText('sin representar un encargo');
   await expect(page.locator('.work-case > .work-case-reel:first-child video[data-work-motion]')).toHaveAttribute('src', /veterinary-transition.mp4$/);
-  await expect(page.locator('.work-case-cover')).toHaveCount(0);
+  await expect(page.locator('#enlaces')).toHaveCount(0);
   await expect(page.locator('.work-case-media-pair img').first()).toHaveAttribute('src', /veterinary.webp$/);
   await expect.poll(() => page.locator('.work-case-reel video').evaluate(v => !(v as HTMLVideoElement).paused)).toBe(true);
   await expect(page.locator('#propuesta')).toHaveCount(0);
@@ -110,10 +105,10 @@ test('no-JavaScript visitors can read the gallery and open complete cases', asyn
   const page = await context.newPage();
   await page.goto('/trabajos/');
   await expect(page.locator('.work-filters')).toBeHidden();
-  await expect(page.locator('[data-work-item]')).toHaveCount(4);
+  await expect(page.locator('[data-work-item]')).toHaveCount(2);
   await page.locator('[data-work-link]').last().click();
-  await expect(page.locator('h1')).toHaveText('Cada consulta, un próximo paso');
-  await expect(page.locator('#alcance')).toContainText('Integración de canales');
+  await expect(page.locator('h1')).toHaveText('Lo legal, en palabras simples');
+  await expect(page.locator('#alcance')).toContainText('Formulario de consulta');
   await expect(page.locator('[data-work-curved]')).toHaveCount(0);
   await context.close();
 });

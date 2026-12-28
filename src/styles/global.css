@@ -170,37 +170,11 @@ h2.display { font-size: clamp(40px, 4.6vw, 64px); }
 .content-disclosure { margin-top: 12px; font-size: 13px; }
 .experience-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
 .experience-card { min-width: 0; }
-.concept-preview { height: 400px; padding: 36px; overflow: hidden; border-radius: var(--radius); display: flex; align-items: center; }
-.preview-real-estate { background: #B7D7EE; }
-.preview-legal { background: #1536F1; }
-.concept-canvas { flex: 1; min-width: 0; padding: 24px; border-radius: 4px; color: #111318; background: #FFFDF7; }
-.estate-canvas { transform: rotate(-4deg); }
-.legal-canvas { transform: rotate(4deg); background: #F3EFE5; }
-.mock-nav, .mock-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.mock-nav { padding-bottom: 14px; border-bottom: 1px solid rgb(11 20 48 / 20%); font-size: 8px; }
-.mock-nav > span:first-child { font-family: var(--display); font-size: 17px; font-weight: 700; }
-.mock-nav > span:last-child, .mock-bottom > span:last-child { display: flex; gap: 8px; align-items: center; }
-.mock-nav .icon, .mock-bottom .icon { width: 12px; height: 12px; }
-.estate-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: center; min-height: 218px; }
-.estate-type { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.03em; line-height: 1.08; }
-.estate-type em { font-style: normal; color: #1536F1; }
-.estate-shapes { height: 170px; position: relative; }
-.arch { position: absolute; width: 88px; height: 146px; border-radius: 60px 60px 0 0; bottom: 0; }
-.arch-back { background: #F4C430; right: 0; height: 165px; }
-.arch-front { background: #1536F1; left: 0; }
-.estate-circle { position: absolute; background: #B7D7EE; width: 52px; height: 52px; border-radius: 50%; bottom: 0; right: 0; }
-.mock-bottom { padding-top: 14px; border-top: 1px solid rgb(11 20 48 / 20%); font-size: 7px; }
-.legal-composition { display: flex; min-height: 218px; justify-content: space-between; align-items: center; gap: 12px; }
-.legal-large { font-family: var(--display); font-size: clamp(24px, 2.1vw, 30px); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
-.legal-large em { font-style: normal; color: #1536F1; }
-.legal-symbol { font-family: var(--display); font-size: 110px; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
-.legal-symbol > span { color: #1536F1; }
 .concept-description { padding: 24px 2px 0; }
 .concept-caption { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 12px; color: var(--muted); }
 .concept-label { padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; }
 .concept-description h3 { font-family: var(--display); font-size: 36px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; }
 .concept-description > p { margin-top: 18px; color: var(--muted); max-width: 52ch; font-size: 15px; }
-.concept-description > .concept-scope { font-size: 12px; margin-top: 12px; }
 .experience-action { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 40px; margin-top: 40px; border-top: 1px solid var(--line); }
 .experience-action p { color: var(--muted); }
 
@@ -315,9 +289,6 @@ summary::-webkit-details-marker { display: none; }
   .hero h1 { font-size: 64px; }
   .section-head, .system-heading, .about-intro, .contact-layout, .faq-layout { gap: 48px; }
   .pillar-art { height: 220px; }
-  .concept-preview { height: 340px; padding: 24px; }
-  .concept-canvas { padding: 18px; }
-  .legal-symbol { font-size: 82px; }
   .system-flow { gap: 8px; }
   .system-node { padding-inline: 9px; }
   .system-node strong { font-size: 14px; }
@@ -358,15 +329,6 @@ summary::-webkit-details-marker { display: none; }
   .system-node strong { font-size: 17px; }
   .system-connector { top: auto; bottom: -13px; left: 27px; right: auto; transform: rotate(90deg); }
   .experience-grid { gap: 24px; }
-  .concept-preview { height: 300px; padding: 22px; }
-  .estate-layout, .legal-composition { min-height: 175px; }
-  .mock-nav > span:last-child, .mock-bottom > span:last-child { display: none; }
-  .estate-shapes { height: 125px; }
-  .arch { width: 62px; height: 104px; }
-  .arch-back { height: 120px; }
-  .estate-circle { width: 38px; height: 38px; }
-  .legal-symbol { font-size: 64px; }
-  .legal-large { font-size: 23px; }
   .concept-description h3 { font-size: 31px; }
   .about-intro { grid-template-columns: 1fr 1fr; }
   .about-intro > div > .about-statement { font-size: 21px; }
@@ -416,14 +378,6 @@ summary::-webkit-details-marker { display: none; }
   .system-map { margin-top: 36px; }
   .system-footnote { font-size: 23px; }
   .experience-grid { grid-template-columns: 1fr; gap: 44px; }
-  .concept-preview { height: 360px; padding: 32px; }
-  .estate-layout, .legal-composition { min-height: 218px; }
-  .estate-type { font-size: 32px; }
-  .legal-large { font-size: 31px; }
-  .legal-symbol { font-size: 100px; }
-  .estate-shapes { height: 165px; }
-  .arch { width: 85px; height: 142px; }
-  .arch-back { height: 160px; }
   .concept-description h3 { font-size: 33px; }
   .experience-action { flex-direction: column; align-items: flex-start; margin-top: 32px; padding-top: 28px; }
   .method-block { margin-top: 48px; }
@@ -468,15 +422,6 @@ summary::-webkit-details-marker { display: none; }
   .service-list { font-size: 14px; }
   .pillar .inline-link { font-size: 14px; }
   .path-details { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .concept-preview { height: 300px; padding: 22px; }
-  .concept-canvas { padding: 16px; }
-  .estate-layout, .legal-composition { min-height: 180px; }
-  .estate-type { font-size: 26px; }
-  .estate-shapes { height: 140px; }
-  .arch { width: 60px; height: 112px; }
-  .arch-back { height: 136px; }
-  .legal-large { font-size: 25px; }
-  .legal-symbol { font-size: 74px; }
   .method-steps { grid-template-columns: 1fr; }
   .method-step { position: relative; padding-left: 40px; }
   .method-step::before { position: absolute; top: 28px; left: 0; }
@@ -497,9 +442,6 @@ summary::-webkit-details-marker { display: none; }
 @media (min-width: 1600px) {
   .section-head { grid-template-columns: minmax(0, 1.45fr) minmax(34ch, .55fr); gap: clamp(64px, 6vw, 144px); }
   .pillars, .experience-grid, .method-steps, .capability-grid, .contact-layout, .faq-layout { column-gap: clamp(40px, 3.25vw, 88px); }
-  .concept-preview { height: clamp(460px, 27vw, 680px); }
-  .concept-canvas { padding: clamp(28px, 2vw, 52px); }
-  .estate-layout, .legal-composition { min-height: clamp(260px, 16vw, 410px); }
   .contact-layout { grid-template-columns: .8fr 1.2fr; }
 }
 @media (prefers-reduced-motion: reduce) {

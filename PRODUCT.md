@@ -60,7 +60,7 @@ The current information must be preserved. Reorganizing information into the thr
 - Existing brand palette: `src/styles/global.css` and `src/lib/themes.ts`.
 - Current brand sources: supplied `LPM_Guia_de_marca.html`, `LPM_Iconografia.xlsx`, and `LPM_Foto_de_perfil.png`; canonical vector `public/brand/lpm-logo.svg`, unchanged profile image `public/brand/lpm-profile.png`, and shared `src/components/BrandLogo.astro`.
 - Existing conceptual case information: `src/lib/case-studies.ts`.
-- The user confirmed there is no approved portfolio material available for publication. Do not treat named cases, client identities, results, or testimonials as approved.
+- On 2026-12-28 the user asked to publish Brios Clínica Veterinaria and Laumann & Asociados as works in `/trabajos/` and on the landing, replacing the conceptual placeholders. No results or testimonials are approved, and no other client identity is.
 - Repository captures in `artifacts/` are historical visual evidence, not verification of the current live site.
 
 ## Product Principles

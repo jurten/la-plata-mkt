@@ -17,7 +17,8 @@ function initializeWorkShowcase() {
       window.dispatchEvent(new Event('lpm:work-layout'));
     };
     filters.forEach(button => button.addEventListener('click', () => select(button.dataset.workFilter!)));
-    root.querySelector<HTMLElement>('.work-filters')!.hidden = false;
+    const filterBar = root.querySelector<HTMLElement>('.work-filters');
+    if (filterBar) filterBar.hidden = false;
     root.querySelectorAll<HTMLAnchorElement>('[data-work-link]').forEach(link => link.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       try {

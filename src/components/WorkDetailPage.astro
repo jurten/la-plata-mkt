@@ -2,7 +2,7 @@
 import SiteLayout from './SiteLayout.astro';
 import Icon from './Icon.astro';
 import { getTranslator, getLocale } from '../lib/i18n';
-import { projects, projectDetails, projectPath, projectImage, projectLabel, projectMotion, projectPuzzle, type Project } from '../lib/projects';
+import { projects, projectDetails, projectPath, projectImage, projectMotion, projectPuzzle, type Project } from '../lib/projects';
 import { contact } from '../lib/navigation';
 import '../styles/work-showcase.css';
 import '../styles/work-detail.css';
@@ -13,27 +13,23 @@ const locale = getLocale(Astro.url.pathname);
 const detail = projectDetails[project.type];
 const indexHref = `${locale === 'en' ? '/en/work/' : '/trabajos/'}#${project.id}`;
 const nextProject = projects[(projects.findIndex(item => item.id === project.id) + 1) % projects.length];
-const imageSrc = projectImage(project, locale);
-const isClient = project.kind === 'client';
 const motion = projectMotion(project);
 const puzzle = projectPuzzle(project);
-const links = [...detail.links, ...(project.url ? [{ label: 'Ver demo', url: project.url }] : [])];
+const links = [...detail.links, ...(project.url ? [{ label: 'Ver el sitio', url: project.url }] : [])];
 ---
 <SiteLayout title={`${t(project.category)} | La Plata Marketing`} description={t(project.summary)}>
   <article class="work-case" data-work-case>
-    {motion && <div class="work-case-reel" style={`view-transition-name: work-${project.type}`}><video src={motion.video} poster={motion.poster} width="1440" height="810" muted loop playsinline preload="auto" aria-label={t('Transición de entrada del sitio entregado')} data-work-motion></video></div>}
+    <div class="work-case-reel" style={`view-transition-name: work-${project.type}`}><video src={motion.video} poster={motion.poster} width="1440" height="810" muted loop playsinline preload="auto" aria-label={t('Recorrido por el sitio entregado')} data-work-motion></video></div>
     <header class="work-case-opening">
-      <div class="work-case-toolbar"><a href={indexHref} class="work-back" data-work-back data-no-transition><Icon name="right" />{t('Volver a trabajos')}</a><span>{t(projectLabel(project))}</span></div>
+      <div class="work-case-toolbar"><a href={indexHref} class="work-back" data-work-back data-no-transition><Icon name="right" />{t('Volver a trabajos')}</a><span>{t('Caso de cliente')}</span></div>
       <h1>{t(project.title)}</h1>
       <div class="work-case-intro"><p>{t(project.summary)}</p><dl><div><dt>{t('Proyecto')}</dt><dd>{t(project.category)}</dd></div><div><dt>{t('Rubro')}</dt><dd>{t(detail.industry)}</dd></div><div><dt>{t('Servicios')}</dt><dd>{detail.services.map(service => t(service)).join(' · ')}</dd></div></dl></div>
-      {!isClient && <p class="work-disclosure">{t('Son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.')}</p>}
     </header>
-    {!motion && <div class="work-case-cover" style={`view-transition-name: work-${project.type}`}><img data-skeleton src={imageSrc} alt={t(project.title)} width="1440" height={isClient ? 810 : 1080} data-work-media fetchpriority="high" /></div>}
     <nav class="work-chapters" aria-label={t('En este proyecto')}><a href="#problema">{t('El problema')}</a><a href="#alcance">{t('Las piezas')}</a>{links.length > 0 && <a href="#enlaces">{t('Ver el trabajo')}</a>}</nav>
-    <section class="work-case-section" id="problema"><h2>{t('El problema')}</h2><div><p class="work-case-statement">{t(detail.problem)}</p><p>{detail.context ? t(detail.context) : t('Este estudio conceptual explora una posible respuesta, sin representar un encargo ni resultados de un cliente.')}</p></div></section>
-    <div class:list={['work-case-media-pair', { 'work-case-media-pair--wide': isClient }]}>
-      <div><img data-skeleton src={imageSrc} alt={t(isClient ? 'Detalle visual del sitio entregado' : 'Detalle visual del estudio conceptual')} width="1440" height={isClient ? 810 : 1080} loading="lazy" data-work-media /></div>
-      <div><img data-skeleton src={projectImage(project, locale, 'type')} alt={t(isClient ? 'Detalle visual del sitio entregado' : project.title)} width="1440" height={isClient ? 810 : 1440} loading="lazy" data-work-media /></div>
+    <section class="work-case-section" id="problema"><h2>{t('El problema')}</h2><div><p class="work-case-statement">{t(detail.problem)}</p><p>{t(detail.context)}</p></div></section>
+    <div class="work-case-media-pair">
+      <div><img data-skeleton src={projectImage(project)} alt={t('Detalle visual del sitio entregado')} width="1440" height="810" loading="lazy" data-work-media /></div>
+      <div><img data-skeleton src={projectImage(project, 'type')} alt={t('Detalle visual del sitio entregado')} width="1440" height="810" loading="lazy" data-work-media /></div>
     </div>
     {puzzle
       ? <section class="work-case-section work-case-section--puzzle" id="alcance"><h2>{t('Las piezas')}</h2><div class="work-puzzle" data-work-puzzle>

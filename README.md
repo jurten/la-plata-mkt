@@ -16,7 +16,7 @@ El brief confirmado vive en `PRODUCT.md`, la dirección vigente en `docs/alien-r
 - Formulario, validación, honeypot, límite de 16 KiB, rate limit, Turnstile y adaptador de correo implementados.
 - Sin credenciales, el formulario funciona en **modo demo** y declara de forma explícita que no envió el email.
 - Con las cuatro variables requeridas, el formulario usa Turnstile y envía una notificación más una respuesta automática mediante Resend.
-- El portfolio del rediseño muestra solamente estudios conceptuales anónimos, con divulgación visible. La autorización de clientes no fue suministrada. `getCaseStudies` conserva su contrato de aprobación para futuras integraciones, pero la home solicita explícitamente la versión anónima: cambiar `PUBLIC_CASE_STUDIES_APPROVED` por sí solo no publica nombres en esta versión.
+- `/trabajos/` y `/en/work/` muestran solo trabajos entregados a clientes: Brios Clínica Veterinaria y Laumann & Asociados. La landing muestra los mismos dos. `getCaseStudies` conserva su contrato de aprobación para futuras integraciones, pero la home solicita explícitamente la versión anónima: cambiar `PUBLIC_CASE_STUDIES_APPROVED` por sí solo no publica nombres en esta versión.
 - Aviso de privacidad: responsable, proveedores y criterio de conservación completados.
 
 ## Stack

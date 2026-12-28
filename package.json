@@ -13,6 +13,7 @@
     "visual:audit": "node scripts/redesign-audit.mjs",
     "assets:favicon": "python scripts/generate-favicon.py",
     "assets:og": "node scripts/generate-og.mjs",
+    "assets:work": "node scripts/capture-client-work.mjs",
     "assets:brand": "npm run assets:favicon && npm run assets:og",
     "test": "vitest run",
     "test:watch": "vitest",

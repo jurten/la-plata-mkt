@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { pages, pageId } from '../../src/lib/navigation';
+import { projects } from '../../src/lib/projects';
 import { localizedPath } from '../../src/lib/i18n';
 
 it('resuelve todas las rutas, variantes sin barra y parejas de idiomas', () => {
@@ -11,4 +12,10 @@ it('resuelve todas las rutas, variantes sin barra y parejas de idiomas', () => {
     }
   }
   expect(pageId('/missing/')).toBeUndefined();
+  for (const { id } of projects) {
+    expect(pageId(`/trabajos/${id}/`)).toBe('work');
+    expect(localizedPath(`/trabajos/${id}/`, 'en')).toBe(`/en/work/${id}/`);
+    expect(localizedPath(`/en/work/${id}`, 'es')).toBe(`/trabajos/${id}/`);
+  }
+  expect(pageId('/trabajos/proyecto-juridico/')).toBeUndefined();
 });

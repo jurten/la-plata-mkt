@@ -9,7 +9,7 @@ for (const path of ['/', '/en/']) for (const viewport of windows) {
     await page.setViewportSize(viewport);
     await page.goto(path);
     await expect(page.locator('[data-portfolio-reveal]')).toHaveAttribute('data-enhanced', 'true');
-    for (const step of [.5, 1, 1.5]) {
+    for (const step of [.5, 1]) {
       await page.evaluate(step => scrollTo({ top: document.querySelector('.featured-work')!.getBoundingClientRect().top + scrollY + step * innerWidth, behavior: 'instant' }), step);
       await expect.poll(() => page.locator('.featured-belt').evaluate(el => Math.round(-el.getBoundingClientRect().left / innerWidth * 100) / 100)).toBeCloseTo(step, 1);
       const problems = await page.evaluate(() => {
@@ -21,12 +21,13 @@ for (const path of ['/', '/en/']) for (const viewport of windows) {
           const name = block.querySelector('h3, p')!.textContent;
           if (at.width < innerWidth * .42) found.push(`${name}: narrow`);
           if (at.height < innerHeight * .7) found.push(`${name}: short`);
-          for (const part of block.querySelectorAll('h3, p, a, .concept-canvas, .mock-bottom')) {
+          for (const part of block.querySelectorAll('h3, p, a, img')) {
             const inner = part.getBoundingClientRect();
             if (inner.bottom > line.top + 1 || inner.bottom > at.bottom + 1 || inner.right > at.right + 1) found.push(`${name}: ${part.className || part.tagName} overflows`);
           }
-          const canvas = block.querySelector('.concept-canvas');
-          if (canvas && canvas.scrollHeight > canvas.clientHeight + 1) found.push(`${name}: preview overflows`);
+          // The site capture stays the main thing in its panel.
+          const shot = block.querySelector('.featured-shot');
+          if (shot && shot.getBoundingClientRect().height < innerHeight * .4) found.push(`${name}: small capture`);
         }
         return found;
       });
@@ -69,11 +70,13 @@ for (const viewport of windows) {
 }
 
 for (const width of [820, 1366, 1920]) {
-  test(`ningún trabajo queda solo en su fila con cada filtro a ${width}px`, async ({ page }) => {
+  test(`ningún trabajo queda solo en su fila a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/trabajos/');
-    for (const filter of ['all', 'content', 'web', 'systems']) {
-      await page.locator(`[data-work-filter="${filter}"]`).click();
+    // Filters are offered only when one would narrow the list.
+    const filters = page.locator('[data-work-filter]');
+    for (let index = -1; index < await filters.count(); index++) {
+      if (index >= 0) await filters.nth(index).click();
       const empty = await page.locator('.work-index-grid').evaluate(grid => {
         const rows = new Map<number, number>();
         for (const item of grid.querySelectorAll('[data-work-item]:not([hidden])')) {
@@ -82,7 +85,7 @@ for (const width of [820, 1366, 1920]) {
         }
         return [...rows.values()].filter(right => right < grid.getBoundingClientRect().right - 2).length;
       });
-      expect(empty, filter).toBe(0);
+      expect(empty, `filter ${index}`).toBe(0);
     }
   });
 }
