@@ -1,7 +1,8 @@
 ---
-import SystemJourney from './SystemJourney';
+import SystemStory from './SystemStory';
 import { getTranslator } from '../lib/i18n';
 import { getSystemStages } from '../lib/system-stages';
+import { getSystemStory } from '../lib/system-story';
 const t = getTranslator(Astro.url.pathname);
 const blobPath = 'M0 0H1440V72C1400 70 1380 98 1320 91S1240 80 1200 83S1120 105 1080 78S1000 56 960 60S880 77 840 55S760 30 720 34S640 6 600 24S520 67 480 57S400 38 360 62S280 90 240 73S160 53 120 80S40 109 0 94Z';
 // A stable, irregular sky that needs neither a canvas nor an animation loop.
@@ -16,13 +17,12 @@ const stars = Array.from({ length: 170 }, () => ({ x: random() * 100, y: random(
   <svg class="system-orbit-transition" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path data-orbit-blob d={blobPath} />
   </svg>
-  <h2 id="system-title" class="system-journey-title">{t("El sistema")} {t("completo")}</h2>
-  <div data-system-journey><SystemJourney stages={getSystemStages(t)} label={t("Recorrido de publicidad a venta")} /></div>
+  <div data-system-story><SystemStory stages={getSystemStages(t)} story={getSystemStory(t)} title={`${t("El sistema")} ${t("completo")}`} label={t("Recorrido de publicidad a venta")} /></div>
   <svg class="system-orbit-transition system-orbit-transition-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path data-orbit-blob d={blobPath} />
   </svg>
 </div>
 <script>
-  import '../scripts/system-journey';
+  import '../scripts/system-story';
   import '../scripts/system-orbit-atmosphere';
 </script>
