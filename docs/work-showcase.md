@@ -22,6 +22,8 @@ Los tres ejemplos existentes siguen siendo estudios conceptuales. No se publican
 
 ## Movimiento y respaldos
 
+Actualización del 28 de diciembre de 2026: la curva inferior (`work-curve.ts`) se reemplazó por la lente compartida `image-lens.ts`, porque dos páginas deformaban las imágenes de dos maneras distintas y la curva las dejaba deformadas en reposo. Las piezas de Brios se arman una vez al llegar, sin seguir el scroll. La ficha abre con el nombre del cliente y el sitio debajo. «Siguiente proyecto» usa la cortina porque no comparte imagen. Las reglas vigentes están en `DESIGN.md`, “Inner pages: one role, one look”.
+
 La imagen del índice y la portada de su ficha comparten un nombre de View Transition. Los navegadores compatibles expanden el preview al navegar entre documentos; el resto conserva navegación HTML normal. La navegación de proyectos evita la transición circular del menú, que sigue disponible para las demás rutas.
 
 `work-curve.ts` presenta las imágenes visibles mediante OGL. El fragment shader desplaza el muestreo horizontal progresivamente en el borde inferior del viewport. El scroll sigue siendo nativo y solo programa un dibujo cuando cambia la posición, el tamaño, la visibilidad o el filtro. El canvas compone por encima de las barras fijas y recorta esa zona explícitamente para evitar cortes por oclusión del compositor. El botón de WhatsApp permanece encima. No hay un bucle permanente de renderizado.

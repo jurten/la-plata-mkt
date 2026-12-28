@@ -203,6 +203,33 @@ components:
 
 # Design System: La Plata Marketing
 
+## Inner pages: one role, one look, 2026-12-28
+
+The user asked for coherence across pages, in layout, styles and effects. These rules cover every page built on `SiteLayout.astro` (Trabajos, cases, Nosotros, Contacto, Privacidad, 404). The landing keeps its own rules. Where an older section disagrees about these pages, this one wins. `src/styles/page-roles.css` defines the roles; a page picks a role and does not set its own values.
+
+**Styles**
+
+- **Page title** (`.page-title`): one size everywhere, 5.6% of the window's width, limited by its height so the content below shows. Always on the shared left margin.
+- **Block title** (`.block-title`): sections, projects, people and values. Only “Conocé al equipo” is larger.
+- **Lead** (`.page-lead`): the grey introduction under a title. Grey explains, dark states.
+- **Actions:** one solid button for the page's main step; `.text-link` for everything else.
+- **Arrows:** → another page here, ← back, ↗ leaves the site, ↓ further down.
+- **Images:** 4px corners, on the page margins.
+- **Focus:** one 2px outline, 4px away.
+- **Cases** open with the client's name, the same words as the card in Trabajos, and the site directly under it.
+
+**Effects: one trigger, one response**
+
+| Trigger | Response |
+| --- | --- |
+| Changing page | The curtain. The image zoom is only for a project whose image carries over (Trabajos ↔ its case) |
+| Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`) |
+| A scene arriving | It plays once on its own clock: the Nosotros lights, the Brios pieces, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
+| Pointing | Only things that can be clicked react |
+| First scroll | The floating WhatsApp button appears. It is absent where the page already ends in a contact action (Contacto, Privacidad, 404) |
+
+Reduced motion and forced colours show every scene finished and every image flat. `tests/e2e/page-consistency.spec.ts` checks these rules.
+
 ## Full spaces, 2026-12-28
 
 The user pointed out that too much empty space recurs across the site and authorized fixing six places, including landing sections and the shared footer. The rule for them: each one fits in the window of a common monitor (1366×650, 1920×757 and 1920×950 are the reference windows), and inside it type is large and visuals fill their column.

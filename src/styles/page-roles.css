@@ -1,0 +1,28 @@
+/* One role, one look, for every page built on SiteLayout. The landing does not load this file.
+   Pages choose a role here instead of setting their own title size, link style or image corner. */
+.interior-page {
+  --page-start: 64px;
+  --page-end: clamp(96px, 9vw, 144px);
+  --image-radius: 4px;
+}
+/* Names the page. Limited by height too, so the content below it shows in a short window. */
+.page-title { font: 700 clamp(44px, min(5.6vw, 10.5svh), 104px)/1.04 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+/* Names a section, a project, a person or a value. */
+.block-title { font: 700 clamp(26px, 2.4vw, 44px)/1.12 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+/* Introduces the page under its title. */
+.page-lead { max-width: 46ch; color: var(--muted); font-size: clamp(18px, 1.5vw, 26px); line-height: 1.45; text-wrap: pretty; }
+/* Every action that is not the page's main button.
+   Arrows: right = another page here, left = back, up-right = leaves the site. */
+.text-link { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--blue-text); font-size: 17px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+.text-link .icon { width: 18px; height: 18px; }
+.icon--back { transform: rotate(180deg); }
+.interior-page main :focus-visible { outline: 2px solid var(--blue-text); outline-offset: 4px; box-shadow: none; }
+
+/* image-lens.ts: still images bend while the page moves and settle flat. */
+[data-image-lens] { isolation: isolate; }
+.image-lens-canvas { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+[data-lens-bent] { opacity: 0; }
+.about-person__portrait:has(> [data-lens-bent]) { background: transparent; }
+
+@media (max-width: 700px) { .interior-page { --page-start: 40px; --page-end: 72px; } }

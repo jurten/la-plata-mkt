@@ -11,9 +11,10 @@ const t = getTranslator(Astro.url.pathname);
 const locale = getLocale(Astro.url.pathname);
 const home = pagePath('home', locale);
 const links = [
-  ...(['home', 'work', 'about', 'contact', 'privacy'] as PageId[]).map(id => ({ href: pagePath(id, locale), label: t(pages[id].label) })),
-  { href: `${home}#que-hacemos`, label: t("Qué hacemos") },
+  { href: home, label: t(pages.home.label) },
+  { href: `${home}#soluciones`, label: t("Nuestro enfoque") },
   { href: `${home}#como-trabajamos`, label: t("Cómo trabajamos") },
+  ...(['work', 'about', 'contact', 'privacy'] as PageId[]).map(id => ({ href: pagePath(id, locale), label: t(pages[id].label) })),
 ];
 ---
 <ClosingFooter {...Astro.props} links={links} brandHref={home} topHref="#contenido" />
