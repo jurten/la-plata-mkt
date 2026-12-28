@@ -5,7 +5,6 @@
 .language-switcher a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .language-flag { display: block; flex: 0 0 auto; width: 20px; height: 14px; border-radius: 2px; }
 .television-nav .language-switcher { justify-self: end; color: #eef3ff; }
-.legal-header .language-switcher { margin-left: auto; }
 @media (max-width: 380px) { .television-nav .language-switcher a { gap: 4px; padding-inline: 5px; } .television-nav .language-flag { width: 17px; } }
 @media (prefers-reduced-motion: reduce) { .language-switcher a { transition: none; } }
 @media (forced-colors: active) { .language-switcher a[aria-current='true'] { outline: 1px solid LinkText; outline-offset: -3px; } }

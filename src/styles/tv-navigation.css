@@ -19,7 +19,6 @@
 html[data-station-open='true'] .site-home .topbar.television-nav { background: #080e1d; }
 .television-nav .nav { width: 100%; min-height: 92px; margin: auto; padding: 16px var(--page-gutter); gap: 24px; }
 .television-nav .brand { gap: 9px; }
-.television-nav .brand-mark { border-radius: 10px; }
 .current-channel { color: var(--station-muted); font: 400 11px/1.5 var(--mono); white-space: nowrap; }
 .television-nav .primary-nav { gap: 26px; }
 .television-nav .primary-nav > a:not(.button) { position: relative; gap: 7px; color: var(--station-ink); }
@@ -97,7 +96,6 @@ html[data-tv-motion='static'] .station-menu-grid { animation: none; }
   html[data-menu-state] .site-home:has(> .television-nav) { padding-top: 80px; }
   .television-nav .nav { min-height: 80px; padding: 14px 20px; gap: 14px; }
   .site-home .alien-hero { margin-top: -80px; }
-  .television-nav .brand-mark { width: 32px; height: 32px; }
   .television-nav .station-toggle, html[data-menu-state='ready'] .television-nav .station-toggle { gap: 12px; padding-left: 14px; }
   .station-menu-inner { padding: 108px 24px 22px; }
   .station-menu-heading { padding-bottom: 20px; }
