@@ -189,6 +189,39 @@ for (const path of ['/', '/en/']) {
   });
 }
 
+for (const path of ['/', '/en/']) {
+  test(`el recordatorio contiene su texto y no tapa el tablero: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const story = await openStory(page, path);
+    await story.locator('.story-stages button').nth(5).click();
+    await expect(story).toHaveAttribute('data-b4', '');
+    // The reminder only shows between the third and fourth events, which reduced motion skips.
+    await story.evaluate(el => el.removeAttribute('data-b4'));
+    const reminder = story.locator('.story-reminder');
+    await expect(reminder).toBeVisible();
+    for (const [width, height] of [[320, 640], [390, 844], [430, 932], [640, 900], [768, 1024], [1199, 900], [1200, 800], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height });
+      const problems = await reminder.evaluate(el => {
+        const text = (node: Element) => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect(); };
+        const box = el.getBoundingClientRect();
+        const glass = el.closest('.story')!.querySelector('.story-glass')!.getBoundingClientRect();
+        const found: string[] = [];
+        const padding = parseFloat(getComputedStyle(el).paddingRight);
+        if (text(el).right > box.right - padding + 1) found.push('text spills out');
+        if (box.left < glass.left || box.right > glass.right) found.push('outside the screen');
+        for (const part of el.closest('.story')!.querySelectorAll('.story-screen-5 h4, .story-lanes strong, .story-lanes p, .story-token')) {
+          if (!part.checkVisibility()) continue;
+          const other = part.matches('strong, h4') ? text(part) : part.getBoundingClientRect();
+          if (box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top) found.push(`covers ${part.textContent}`);
+        }
+        return found;
+      });
+      expect(problems, `${width}x${height}`).toEqual([]);
+      if (width === 390 || width === 1440) await story.locator('.story-scene').screenshot({ path: `artifacts/system-story/reminder-${width}${path === '/' ? '' : '-en'}.png` });
+    }
+  });
+}
+
 // Browser windows on common monitors: 1366x768, 1536x864, 1440x900 and 1920x1080, with and without extra toolbars.
 for (const [width, height] of [[1280, 650], [1366, 650], [1440, 780], [1536, 730], [1920, 757], [1920, 950], [2560, 1300]]) {
   test(`la historia completa entra en una ventana de ${width}×${height} al llegar por su enlace`, async ({ page }) => {

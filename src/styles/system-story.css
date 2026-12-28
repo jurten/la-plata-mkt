@@ -249,13 +249,13 @@
 [data-stage='2'][data-b1] .story-field-1 .story-typed i, [data-stage='2'][data-b2] .story-field-2 .story-typed i, [data-stage='2'][data-b3] .story-face-message i, [data-stage='3'] .story-face-message i { opacity: 1; }
 .story:not([data-stage='2']) .story-typed i { transition: none; }
 
-/* Replies sit in the chat, against the screen's own margins; the reminder sits over the board. */
+/* Replies sit in the chat, against the screen's own margins; the reminder sits in the place her card left free. */
 .story-reply, .story-reminder { position: absolute; left: calc(50% + var(--shift) + var(--x)); top: calc(50% + var(--lift) + var(--y)); padding: .8em 1.1em; translate: -50% -50%; scale: .8; border-radius: 1.1em 1.1em 1.1em .25em; background: #fff; box-shadow: 0 .9em 1.8em -.5em rgb(2 3 7 / 40%); visibility: hidden; opacity: 0; transition: opacity 180ms ease, visibility 0s 180ms, scale 0s 180ms; }
 .story-reply { --x: -8.95em; width: max-content; max-width: 13em; translate: 0 -50%; text-wrap: balance; transform-origin: 0 100%; box-shadow: 0 .15em .3em rgb(2 3 7 / 14%); }
 .story-reply-1 { --y: -.4em; }
 .story-reply-2 { --y: 4.7em; }
 .story-reply-3 { --y: 9em; left: auto; right: calc(50% - var(--shift) - 8.95em); border-radius: 1.1em 1.1em .25em 1.1em; background: #d9fdd3; transform-origin: 100% 100%; }
-.story-reminder { --x: 2.4em; --y: -1.3em; display: flex; align-items: center; gap: .6em; border-radius: 2em; background: #0b1430; color: #fff; font-size: .95em; font-weight: 600; white-space: nowrap; }
+.story-reminder { --x: 0em; --y: -3.5em; display: flex; align-items: center; gap: .6em; width: max-content; padding-block: .5em; border-radius: 2em; background: #0b1430; color: #fff; font-size: .95em; font-weight: 600; white-space: nowrap; }
 .story-reminder svg { flex: none; width: 1.4em; stroke-width: 2.6; }
 :is([data-stage='3'][data-b1] .story-reply-1, [data-stage='3'][data-b2] .story-reply-2, [data-stage='3'][data-b3] .story-reply-3, [data-stage='5'][data-b3]:not([data-b4]) .story-reminder) { visibility: visible; opacity: 1; scale: 1; transition: opacity 200ms ease, visibility 0s, scale 550ms var(--motion-ease-out); }
 
@@ -336,7 +336,7 @@
   [data-stage='5'] .story-face-person header { gap: .6em; white-space: nowrap; }
   [data-stage='5'] .story-face-person header strong { font-size: 1em; }
   .story-face-person .story-task { top: 5.3em; left: 1em; }
-  .story-reminder { --x: 14em; --y: -14.3em; font-size: 1.05em; }
+  .story-reminder { --x: 14em; --y: -14.3em; padding-block: .8em; font-size: 1.05em; }
 
   .story-route { inset: 4.8em auto auto 0; width: 20em; }
   .story-origin { display: block; }
