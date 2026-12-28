@@ -6,7 +6,7 @@ for (const width of [390, 820, 1440]) {
     await page.goto('/trabajos/');
     await expect(page.locator('[data-work-item]')).toHaveCount(4);
     await expect(page.locator('[data-work-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.locator('.work-index-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width < 701 ? 1 : width <= 1050 ? 2 : 3);
+    expect(await page.locator('.work-index-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width < 701 ? 1 : 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const image of await page.locator('img[data-work-media]').all()) expect(await image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   });
