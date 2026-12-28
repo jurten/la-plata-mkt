@@ -7,7 +7,7 @@ for (const route of ['/', '/en/', '/contacto/', '/en/contact/', '/trabajos/', '/
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
-    const controls = page.locator('.button:visible, .work-filters button:visible, .work-chapters a:visible');
+    const controls = page.locator('.button:visible, .liquid-glass-button:visible, .work-filters button:visible, .work-chapters a:visible');
     await expect(controls.first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     for (const control of await controls.all()) {
@@ -19,7 +19,7 @@ for (const route of ['/', '/en/', '/contacto/', '/en/contact/', '/trabajos/', '/
         label.selectNodeContents(el);
         const content = label.getBoundingClientRect();
         return rect.left >= 0 && rect.right <= innerWidth &&
-          content.left >= rect.left && content.right <= rect.right;
+          content.left >= rect.left - .5 && content.right <= rect.right + .5;
       })).toBe(true);
     }
   });

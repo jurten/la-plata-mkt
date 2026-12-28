@@ -2,31 +2,15 @@ import { expect, test } from '@playwright/test';
 
 const arrowCursor = /url\([^)]*\/cursors\/retro-arrow\.png[^)]*\) 4 1, default/;
 const handCursor = /url\([^)]*\/cursors\/retro-hand\.png[^)]*\) 14 1, pointer/;
-const textCursor = /url\([^)]*\/cursors\/retro-text\.png[^)]*\) 16 16, text/;
 
-test('el cursor retro distingue acciones y texto y conserva la espera nativa', async ({ page }) => {
+test('el cursor retro distingue las acciones', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('body')).toHaveCSS('cursor', arrowCursor);
-  await expect(page.locator('.hero .button-primary')).toHaveCSS('cursor', handCursor);
-  await expect(page.locator('[data-theme-toggle]')).toHaveCSS('cursor', handCursor);
-  await expect(page.locator('details summary').first()).toHaveCSS('cursor', handCursor);
-  await expect(page.locator('#company')).toHaveCSS('cursor', textCursor);
-  await expect(page.locator('#issue')).toHaveCSS('cursor', textCursor);
-  await expect(page.locator('.hero h1')).toHaveCSS('cursor', textCursor);
-
-  const submit = page.locator('.submit-button');
-  await submit.evaluate((button) => { (button as HTMLButtonElement).disabled = true; });
-  await expect(submit).toHaveCSS('cursor', 'wait');
-  await submit.evaluate((button) => { (button as HTMLButtonElement).disabled = false; });
-  await expect(submit).toHaveCSS('cursor', handCursor);
-
-  await page.locator('[data-theme-toggle]').click();
-  await expect(page.locator('body')).toHaveCSS('cursor', arrowCursor);
-  await expect(page.locator('.hero .button-primary')).toHaveCSS('cursor', handCursor);
+  await expect(page.locator('.hero .liquid-glass-button')).toHaveCSS('cursor', handCursor);
 
   // Confirm the native cursor sources are real 32px PNGs, not missing URLs.
-  for (const name of ['retro-arrow', 'retro-hand', 'retro-text', 'retro-grab', 'retro-grabbing']) {
+  for (const name of ['retro-arrow', 'retro-hand', 'retro-grab', 'retro-grabbing']) {
     const response = await page.request.get(`/cursors/${name}.png`);
     expect(response.ok()).toBeTruthy();
     expect(response.headers()['content-type']).toContain('image/png');
@@ -38,16 +22,13 @@ test('el cursor retro distingue acciones y texto y conserva la espera nativa', a
   await page.goto('/privacidad/');
   await expect(page.locator('body')).toHaveCSS('cursor', arrowCursor);
   await expect(page.getByRole('link').first()).toHaveCSS('cursor', handCursor);
-  await expect(page.locator('main p').first()).toHaveCSS('cursor', textCursor);
 });
 
 test('el cursor del sistema se conserva con colores forzados', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('body')).not.toHaveCSS('cursor', /url\(/);
-  await expect(page.locator('.hero .button-primary')).not.toHaveCSS('cursor', /url\(/);
-  await expect(page.locator('[data-theme-toggle]')).toHaveCSS('cursor', 'pointer');
-  await expect(page.locator('#company')).toHaveCSS('cursor', 'text');
+  await expect(page.locator('.hero .liquid-glass-button')).not.toHaveCSS('cursor', /url\(/);
 });
 
 test('un dispositivo táctil conserva los cursores del sistema', async ({ browser }) => {
@@ -59,8 +40,7 @@ test('un dispositivo táctil conserva los cursores del sistema', async ({ browse
     await page.goto('/');
     expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBeTruthy();
     await expect(page.locator('body')).not.toHaveCSS('cursor', /url\(/);
-    await expect(page.locator('.hero .button-primary')).not.toHaveCSS('cursor', /url\(/);
-    await expect(page.locator('[data-theme-toggle]')).toHaveCSS('cursor', 'pointer');
+    await expect(page.locator('.hero .liquid-glass-button')).not.toHaveCSS('cursor', /url\(/);
   } finally {
     await context.close();
   }

@@ -109,8 +109,8 @@ for (const path of ['/', '/privacidad']) {
 
 for (const path of ['/', '/privacidad']) {
   test(`${path} en modo oscuro no introduce violaciones de contraste`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto(path);
-    await page.getByRole('switch', { name: 'Modo oscuro' }).click();
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
@@ -187,11 +187,4 @@ test('la composición móvil no desborda y el menú funciona con teclado', async
     content: document.documentElement.scrollWidth,
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
-
-  const capabilitiesHeading = page.locator('#capacidades > summary');
-  const headingWidth = await capabilitiesHeading.evaluate((element) => ({
-    client: element.clientWidth,
-    scroll: element.scrollWidth,
-  }));
-  expect(headingWidth.scroll).toBeLessThanOrEqual(headingWidth.client);
 });

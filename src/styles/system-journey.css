@@ -1,0 +1,92 @@
+/* El sistema completo: a light runs through seven bands, pulling cobalt liquid behind it. */
+.system-section .perspective-study { position: relative; isolation: isolate; width: 100%; padding: clamp(120px, 12vw, 210px) var(--page-gutter) calc(40px + clamp(80px, 9vw, 160px)); overflow: hidden; border-radius: 0; background: #020307; color: #eef3ff; }
+.system-orbit-stars { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.system-orbit-stars span { position: absolute; border-radius: 50%; background: #c5ddff; }
+.system-orbit-transition { position: absolute; inset: -1px 0 auto; z-index: 2; width: 100%; height: clamp(80px, 9vw, 160px); pointer-events: none; }
+.system-orbit-transition path { fill: var(--bg); }
+.system-orbit-transition-bottom { inset: auto 0 -1px; transform: scaleY(-1); }
+.system-journey-title { margin: 0 0 clamp(28px, 3.4vw, 56px); font: 700 clamp(28px, 9.2vw, 64px)/1 var(--display); letter-spacing: -.035em; }
+
+/* Without JavaScript every stage stays open, in order. */
+.system-journey__liquid, .system-journey__route { display: none; }
+.system-journey__bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; }
+.system-journey__band { position: relative; min-width: 0; padding: 24px; background: #0c1b43; }
+.system-journey__number { display: block; color: #b7d7ee; font: 700 64px/.8 var(--display); letter-spacing: -.05em; }
+.system-journey__band h3 { margin: 20px 0 0; font: 700 26px/1.15 var(--display); letter-spacing: -.025em; }
+.system-journey__band button { padding: 0; border: 0; background: none; color: #eef3ff; font: inherit; letter-spacing: inherit; text-align: left; }
+.system-journey__detail p { margin: 12px 0 0; color: #eef3ff; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.system-journey__detail ul { display: grid; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; color: #d5e3f9; font-size: 15px; line-height: 1.4; }
+
+@media (scripting: enabled) {
+  .system-journey { position: relative; overflow: hidden; background: #080f26; }
+  .system-journey__liquid, .system-journey__route { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .system-journey:not([data-journey-ready]) :is(.system-journey__liquid, .system-journey__route) { visibility: hidden; }
+  .system-journey__line { fill: none; stroke: #526baf; stroke-width: 1.5; }
+  .system-journey__line.is-travelled { stroke: #b7d7ee; stroke-width: 2.5; }
+  .system-journey__node circle { fill: #0b1430; stroke: #7f97d6; stroke-width: 1.5; }
+  .system-journey__node[data-reached] circle { fill: #eef3ff; stroke: #eef3ff; }
+
+  .system-journey__bands { position: relative; display: flex; gap: 0; height: 100%; }
+  .system-journey__band { flex: 1 1 0; padding: 0; overflow: hidden; background: none; }
+  .system-journey__band[data-active] { flex-grow: 3.4; }
+  .system-journey__band + .system-journey__band { box-shadow: inset 1px 0 rgb(183 215 238 / 18%); }
+  .system-journey__band h3 { margin: 0; white-space: nowrap; }
+  /* The whole band is the target, while the name stays its accessible label. The heading and
+     button stay unpositioned and untransformed, or they would shrink this area to the name. */
+  .system-journey__band button::after { content: ''; position: absolute; inset: 0; }
+  .system-journey__band button:focus-visible { outline: 0; box-shadow: none; }
+  .system-journey__band:has(button:focus-visible)::after { content: ''; position: absolute; inset: 4px; border: 2px solid #eef3ff; border-radius: 4px; pointer-events: none; }
+  .system-journey__detail { position: absolute; visibility: hidden; opacity: 0; translate: 0 10px; transition: opacity 180ms ease, translate 180ms ease, visibility 0s 180ms; }
+  [data-active] > .system-journey__detail { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 480ms ease 300ms, translate 700ms var(--motion-ease-out) 300ms, visibility 0s 300ms; }
+  .system-journey__number { transition: color 240ms ease; }
+  .system-journey__band:is([data-active], :hover) .system-journey__number { color: #fff; }
+}
+
+/* Desktop: the bands stand side by side and the route winds above the numbers. */
+@media (scripting: enabled) and (min-width: 1251px) {
+  .system-journey { height: clamp(460px, 64svh, 620px); border-radius: 12px; --pad: clamp(14px, 1.3vw, 24px); }
+  .system-journey__number { position: absolute; top: 37%; left: var(--pad); font-size: clamp(88px, 8vw, 136px); }
+  .system-journey__band h3 { padding: calc(clamp(460px, 64svh, 620px) * .37 + clamp(88px, 8vw, 136px) * .8 + 22px) 0 0 var(--pad); font-size: 36px; line-height: 1.1; }
+  .system-journey__band h3 span { display: inline-block; transform: scale(var(--title-scale, .43)); transform-origin: 0 0; transition: transform 700ms var(--motion-ease-out); }
+  .system-journey__band[data-active] h3 span { transform: none; }
+  /* The text keeps the width of the open band, so nothing rewraps while it opens. */
+  .system-journey__detail { top: calc(37% + clamp(88px, 8vw, 136px) * .8 + 72px); left: var(--pad); width: calc(var(--open, 480px) - 2 * var(--pad)); }
+  .system-journey__detail p { margin: 0; font-size: clamp(17px, 1.4vw, 24px); line-height: 1.35; }
+  .system-journey__detail ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px; }
+}
+/* Tall enough for the three points to stand in a list. */
+@media (scripting: enabled) and (min-width: 1251px) and (min-height: 860px) {
+  .system-journey__detail ul { display: grid; gap: 6px; font-size: clamp(16px, 1.15vw, 19px); }
+}
+@media (min-width: 1251px) { .system-journey-title { font-size: clamp(76px, 6.6vw, 120px); } }
+
+/* Phones and tablets: the same journey runs downwards. */
+@media (scripting: enabled) and (max-width: 1250px) {
+  .system-journey { --row: 64px; height: calc(6 * var(--row) + 236px); border-radius: 12px; }
+  .system-journey__bands { flex-direction: column; }
+  .system-journey__band + .system-journey__band { box-shadow: inset 0 1px rgb(183 215 238 / 18%); }
+  .system-journey__number { position: absolute; top: 14px; left: 24px; font-size: 46px; }
+  .system-journey__band h3 { padding-left: 80px; font-size: 24px; line-height: var(--row); }
+  .system-journey__detail { top: calc(var(--row) + 4px); left: 80px; right: 34%; }
+  .system-journey__detail p { margin: 0; }
+}
+@media (max-width: 700px) {
+  .system-section .perspective-study { padding: 104px 20px 120px; }
+  .system-orbit-transition { height: 72px; }
+  .system-orbit-stars span:nth-child(n+86) { display: none; }
+}
+@media (scripting: enabled) and (max-width: 700px) {
+  .system-journey { height: calc(6 * var(--row) + 278px); margin-inline: -20px; border-radius: 0; --row: 60px; }
+  .system-journey__number { top: 13px; left: 20px; font-size: 42px; }
+  .system-journey__band h3 { padding-left: 64px; font-size: 22px; }
+  .system-journey__detail { left: 20px; right: 23%; }
+  .system-journey__detail p { font-size: 16px; }
+  .system-journey__detail ul { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .system-journey * { transition: none !important; } }
+@media (forced-colors: active) {
+  .system-orbit-stars, .system-orbit-transition, .system-journey__liquid, .system-journey__route { display: none; }
+  .system-journey__band { border: 1px solid CanvasText; }
+  .system-journey__band :is(button, p, li), .system-journey__number { color: CanvasText; }
+  .system-journey__band:has(button:focus-visible)::after { border-color: Highlight; }
+}

@@ -2,12 +2,12 @@ import { expect, test } from '@playwright/test';
 
 test('the selector preserves the page and valid section with native equivalents', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/nosotros/#como-trabajamos');
+  await page.goto('/#como-trabajamos');
   await page.locator('.language-trigger').click();
   await page.getByRole('link', { name: 'English', exact: true }).click();
-  await expect(page).toHaveURL('/en/about/#como-trabajamos');
+  await expect(page).toHaveURL('/en/#como-trabajamos');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('#como-trabajamos')).toContainText('Before we begin');
+  await expect(page.locator('#como-trabajamos')).toContainText('How we work');
   await page.goto('/en/privacy/');
   await page.locator('.language-trigger').click();
   await page.locator('[hreflang="es-AR"][lang]').click();
@@ -41,12 +41,6 @@ test('las versiones completas y sus metadatos funcionan sin JavaScript', async (
   }
 });
 
-test('English home has no orbit or services playback buttons', async ({ page }) => {
-  await page.goto('/en/#que-hacemos');
-  await expect(page.locator('[data-approach-playback-toggle]')).toHaveCount(0);
-  await expect(page.locator('[data-orbit-toggle]')).toHaveCount(0);
-});
-
 test('conserva la apariencia del sistema y una preferencia guardada entre idiomas', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/en/');
@@ -55,7 +49,6 @@ test('conserva la apariencia del sistema y una preferencia guardada entre idioma
   await page.evaluate(() => localStorage.setItem('lpm-theme', 'light'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('#mode-label')).toHaveCount(0);
   await page.goto('/privacidad/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });

@@ -4,10 +4,9 @@ test('the shared footer uses page destinations and explicit direct channels', as
   const footer = page.locator('footer');
   await expect(footer.locator('a[href="/contacto/"]')).toHaveCount(1);
   await expect(footer.locator('a[href="mailto:ceo@laplatamarketing.com"]')).toHaveCount(1);
-  await expect(footer.locator('a[href="/nosotros/#como-trabajamos"]')).toHaveCount(1);
-  await footer.locator('a[href="/nosotros/#como-trabajamos"]').click();
+  await expect(footer.locator('a[href="/#como-trabajamos"]')).toHaveCount(1);
+  await footer.locator('a[href="/#como-trabajamos"]').click();
   await expect(page.locator('#como-trabajamos')).toBeInViewport();
-  await expect(page.locator('[data-tv-navigation]')).toBeInViewport();
 });
 test('the floating contact clears the footer and the open menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
