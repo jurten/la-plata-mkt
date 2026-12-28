@@ -105,7 +105,8 @@ h2.display { font-size: clamp(40px, 4.6vw, 64px); }
 .button-primary, .nav-cta { color: #fff; background: var(--blue); }
 .button-primary:hover, .nav-cta:hover { background: var(--blue-strong); }
 .nav-cta { min-height: 44px; padding: 10px 16px; gap: 22px; font-size: 14px; }
-.button-outline { border: 1px solid var(--line); background: transparent; }
+/* Every secondary action: the same shape as the solid button, drawn in outline. */
+.button-outline { gap: 14px; border: 1px solid currentColor; background: transparent; color: var(--blue-text); }
 .button-outline:hover { background: var(--surface); }
 .button-text { padding-inline: 0; justify-content: flex-start; gap: 14px; }
 .button-text:hover { color: var(--blue-text); }
