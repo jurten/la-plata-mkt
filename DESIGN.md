@@ -211,7 +211,7 @@ The user pointed out that too much empty space recurs across the site and author
 - **Cómo trabajamos:** the user said the two loose columns felt random, because the title promised a method and the text began with the audience. It is now an ordered list of four steps named with verbs (Conversamos, Diagnosticamos, Definimos, Trabajamos) on one continuous line, horizontal on desktop and vertical below 1000px. The audience is a short note beside the title.
 - **Trabajos:** two large projects per row, or three when a filter leaves three, so no project sits alone. `work-showcase.ts` writes the count to `data-visible`.
 - **Nosotros:** a one-line title over the three portraits in one row.
-- **Footer:** a display title with large WhatsApp and email rows; navigation and location share the other column.
+- **Footer:** a landscape that fills the window; see “La Plata footer” below.
 
 `tests/e2e/full-spaces.spec.ts` measures all of this. Touch, reduced-motion and dark presentations keep their structure.
 
@@ -248,6 +248,18 @@ The user supplied React Bits CircularGallery and approved its integration for th
 ## Nosotros scroll feedback, 2026-11-19
 
 The user's final clarification requires fixed capsule portraits (999px radius) without blob deformation, and rejects the zoom out. The complete team composition keeps its original size and position. The chosen https://monopo.london/ reference informs a vertical scroll ruler at the left of the team rows: 31 fine ticks, four longer major marks, and a small theme-aware cobalt triangle moving down the scale throughout the existing 250svh native-scroll hold. This replaces the horizontal bar, growing frame and background tint. The ruler starts after Trabajos has fully exited; absolute ScrollTrigger progress restores its position on reversal and resize, without input interception or an extra animation loop. Mobile, short viewports, reduced motion, forced colors and no JavaScript keep ordinary flow without the ruler. Preserve names, roles, FlowingMenu selection and complete resets when leaving the scene. See `docs/team-flowing.md`.
+
+## La Plata footer, 2026-12-28
+
+Chosen by the user after comparing 20 background mockups and nine reference footers: combine [Cofounder](https://cofounder.co/) (the page dissolves into the scene), [Savvia](https://savvia.studio/en/) (a giant title half hidden by grass) and Longgrass (pale engraving on cobalt), in grain, about La Plata. It closes every page, including the landing, and this approval covers only the footer.
+
+- **Structure:** `ClosingFooter.astro` holds the shared markup; `ContactFooter.astro` (landing) and `PageFooter.astro` (other pages) only choose links. The title is real text that fills the line. The canvas sits above the title and below the links, ignores the pointer and is hidden from assistive technology.
+- **Drawing:** `src/assets/footer/*.svg` are tone maps, not visible art: red is light and blue is the share of sky-blue grain. `src/lib/footer/grain.ts` turns them into dots for the measured layout and keeps the grain clear of text; `renderer.ts` moves it with WebGL. The cathedral stands above the low letters of the title (`data-cathedral`, in ems), so changing the word means choosing that position again.
+- **Movement:** dust rises as the edge arrives, the city gathers once it can be seen, clouds drift, grass sways and parts around the pointer. It plays on arrival, never tied to scroll position, and stops off screen. Reduced motion and the global pause show the finished scene, still.
+- **Fallbacks:** without WebGL or JavaScript the solid sky, title and links remain; forced colours use system colours only.
+- **Fit:** the scene below the dissolving edge fits the reference windows. Below 1000px the contact details come first and the city follows. Dark mode uses a deeper cobalt.
+
+`tests/e2e/footer-scene.spec.ts` covers this. It replaces the look, not the content decisions, of the simple contact footer.
 
 ## Simple contact footer, 2026-11-18
 

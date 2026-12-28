@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -202 500 202" width="500" height="202">
+<!-- Tone map for the footer grain, never shown directly: red is light, blue is how much of the grain turns sky blue -->
+<defs>
+<linearGradient id="mu"><stop offset="0" stop-color="rgb(217,0,0)"/><stop offset="1" stop-color="rgb(128,0,0)"/></linearGradient>
+</defs>
+<path d="M-250 0V-130H250V0Z" fill="url(#mu)"/>
+<path d="M-250-112H250" fill="none" stroke="rgb(8,0,0)" stroke-width="4"/>
+<path d="M-228.5 -24V-72.4Q-228.5 -87.25 -215 -94Q-201.5 -87.25 -201.5 -72.4V-24Z" fill="rgb(250,0,0)"/>
+<path d="M-225 -24V-72Q-225 -83 -215 -88Q-205 -83 -205 -72V-24Z" fill="rgb(4,0,0)"/>
+<path d="M-188.5 -24V-72.4Q-188.5 -87.25 -175 -94Q-161.5 -87.25 -161.5 -72.4V-24Z" fill="rgb(250,0,0)"/>
+<path d="M-185 -24V-72Q-185 -83 -175 -88Q-165 -83 -165 -72V-24Z" fill="rgb(4,0,0)"/>
+<path d="M-148.5 -24V-72.4Q-148.5 -87.25 -135 -94Q-121.5 -87.25 -121.5 -72.4V-24Z" fill="rgb(250,0,0)"/>
+<path d="M-145 -24V-72Q-145 -83 -135 -88Q-125 -83 -125 -72V-24Z" fill="rgb(4,0,0)"/>
+<path d="M121.5 -24V-72.4Q121.5 -87.25 135 -94Q148.5 -87.25 148.5 -72.4V-24Z" fill="rgb(250,0,0)"/>
+<path d="M125 -24V-72Q125 -83 135 -88Q145 -83 145 -72V-24Z" fill="rgb(4,0,0)"/>
+<path d="M161.5 -24V-72.4Q161.5 -87.25 175 -94Q188.5 -87.25 188.5 -72.4V-24Z" fill="rgb(250,0,0)"/>
+<path d="M165 -24V-72Q165 -83 175 -88Q185 -83 185 -72V-24Z" fill="rgb(4,0,0)"/>
+<path d="M201.5 -24V-72.4Q201.5 -87.25 215 -94Q228.5 -87.25 228.5 -72.4V-24Z" fill="rgb(250,0,0)"/>
+<path d="M205 -24V-72Q205 -83 215 -88Q225 -83 225 -72V-24Z" fill="rgb(4,0,0)"/>
+<path d="M-95 0V-146H95V0Z" fill="rgb(13,0,0)"/>
+<path d="M-106-146L0-202L106-146Z" fill="rgb(242,0,0)"/>
+<path d="M-83 0V-142h16V0Z" fill="rgb(242,0,0)"/>
+<path d="M-53 0V-142h16V0Z" fill="rgb(242,0,0)"/>
+<path d="M-23 0V-142h16V0Z" fill="rgb(242,0,0)"/>
+<path d="M7 0V-142h16V0Z" fill="rgb(242,0,0)"/>
+<path d="M37 0V-142h16V0Z" fill="rgb(242,0,0)"/>
+<path d="M67 0V-142h16V0Z" fill="rgb(242,0,0)"/>
+</svg>
