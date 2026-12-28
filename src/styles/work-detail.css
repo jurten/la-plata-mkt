@@ -1,8 +1,6 @@
 .work-case { color: var(--ink); background: var(--bg); }
 .work-case-opening { padding: 12px var(--page-gutter) min(24px, 2.6svh); }
-.work-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); font-size: 14px; text-decoration: none; }
-.work-back:hover { color: var(--ink); }
-.work-back .icon { width: 18px; height: 18px; }
+.work-back { min-height: 44px; margin-bottom: 12px; padding-block: 10px; }
 /* The project is named first; its site fills the rest of the window under the name. */
 .work-case-reel { margin-inline: var(--page-gutter); border-radius: var(--image-radius); background: #11151c; }
 .work-case-reel video { display: block; width: 100%; height: auto; max-height: calc(100svh - 92px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: inherit; }
@@ -47,7 +45,7 @@ body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :f
 .work-case-end { padding: 72px var(--page-gutter) var(--page-end); border-top: 1px solid var(--line); }
 .work-case-end > p { max-width: 20ch; font: 700 clamp(36px,5vw,72px)/1.08 var(--display); letter-spacing: -.035em; }
 .work-case-end > .button { margin-top: 32px; }
-.work-case-end > div { display: flex; justify-content: space-between; gap: 24px 40px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
+.work-case-end > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 40px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
 .work-case .work-chapters a:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .work-chapters { transition: none; } }
 @media (max-width: 900px) {
@@ -66,5 +64,6 @@ body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :f
   .work-puzzle-labels li { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); text-align: left; font-size: 18px; }
   .work-puzzle-labels li::before { margin: 0; }
   .work-case-end { padding-top: 56px; }
-  .work-case-end > div { flex-direction: column; margin-top: 56px; }
+  .work-case-end > div { flex-direction: column; align-items: flex-start; margin-top: 56px; }
+  .work-next-name { display: none; }
 }

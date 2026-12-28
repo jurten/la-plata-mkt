@@ -102,6 +102,9 @@ h2.display { font-size: clamp(40px, 4.6vw, 64px); }
 .button:active { transform: translateY(0); }
 .button-primary { color: #fff; background: var(--blue); }
 .button-primary:hover { background: var(--blue-strong); }
+/* Every secondary action: the same shape as the solid button, drawn in outline. */
+.button-outline { gap: 14px; border: 1px solid currentColor; background: transparent; color: var(--blue-text); }
+.button-outline:hover { background: var(--surface); }
 .menu-toggle { display: none; }
 
 /* The opening's linked forms show the mechanism rather than decorate a claim. */
@@ -114,8 +117,6 @@ h2.display { font-size: clamp(40px, 4.6vw, 64px); }
 
 /* Three disciplines, one editorial family, each with its own expressive field. */
 .pillars-section, .portfolio-section, .about-section { padding-block: var(--section-space); }
-.inline-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; text-decoration: none; font-size: 14px; font-weight: 600; }
-.inline-link:hover { color: var(--blue-text); }
 
 /* A dark chapter is an editorial pause, independent of whole-site appearance. */
 .system-section { padding-block: 88px; background: var(--night); color: var(--on-night); }

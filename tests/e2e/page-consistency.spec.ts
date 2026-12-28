@@ -165,10 +165,12 @@ for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757
     await expect(page.locator('[data-team-ready]')).toHaveCount(1);
     const found = await page.evaluate(() => {
       const css = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+      const blue = document.body.appendChild(document.createElement('i'));
+      blue.style.color = 'var(--blue-text)';
       const text = document.createRange();
       text.selectNodeContents(document.querySelector('#experience-title')!);
       return {
-        link: [css('.concept-body .featured-text-link').textTransform, css('.concept-body .featured-text-link').color === css('.approach-copy > .inline-link').color],
+        link: [css('.concept-body .featured-text-link').textTransform, css('.concept-body .featured-text-link').color === getComputedStyle(blue).color],
         corner: css('.featured-shot').borderRadius,
         margin: [css('.featured-opening').paddingLeft, css('.team-roster').getPropertyValue('--page-gutter') && `${document.querySelector('.team-roster')!.getBoundingClientRect().left}px`].map(value => Math.round(parseFloat(value))),
         team: [css('#team-title').fontWeight, parseFloat(css('#team-title').fontSize)] as const,
@@ -185,3 +187,22 @@ for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757
     expect(found.roster).toBeLessThanOrEqual(viewport.height);
   });
 }
+
+test('cada acción es un botón y las listas de servicios no lo parecen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/trabajos/laumann-asociados/', '/contacto/', '/no-existe/']) {
+    await page.goto(path);
+    const scope = path === '/' ? '.approach-copy' : 'main';
+    const shapes = await page.locator(`${scope} .button:visible`).evaluateAll(items => items.map(item => {
+      const style = getComputedStyle(item);
+      const boxed = style.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(style.borderTopWidth) > 0;
+      return { boxed, corner: style.borderRadius };
+    }));
+    expect(shapes.length, path).toBeGreaterThan(0);
+    for (const shape of shapes) expect(shape, path).toEqual({ boxed: true, corner: '8px' });
+    // Underlined links are only addresses, never actions.
+    for (const link of await page.locator(`${scope} .text-link`).all()) await expect(link).toHaveAttribute('href', /^mailto:/);
+  }
+  await page.goto('/');
+  for (const item of await page.locator('.approach-service-list li').all()) await expect(item).toHaveCSS('border-top-width', '0px');
+});

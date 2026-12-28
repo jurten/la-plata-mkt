@@ -203,7 +203,7 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 - **Page title** (`.page-title`): one size everywhere, 5.6% of the window's width, limited by its height so the content below shows. Always on the shared left margin.
 - **Block title** (`.block-title`): sections, projects, people and values. Only “Conocé al equipo” is larger.
 - **Lead** (`.page-lead`): the grey introduction under a title. Grey explains, dark states.
-- **Actions:** one solid button for the page's main step; `.text-link` for everything else.
+- **Actions:** everything that does something is a `.button`: solid (`.button-primary`) for the main step, outlined (`.button-outline`) for the rest, same shape and type. Plain text never sits in ruled rows beside an action. `.text-link` is only for an address to read or copy. Enfoque on the landing follows this rule too.
 - **Arrows:** → another page here, ← back, ↗ leaves the site, ↓ further down.
 - **Images:** 4px corners, on the page margins.
 - **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. The clay puzzle belongs to the cases, in each client's colours.

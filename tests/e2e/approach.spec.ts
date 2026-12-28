@@ -170,7 +170,7 @@ test('sin JavaScript los tres servicios siguen disponibles', async ({ browser })
     await expect(page.locator(`${panel} h3`)).toBeVisible();
     await expect(page.locator(`${panel} .approach-static-art`)).toBeVisible();
   }
-  await expect(page.locator('#enfoque-marketing .inline-link')).toHaveAttribute('href', /^https:/);
+  await expect(page.locator('#enfoque-marketing .button')).toHaveAttribute('href', /^https:/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await context.close();
 });

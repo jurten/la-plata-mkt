@@ -11,7 +11,8 @@
 .block-title { font: 700 clamp(26px, 2.4vw, 44px)/1.12 var(--display); letter-spacing: -.03em; text-wrap: balance; }
 /* Introduces the page under its title. */
 .page-lead { max-width: 46ch; color: var(--muted); font-size: clamp(18px, 1.5vw, 26px); line-height: 1.45; text-wrap: pretty; }
-/* Every action that is not the page's main button.
+/* An address to read or copy, such as the email. Actions are always a .button:
+   solid for the main step, .button-outline for the rest.
    Arrows: right = another page here, left = back, up-right = leaves the site. */
 .text-link { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--blue-text); font-size: 17px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .text-link:hover { text-decoration-thickness: 2px; }
