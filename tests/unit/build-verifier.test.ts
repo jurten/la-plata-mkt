@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { verifyPrerenderedHtmlPages } from '../../scripts/verify-build.mjs';
+import { verifyNoInlineScripts, verifyPrerenderedHtmlPages } from '../../scripts/verify-build.mjs';
 
 function html(head: string): string {
   return `<!DOCTYPE html><html><head><title>La Plata Marketing</title>${head}</head><body>${'contenido '.repeat(
@@ -213,5 +213,19 @@ describe('verificador de HTML prerenderizado', () => {
     expect(
       verifyPrerenderedHtmlPages(pages(`<meta name="robots" content="noindex, nofollow">`)),
     ).toBe('unconfigured');
+  });
+});
+
+describe('scripts inline que la CSP bloquea', () => {
+  const verify = (script: string) => () => verifyNoInlineScripts({ path: 'index.html', html: html(script) });
+
+  it('rechaza scripts clásicos y módulos sin src', () => {
+    expect(verify('<script>document.title</script>')).toThrow(/index\.html tiene un script inline/);
+    expect(verify('<script type="module">document.title</script>')).toThrow(/script inline/);
+  });
+
+  it('acepta scripts servidos como archivo y bloques de datos', () => {
+    expect(verify('<script type="module" src="/_astro/a.js"></script>')).not.toThrow();
+    expect(verify('<script type="application/ld+json">{"@type":"Organization"}</script>')).not.toThrow();
   });
 });
