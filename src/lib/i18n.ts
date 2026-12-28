@@ -235,8 +235,6 @@ const english: Record<string, string> = {
   'Casa Norte ya tiene sus datos': 'Casa Norte has her details',
   'El equipo visita su casa': 'The team visits her home',
   'Sofía confirma la compra': 'Sofía confirms her order',
-  'Pausar': 'Pause',
-  'Reproducir': 'Play',
   'Historia de ejemplo': 'Example story',
   'Tu cocina nueva, hecha a medida para tu casa': 'Your new kitchen, made to fit your home',
   'Pedí tu presupuesto': 'Request a quote',

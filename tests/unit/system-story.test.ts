@@ -26,7 +26,7 @@ describe('historia del sistema completo', () => {
     const english = Object.values(getSystemStory(getTranslator('/en/'))).flatMap(read);
     const same = new Set(spanish.filter((text, index) => text === english[index]));
     // Only names, numbers and brands read the same in both languages.
-    const neutral = /^(\d[\d: ]*|[A-Z]{2}|Meta Ads|WhatsApp|Sofía Méndez|Martín Ríos|Lucía Paz|Estudio Vera|Tomás Cabral|Ana Quiroga|Bruno Sala)$/;
+    const neutral = /^(\d[\d: ]*|[A-Z]{2}|Meta Ads|WhatsApp|Sofía Méndez|Martín Ríos|Lucía Paz|Estudio Vera|Tomás Cabral|Ana Quiroga|Bruno Sala|Nora Díaz)$/;
     expect([...same].filter(text => !neutral.test(text))).toEqual([]);
   });
 });

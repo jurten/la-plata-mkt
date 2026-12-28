@@ -18,13 +18,13 @@ const Typed = ({ text }: { text: string }) => (
  * "El sistema completo" told through one client. The device is a single frame that
  * reshapes from her phone into the business's screen, and what she sends (the
  * token) changes shape with it. Time or a click moves the story; scrolling never does.
+ * Choosing a stage is also what stops the automatic advance.
  */
 export default function SystemStory({ stages, story, title, label }: Props) {
   const [stage, setStage] = useState(0);
   const [beat, setBeat] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const root = useRef<HTMLDivElement>(null);
-  const controls = useRef({ go: (_index: number, _hold: boolean) => {}, toggle: () => {} });
+  const controls = useRef({ go: (_index: number, _hold: boolean) => {} });
 
   useEffect(() => {
     const frame = root.current!;
@@ -88,22 +88,16 @@ export default function SystemStory({ stages, story, title, label }: Props) {
 
     controls.current = {
       go(index, hold) {
-        if (hold) { auto = false; setPlaying(false); }
+        if (hold) auto = false;
         enter(index);
         settle();
-        update();
-        sync();
-      },
-      toggle() {
-        auto = !auto;
-        setPlaying(auto);
         update();
         sync();
       },
     };
 
     function motionChanged() {
-      if (still.matches) { auto = false; setPlaying(false); }
+      if (still.matches) auto = false;
       settle();
       sync();
     }
@@ -146,8 +140,8 @@ export default function SystemStory({ stages, story, title, label }: Props) {
 
   return (
     <div className="story" ref={root} data-stage={stage} data-side={stage < 4 ? 'client' : 'business'} {...beats}>
+      <h2 id="system-title" className="story-title">{title}</h2>
       <div className="story-guide">
-        <h2 id="system-title" className="story-title">{title}</h2>
         <ol className="story-stages" aria-label={label}>
           {stages.map(({ title: name, description, points }, index) => (
             <li key={name} data-active={index === stage ? '' : undefined} data-done={index < stage ? '' : undefined}>
@@ -259,14 +253,11 @@ export default function SystemStory({ stages, story, title, label }: Props) {
             <i className="story-tap" />
           </div>
           <p className="story-moment">
-            {story.moments.map(([time, event], index) => <span key={event} data-on={stage === index ? '' : undefined}><small>{time}</small>{event}</span>)}
+            {story.moments.map(([time, event], index) => <span key={event} data-on={stage === index ? '' : undefined}><small>{time}</small><b>{event}</b></span>)}
           </p>
         </div>
       </div>
-      <div className="story-controls">
-        <button type="button" onClick={() => controls.current.toggle()}>{playing ? story.pause : story.play}</button>
-        <span>{story.note}</span>
-      </div>
+      <p className="story-note">{story.note}</p>
     </div>
   );
 }

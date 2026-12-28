@@ -76,7 +76,7 @@ test('el teléfono se transforma en la pantalla del negocio con el mismo mensaje
   await expect(story.locator('.story-face-sale')).toBeVisible();
 });
 
-test('elegir una etapa la sostiene, y reproducir retoma el avance', async ({ page }) => {
+test('elegir una etapa la sostiene sin necesitar un botón de pausa', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const story = await openStory(page);
   await story.getByRole('button', { name: 'Publicidad' }).click();
@@ -84,10 +84,8 @@ test('elegir una etapa la sostiene, y reproducir retoma el avance', async ({ pag
   await expect(story).toHaveAttribute('data-b2', '', { timeout: 8_000 });
   await expect(story).toHaveAttribute('data-story', 'resting', { timeout: 8_000 });
   await expect(story).toHaveAttribute('data-stage', '0');
-  await story.getByRole('button', { name: 'Reproducir' }).click();
-  await expect(story).toHaveAttribute('data-stage', '1');
-  await story.getByRole('button', { name: 'Pausar' }).click();
-  await expect(story.getByRole('button', { name: 'Reproducir' })).toBeVisible();
+  // The seven stages are the only controls.
+  await expect(story.getByRole('button')).toHaveCount(7);
 });
 
 test('tocar el botón del anuncio lleva a la web', async ({ page }) => {
@@ -131,33 +129,55 @@ for (const path of ['/', '/en/']) {
   test(`cada etapa entra completa y no mueve la página en ningún ancho: ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const story = await openStory(page, path);
+    const problems: Record<string, string[]> = {};
     for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [899, 1000], [900, 800], [1024, 768], [1199, 900], [1200, 800], [1280, 720], [1440, 900], [1920, 1080], [2560, 1300]]) {
       await page.setViewportSize({ width, height });
-      const problems = await story.evaluate(async el => {
+      const found = await story.evaluate(async el => {
         const found: string[] = [];
         const heights = new Set<number>();
         const text = (node: Element) => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect(); };
-        // Tight headings draw their glyph box a few pixels outside their line.
-        const inside = (inner: DOMRect, outer: DOMRect) => inner.left >= outer.left - 1 && inner.right <= outer.right + 1 && inner.top >= outer.top - 6 && inner.bottom <= outer.bottom + 1;
+        // Tight headings draw their glyph box a little above their line, in proportion to their size.
+        const above = Math.max(6, parseFloat(getComputedStyle(el.querySelector('.story-heading')!).fontSize) * .2);
+        const inside = (inner: DOMRect, outer: DOMRect) => inner.left >= outer.left - 1 && inner.right <= outer.right + 1 && inner.top >= outer.top - above && inner.bottom <= outer.bottom + 1;
         for (let at = 0; at < 7; at++) {
           el.querySelectorAll<HTMLButtonElement>('.story-stages button')[at].click();
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           heights.add(Math.round(el.getBoundingClientRect().height));
           const detail = el.querySelector(`#system-stage-${at}`)!;
-          if (!inside(text(detail.querySelector('div')!), detail.getBoundingClientRect())) found.push(`text ${at}`);
+          if (!inside(text(detail.querySelector('div')!), detail.getBoundingClientRect())) { const [a, b] = [text(detail.querySelector('div')!), detail.getBoundingClientRect()]; found.push(`text ${at}: ${[a.left - b.left, b.right - a.right, a.top - b.top, b.bottom - a.bottom].map(Math.round)}`); }
           const token = el.querySelector('.story-token')!.getBoundingClientRect();
+          const over = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+          const caption = text(el.querySelector('.story-moment [data-on]')!);
+          for (const part of el.querySelectorAll('.story-frame, .story-token, .story-reply, .story-reminder')) {
+            if (part.checkVisibility({ visibilityProperty: true }) && over(caption, part.getBoundingClientRect())) found.push(`caption ${at} under ${part.className}`);
+          }
+          if (caption.left < 0 || caption.right > innerWidth) found.push(`caption off screen ${at}`);
           if (token.left < 0 || token.right > innerWidth) found.push(`token off screen ${at}`);
           const face = el.querySelector('.story-face[data-on]')!;
           for (const part of face.querySelectorAll('strong, dd, li, blockquote, .story-typed, span')) {
             if (part.checkVisibility({ opacityProperty: true }) && !inside(text(part), token)) found.push(`token ${at}: ${part.textContent}`);
           }
         }
+        // The title holds one line across the section, and the names are large.
+        const title = el.querySelector<HTMLElement>('.story-title')!;
+        const line = text(title);
+        const box = el.getBoundingClientRect();
+        if (title.offsetHeight > parseFloat(getComputedStyle(title).fontSize) * 1.2 || line.right > box.right + 1) found.push('title wraps or overflows');
+        if (line.width < box.width * (innerHeight > 700 ? .9 : .7)) found.push(`title ${Math.round(line.width)} of ${Math.round(box.width)}`);
+        const names = [...el.querySelectorAll('.story-name')].map(name => ({ size: parseFloat(getComputedStyle(name).fontSize), right: text(name).right }));
+        if (innerWidth >= 900) {
+          const scene = el.querySelector('.story-scene')!.getBoundingClientRect();
+          if (names.some(name => name.size < 32 || name.right > scene.left)) found.push(`names ${names[0].size}`);
+          // The sky fills its column, so no side of the scene stays empty.
+          if (el.querySelector('.story-blob')!.getBoundingClientRect().width < scene.width - 1) found.push('scene has empty sides');
+        }
         if (heights.size > 1) found.push(`heights ${[...heights]}`);
         return found;
       });
-      expect(problems, `${width}x${height}`).toEqual([]);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}`).toBe(true);
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) found.push('page scrolls sideways');
+      if (found.length) problems[`${width}x${height}`] = found;
     }
+    expect(problems).toEqual({});
   });
 }
 

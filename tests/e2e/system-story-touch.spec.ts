@@ -14,7 +14,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 820, height: 1180 
     await mark.tap();
     await expect(story.locator('#system-stage-3')).toBeVisible();
     await expect(story.locator('#system-stage-0')).toBeHidden();
-    await expect(story.getByRole('button', { name: 'Reproducir' })).toBeVisible();
+    await expect(story).toHaveAttribute('data-stage', '3');
     // Opening a stage never moves the rest of the page.
     expect((await story.boundingBox())!.height).toBeCloseTo(height, 0);
     await context.close();

@@ -6,7 +6,7 @@ import type { getTranslator } from './i18n';
  */
 export function getSystemStory(t: ReturnType<typeof getTranslator>) {
   return {
-    // What the caption under the device tells, one line per stage.
+    // What the caption beside the device tells, one line per stage.
     moments: [
       [t('Lunes, 10:24'), t('Sofía ve el anuncio')],
       [t('Lunes, 10:25'), t('Entra a la web')],
@@ -17,8 +17,6 @@ export function getSystemStory(t: ReturnType<typeof getTranslator>) {
       [t('Doce días después'), t('Sofía confirma la compra')],
     ],
     clocks: ['10:24', '10:25', '10:27', '10:31'],
-    pause: t('Pausar'),
-    play: t('Reproducir'),
     note: t('Historia de ejemplo'),
     sponsored: t('Publicidad'),
     caption: t('Tu cocina nueva, hecha a medida para tu casa'),
@@ -54,7 +52,7 @@ export function getSystemStory(t: ReturnType<typeof getTranslator>) {
     source: [[t('Llegó por'), 'Meta Ads'], [t('Teléfono'), '221 555 0142'], [t('Canal'), 'WhatsApp']],
     history: [['10:24', t('Vio el anuncio')], ['10:27', t('Envió su consulta')], ['10:31', t('Recibió respuesta')]],
     lanes: [t('Consulta nueva'), t('Visita agendada'), t('Presupuesto enviado')],
-    deals: [[['Estudio Vera', t('Oficina')], ['Ana Quiroga', t('Placard')]], [['Tomás Cabral', t('Vestidor')]], [['Lucía Paz', t('Baño')], ['Bruno Sala', t('Cocina')]]],
+    deals: [[['Estudio Vera', t('Oficina')], ['Ana Quiroga', t('Placard')]], [['Tomás Cabral', t('Vestidor')], ['Nora Díaz', t('Cocina')]], [['Lucía Paz', t('Baño')], ['Bruno Sala', t('Cocina')]]],
     tasks: [t('Llamar hoy'), t('Jueves, 10:00'), t('Esperando respuesta')],
     reminder: t('Recordatorio enviado a Sofía'),
     origin: t('Llegó por este anuncio'),
