@@ -165,7 +165,6 @@ export default function SystemStory({ stages, story, title, label }: Props) {
       {/* The same information is in the list, so assistive technology skips the illustration. */}
       <div className="story-scene" aria-hidden="true">
         <div className="story-stagebox">
-          <div className="story-blob" />
           <div className="story-frame">
             <div className="story-glass">
               {screen(0, <>

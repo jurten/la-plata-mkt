@@ -68,8 +68,8 @@ function measure(footer: HTMLElement): SceneLayout {
 
 async function start(footer: HTMLElement, canvas: HTMLCanvasElement) {
   const load = async (source: string) => { const image = new Image(); image.src = source; await image.decode(); return image; };
-  const [{ composeGrain }, { createFooterRenderer, parseColor }, ...images] = await Promise.all([
-    import('../lib/footer/grain'), import('../lib/footer/renderer'), load(cathedral), load(museum), load(tree),
+  const [{ composeGrain }, { createFooterRenderer }, { parseColor }, ...images] = await Promise.all([
+    import('../lib/footer/grain'), import('../lib/footer/renderer'), import('../lib/grain/gl'), load(cathedral), load(museum), load(tree),
     document.fonts.load('700 100px "Radio Canada Big"'),
   ]);
   await document.fonts.ready;
