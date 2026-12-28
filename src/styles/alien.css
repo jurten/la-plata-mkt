@@ -101,10 +101,6 @@ input, textarea { caret-color: var(--blue-text); }
 .system-section { padding: 0; background: #020307; color: #eef3ff; }
 /* Concepts keep their content, within one shared frame and palette. */
 .portfolio-section .experience-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-.portfolio-section .concept-preview { border-radius: var(--radius); background: var(--surface); padding: 32px; border: 1px solid var(--line); }
-.portfolio-section .concept-canvas { background: #f8faff; color: #0b1430; border-radius: 4px; transform: none; }
-.portfolio-section .arch-back { background: #b7d7ee; }
-.portfolio-section .estate-circle { background: #0b1430; }
 .portfolio-section .concept-label { padding: 0; border: 0; border-radius: 0; color: var(--blue-text); }
 .portfolio-section .concept-description > p { max-width: 50ch; }
 .portfolio-section .experience-action { margin-top: 32px; padding-top: 24px; }
@@ -177,7 +173,6 @@ input, textarea { caret-color: var(--blue-text); }
   .section-disclosure .capability-grid { gap: 28px; }
   .contact-section > .wrap { padding-top: 48px; }
   .portfolio-section .experience-grid { grid-template-columns: 1fr; gap: 48px; }
-  .portfolio-section .concept-preview { padding: 24px; }
   .about-intro > h2 { max-width: 16ch; }
   .contact-section .form-surface { padding-top: 24px; }
 }
@@ -190,7 +185,6 @@ input, textarea { caret-color: var(--blue-text); }
   .alien-pillars .combined-art { justify-content: center; margin-left: -4px; }
   .alien-pillars .pillar h3 { font-size: 32px; }
   .section-disclosure .capability-grid { grid-template-columns: 1fr; }
-  .portfolio-section .concept-preview { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .alien-portrait[data-spatial-state] .constellation-canvas { visibility: visible; }

@@ -16,16 +16,11 @@ for (const [label, width, height] of [['desktop',1440,1000],['tablet',820,1180],
   page.on('pageerror', error => errors.push({ label, error: error.message }));
   await page.goto('http://127.0.0.1:4321/trabajos/');
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('[data-work-filter="all"]:visible').waitFor();
   await captureStatic(page, `${label}-index`);
   if (label === 'desktop') {
     await page.locator('[data-work-link]').first().hover();
     await page.waitForTimeout(350);
     await page.screenshot({ path: `${out}/desktop-hover.png` });
-    await page.locator('[data-work-filter="web"]').click();
-    await page.waitForTimeout(350);
-    await page.screenshot({ path: `${out}/desktop-filter.png` });
-    await page.locator('[data-work-filter="all"]').click();
   }
   await page.locator('[data-work-link]').first().click();
   await page.locator('h1').waitFor();

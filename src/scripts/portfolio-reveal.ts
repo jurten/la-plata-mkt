@@ -48,7 +48,8 @@ async function initializePortfolio() {
     };
     let start = 0, travel = 0, exitDistance = 0, distance = 0, holdDistance = 0;
     const measure = () => {
-      travel = innerWidth * 1.5;
+      // Half-screen panels, two visible at rest: the rail travels past the rest.
+      travel = innerWidth * .5 * (panels.length - 2);
       exitDistance = document.documentElement.clientHeight * .85;
       distance = travel + exitDistance;
       root.style.setProperty('--featured-distance', `${distance}px`);

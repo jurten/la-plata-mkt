@@ -3,8 +3,12 @@ import { expect, test } from '@playwright/test';
 test('el portfolio no publica identidades o resultados sin aprobación', async ({ page }) => {
   await page.goto('/');
   const portfolio = page.locator('#trabajo');
-  await expect(portfolio.getByText('Estudio conceptual', { exact: true })).toHaveCount(3);
-  await expect(portfolio).toContainText('Son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.');
+  await expect(portfolio.getByText('Caso de cliente', { exact: true })).toHaveCount(2);
+  for (const [id, name] of [['brios-veterinaria', 'Brios Clínica Veterinaria'], ['laumann-asociados', 'Laumann & Asociados']]) {
+    await expect(portfolio.locator(`#${id}`)).toContainText(name);
+    await expect(portfolio.locator(`#${id} .featured-project-links a`).first()).toHaveAttribute('href', `/trabajos/${id}/`);
+  }
+  await expect(portfolio).not.toContainText(/conceptual|ejemplos ilustrativos/i);
   for (const name of ['Mirta Libera Propiedades', 'María Laumann Asociados', 'Señal verificada']) await expect(page.getByText(name, { exact: true })).toHaveCount(0);
 });
 

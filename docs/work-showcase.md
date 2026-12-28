@@ -1,5 +1,13 @@
 # Portfolio con índice y fichas de proyecto
 
+## Actualización del 28 de diciembre de 2026
+
+A pedido del usuario, `/trabajos/` y `/en/work/` muestran solo trabajos entregados: Brios Clínica Veterinaria, con su diseño nuevo, y Laumann & Asociados. Se quitaron los tres estudios conceptuales, sus fichas, sus PNG y el generador de esos PNG. Después el usuario pidió sumarlos también a la landing: `PortfolioReveal` usa los mismos datos y capturas en lugar de los mockups conceptuales, y conserva el recorrido Trionn, Coverflow y el equipo. El recorrido horizontal se calcula según la cantidad de paneles. Esta sección reemplaza lo que el resto del documento dice sobre estudios conceptuales, cantidad de fichas, columnas y filtros.
+
+- El índice usa dos columnas y capturas 16:9. Los filtros aparecen solo cuando alguno reduce la lista (`usefulWorkFilters`); con los dos trabajos actuales no se muestran.
+- `npm run assets:work` captura los sitios publicados: portada, detalle, video y póster. Necesita `ffmpeg`. El video de Brios termina antes de la sección del equipo, que todavía tiene nombres pendientes.
+- La ficha de Laumann enlaza a `https://laumannasociados.com.ar/`. Brios no tiene enlace porque su sitio es una vista previa con `noindex`.
+
 Implementación del 20 de noviembre de 2026 a partir de las referencias elegidas: [Studio Size](https://studio-size.com/work/) para el índice y [Granola de Ragged Edge](https://raggededge.com/partnerships/granola) para la ficha y la curvatura inferior de las imágenes. Alcance corregido explícitamente por el usuario: únicamente `/trabajos/`, `/en/work/` y sus fichas. La landing conserva intactos su recorrido Trionn, Coverflow táctil y equipo. No se alteran sus componentes, escenas ni animaciones, ni los tokens globales.
 
 El índice comparte `WorkGallery.astro` entre `/trabajos/` y `/en/work/`. Usa tres columnas en escritorio, dos en tablet y una en móvil, con filtros de contenido, web y sistemas. Cada proyecto muestra rubro y servicios. Sin JavaScript se ven todos y los enlaces siguen funcionando. No se importa desde la landing.

@@ -1,19 +1,13 @@
 ---
-import { getTranslator } from '../lib/i18n';
-const t = getTranslator(Astro.url.pathname);
-import ConceptPreview from './ConceptPreview.astro';
+import { getLocale, getTranslator } from '../lib/i18n';
+import { projects, projectImage, projectPath } from '../lib/projects';
 import FeaturedLink from './FeaturedLink.astro';
 import Icon from './Icon.astro';
-import { getCaseStudies } from '../lib/case-studies';
 import '../styles/portfolio-reveal.css';
 interface Props { whatsappHref: string }
 const { whatsappHref } = Astro.props;
-const [estate, legal] = getCaseStudies(false);
-const projects = [
-  { type: 'real-estate' as const, title: t("Demanda, atención y seguimiento"), category: t("Proyecto inmobiliario"), summary: t(estate.summary), scope: t(estate.scope) },
-  { type: 'legal' as const, title: t("Credibilidad que convierte"), category: t("Proyecto jurídico"), summary: t(legal.summary), scope: t(legal.scope) },
-  { type: 'automation' as const, title: t("Cada consulta, un próximo paso"), category: t("Sistema comercial"), summary: t("Un ejemplo de cómo conectar el ingreso de consultas, la organización de contactos y el seguimiento en un mismo recorrido."), scope: t("CRM, automatizaciones e integración de canales.") },
-];
+const t = getTranslator(Astro.url.pathname);
+const locale = getLocale(Astro.url.pathname);
 ---
 <div class="portfolio-reveal" data-portfolio-reveal>
   <section id="trabajo" class="portfolio-section featured-work" aria-labelledby="experience-title">
@@ -22,23 +16,24 @@ const projects = [
         <header class="featured-panel featured-opening">
           <div class="featured-opening-copy">
             <h2 id="experience-title">{t("Ideas que")}<br />{t("toman")} <span>{t("forma")}</span></h2>
-            <p>{t("Así podrían conectarse las piezas.")}</p>
-            <p class="content-disclosure">{t("Son ejemplos ilustrativos, no proyectos de clientes ni resultados obtenidos.")}</p>
-            <FeaturedLink href="#proyecto-inmobiliario" label={t("Explorá los ejemplos")} />
+            <p>{t("Sitios que hicimos para negocios de La Plata, pensados para que cada visita termine en una consulta.")}</p>
+            <FeaturedLink href={`#${projects[0].id}`} label={t("Explorá los trabajos")} />
           </div>
         </header>
         <div class="featured-gallery" role="group" aria-label={t("Trabajos")}>
         <div class="featured-slides">
-        {projects.map((project, index) => (
-          <article id={['proyecto-inmobiliario', 'proyecto-juridico', 'proyecto-sistema'][index]} class="featured-panel featured-project experience-card" data-featured-project>
+        {projects.map(project => (
+          <article id={project.id} class="featured-panel featured-project experience-card" data-featured-project>
             <div class="featured-project-inner">
-              <ConceptPreview type={project.type} />
+              <a class="featured-shot" href={projectPath(project, locale)} tabindex="-1" aria-hidden="true"><img src={projectImage(project)} alt="" width="1440" height="810" loading="lazy" decoding="async" draggable="false" /></a>
               <div class="concept-description">
-                <div class="concept-caption"><span>{project.category}</span><span class="concept-label">{t("Estudio conceptual")}</span></div>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-                <p class="concept-scope">{project.scope}</p>
-                <FeaturedLink href={whatsappHref} label={t("Tengo un proyecto parecido")} />
+                <div class="concept-caption"><span>{t(project.category)}</span><span class="concept-label">{t("Caso de cliente")}</span></div>
+                <h3>{t(project.title)}</h3>
+                <p>{t(project.summary)}</p>
+                <div class="featured-project-links">
+                  <FeaturedLink href={projectPath(project, locale)} label={t("Ver el trabajo")} />
+                  <FeaturedLink href={whatsappHref} label={t("Tengo un proyecto parecido")} />
+                </div>
               </div>
             </div>
           </article>

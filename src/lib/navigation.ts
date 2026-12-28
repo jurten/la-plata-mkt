@@ -1,4 +1,5 @@
 import type { Locale } from './i18n';
+import { projects } from './projects';
 
 export const pages = {
   home: { es: '/', en: '/en/', label: 'Inicio' },
@@ -8,9 +9,13 @@ export const pages = {
   privacy: { es: '/privacidad/', en: '/en/privacy/', label: 'Privacidad' },
 } as const;
 export type PageId = keyof typeof pages;
+export function projectId(pathname: string): string | undefined {
+  const slug = pathname.match(/^\/(?:en\/work|trabajos)\/([^/]+)\/?$/)?.[1];
+  return projects.find(project => project.id === slug)?.id;
+}
 export function pageId(pathname: string): PageId | undefined {
   const normalized = pathname.replace(/\/?$/, '/');
-  if (/^\/(?:en\/work|trabajos)\/proyecto-(?:inmobiliario|juridico|sistema)\/$/.test(normalized)) return 'work';
+  if (projectId(normalized)) return 'work';
   return (Object.keys(pages) as PageId[]).find(id => pages[id].es === normalized || pages[id].en === normalized);
 }
 export function pagePath(id: PageId, locale: Locale) { return pages[id][locale]; }
