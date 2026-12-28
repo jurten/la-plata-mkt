@@ -7,6 +7,8 @@ async function open(page: Page) {
   await page.route('https://js.hs-scripts.com/**', route => route.fulfill({ body: '' }));
   await page.goto('/#soluciones');
   await page.evaluate(() => document.fonts.ready);
+  // Playwright scrolls the page itself if the opening transition still covers its target.
+  await expect(page.locator('[data-page-transition]')).toBeHidden();
   await page.mouse.move(2, 2);
   const root = page.locator('[data-approach]');
   await page.locator('[data-approach-metal]').evaluate(element => {

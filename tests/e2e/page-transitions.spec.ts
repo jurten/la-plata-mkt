@@ -104,6 +104,8 @@ test('los fragmentos locales recorren posiciones intermedias sin cambiar de cana
     (window as any).__scrollSamples = samples;
     window.addEventListener('scroll', () => samples.push(scrollY));
   });
+  // Playwright scrolls the page itself if the opening transition still covers its target.
+  await expect(page.locator('[data-page-transition]')).toBeHidden();
   await page.locator('.hero-scroll-cue[href="#soluciones"]').click();
   await expect(page).toHaveURL(/#soluciones$/);
   await expect(page.locator('[data-page-transition]')).toBeHidden();
