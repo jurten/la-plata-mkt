@@ -1,10 +1,20 @@
 /* El sistema completo: one client's story, told by a device and a message that change shape. */
-.system-section .perspective-study { position: relative; isolation: isolate; width: 100%; padding: clamp(104px, 9.4vw, 180px) var(--page-gutter); overflow: hidden; border-radius: 0; background: #020307; color: #eef3ff; }
-.system-orbit-stars { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.system-orbit-stars span { position: absolute; border-radius: 50%; background: #c5ddff; }
-.system-orbit-transition { position: absolute; inset: -1px 0 auto; z-index: 2; width: 100%; height: clamp(80px, 9vw, 160px); pointer-events: none; }
-.system-orbit-transition path { fill: var(--bg); }
-.system-orbit-transition-bottom { inset: auto 0 -1px; transform: scaleY(-1); }
+.system-section { position: relative; z-index: 1; background: none; }
+/* The page dissolves into the footer's cobalt sky and comes back out of it. The dust spills
+   --spill over the empty margins of the neighbouring sections, so the scene itself loses no height.
+   system-city.ts reads --line-inset, so it must stay a plain pixel value. */
+.system-section .perspective-study {
+  --city-sky: #1536f1; --city-deep: #0b1f9e; --city-text: #f6f8ff; --city-soft: #cbd8ff; --city-mark: rgb(255 255 255 / 34%);
+  --spill: clamp(52px, 4vw, 100px); --spill-below: clamp(52px, 4vw, 60px); --line-inset: 56px;
+  position: relative; isolation: isolate; width: 100%; padding: clamp(104px, 9.4vw, 180px) var(--page-gutter); overflow: clip visible; border-radius: 0;
+  background: linear-gradient(transparent calc(var(--line-inset) + 10px), var(--city-sky) 0 calc(100% - var(--line-inset) - 10px), transparent 0); color: var(--city-text);
+}
+html[data-theme='dark'] .system-section .perspective-study { --city-sky: #1029bd; --city-deep: #06124f; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .system-section .perspective-study { --city-sky: #1029bd; --city-deep: #06124f; }
+}
+.system-city { position: absolute; left: 0; top: calc(-1 * var(--spill)); z-index: -1; display: block; width: 100%; height: calc(100% + var(--spill) + var(--spill-below)); pointer-events: none; }
+.system-city[hidden] { display: none; }
 
 /* --u is the drawing's unit on wide screens. Registered, so its container units resolve once, on .story. */
 @property --u { syntax: '<length>'; inherits: true; initial-value: 14px; }
@@ -15,12 +25,12 @@
 .story-title { margin: 0; color: #eef3ff; font: 700 min(calc(100cqi / var(--title)), 32svh)/.95 var(--display); letter-spacing: -.035em; white-space: nowrap; }
 .story-stages { margin: 0; padding: 0; list-style: none; }
 .story-stages h3 { margin: 0; font: inherit; }
-.story-stages button { position: relative; padding: 0; border: 0; background: none; color: #a9b9e2; text-align: left; transition: color 200ms ease; }
+.story-stages button { position: relative; padding: 0; border: 0; background: none; color: var(--city-soft); text-align: left; transition: color 200ms ease; }
 .story-stages button:hover, .story-stages [data-active] button { color: #fff; }
 .story-stages button:focus-visible { outline: 2px solid #eef3ff; outline-offset: 4px; border-radius: 2px; }
 .story-detail p { margin: 0; color: #eef3ff; font-size: var(--text, 21px); line-height: 1.32; text-wrap: pretty; }
-.story-detail ul { display: grid; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; color: #c3d2f2; font-size: var(--points, 18px); line-height: 1.4; }
-.story-note { margin: 0; color: #a9b9e2; font-size: 16px; line-height: 1.4; }
+.story-detail ul { display: grid; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--city-soft); font-size: var(--points, 18px); line-height: 1.4; }
+.story-note { margin: 0; color: var(--city-soft); font-size: 16px; line-height: 1.4; }
 
 /* Phones and tablets: progress marks above, like the ones in a phone story. */
 @media (max-width: 899px) {
@@ -28,7 +38,7 @@
   .story-stages > li { display: contents; }
   .story-stages h3 { grid-row: 1; }
   .story-stages button { display: block; width: 100%; min-height: 44px; counter-increment: stage; }
-  .story-stages button::before, .story-stages button::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 3px; background: #2b3b78; }
+  .story-stages button::before, .story-stages button::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 3px; background: var(--city-mark); }
   .story-stages button::after { background: #eef3ff; transform: scaleX(0); transform-origin: 0 0; }
   .story-stages [data-done] button::after { transform: none; }
   .story-stages [data-active] button::after { transform: scaleX(var(--story-progress, 0)); }
@@ -68,8 +78,7 @@
 
 /* On a computer the whole story fits in the window: the title shares its row with the top of the device. */
 @media (min-width: 1200px) {
-  .system-section .perspective-study { --edge: clamp(72px, 12svh, 170px); padding-block: max(100px, calc(var(--edge) + 12px)); }
-  .system-orbit-transition { height: var(--edge); }
+  .system-section .perspective-study { padding-block: max(100px, calc(clamp(72px, 12svh, 170px) + 12px)); }
   .story { --u: clamp(11px, min(calc((100cqi - 56px) * .0106), calc((88svh - 52px) / 42), calc((100svh - 146px) / 42)), 28px); --name: calc(var(--u) * 3.1); --text: max(17px, calc(var(--u) * 1.45)); grid-template-rows: auto 1fr; row-gap: calc(var(--u) * 1.1); }
   .story-title { z-index: 1; justify-self: start; font-size: calc(var(--u) * 6.8); line-height: .9; pointer-events: none; }
   .story-scene { grid-area: 1 / 2 / 3 / 3; }
@@ -86,12 +95,6 @@
 .story-stagebox img { display: block; width: 100%; max-width: none; object-fit: cover; }
 .story-stagebox svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .story-avatar { display: grid; flex: none; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: #0b1430; color: #fff; font-size: .9em; font-weight: 600; }
-
-/* A pool of light sky holds the device and spreads with it. */
-.story-blob { position: absolute; left: 50%; top: 50%; width: 27em; height: 31em; margin: -15.5em 0 0 -13.5em; border-radius: 47% 53% 58% 42% / 44% 52% 48% 56%; background: #b7d7ee; transition: width 1100ms var(--morph), height 1100ms var(--morph), margin 1100ms var(--morph), border-radius 1600ms var(--morph), rotate 1600ms var(--morph); }
-.story[data-stage='1'] .story-blob { border-radius: 56% 44% 45% 55% / 52% 43% 57% 48%; rotate: 14deg; }
-.story[data-stage='2'] .story-blob { border-radius: 43% 57% 52% 48% / 57% 48% 52% 43%; rotate: -9deg; }
-.story[data-stage='3'] .story-blob { border-radius: 53% 47% 42% 58% / 46% 57% 43% 54%; rotate: 8deg; }
 
 .story-frame { position: absolute; left: calc(50% + var(--shift)); top: calc(50% + var(--lift)); width: 20.5em; height: 41em; translate: -50% -50%; padding: .5em; border-radius: 3.1em; background: #0b1430; box-shadow: 0 2.4em 4em -1.4em rgb(2 3 7 / 55%); transition: left 1000ms var(--morph), top 1000ms var(--morph), width 1000ms var(--morph), height 1000ms var(--morph), border-radius 1000ms var(--morph); }
 .story-glass { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2.6em; background: #fff; transition: border-radius 1000ms var(--morph); }
@@ -262,24 +265,20 @@
 .story-stagebox .story-moment { position: absolute; left: 0; right: 0; top: calc(50% + 21.8em); color: #eef3ff; text-align: center; transition: top 1000ms var(--morph); }
 .story-moment span { position: absolute; inset: 0 0 auto; font-size: 20px; line-height: 1.3; opacity: 0; translate: 0 6px; transition: opacity 160ms ease, translate 0s 160ms; }
 .story-moment b { display: block; font-weight: 500; }
-.story-stagebox .story-moment small { color: #a9b9e2; font-size: 16px; }
+.story-stagebox .story-moment small { color: var(--city-soft); font-size: 16px; }
 [data-side='business'] .story-moment { top: calc(50% + 20.8em); }
 .story-moment [data-on] { opacity: 1; translate: 0 0; transition: opacity 420ms ease 350ms, translate 700ms var(--motion-ease-out) 350ms; }
 
-/* With room beside it, the device moves aside: the sky fills the scene and carries the caption in large type. */
+/* With room beside it, the device moves aside and the caption stands over the city in large type. */
 @media (min-width: 640px) {
   .story { --phone: 19cqi; --shift: var(--phone); }
   .story-stagebox { margin: 0; font-size: clamp(11.5px, calc(100cqi / 42), 19px); }
-  .story .story-blob, .story[data-stage] .story-blob { width: 100cqi; height: 37em; margin: -18.5em 0 0 -50cqi; border-radius: 30% 36% 32% 28% / 44% 50% 42% 48%; rotate: none; }
-  .story[data-stage='1'] .story-blob, .story[data-stage='5'] .story-blob { border-radius: 36% 29% 27% 35% / 50% 43% 49% 41%; }
-  .story[data-stage='2'] .story-blob { border-radius: 28% 34% 36% 30% / 41% 51% 45% 49%; }
-  .story[data-stage='3'] .story-blob, .story[data-stage='6'] .story-blob { border-radius: 34% 30% 29% 37% / 48% 42% 51% 43%; }
-  .story-stagebox .story-moment { inset: 0; color: #0b1430; text-align: left; transition: none; pointer-events: none; }
+  .story-stagebox .story-moment { inset: 0; color: var(--city-text); text-align: left; transition: none; pointer-events: none; }
   .story-moment span { inset: 50% auto auto 5cqi; width: calc(64cqi - 13.8em); translate: 0 calc(-50% + 10px); }
   .story-moment [data-on] { translate: 0 -50%; }
   .story-moment b { font: 700 2.5em/1 var(--display); letter-spacing: -.035em; text-wrap: balance; }
   .story-moment span { font-size: 1em; }
-  .story-stagebox .story-moment small { margin-bottom: .5em; color: #2f3e68; font-size: max(1.15em, 16px); }
+  .story-stagebox .story-moment small { margin-bottom: .5em; color: var(--city-text); font-size: max(1.15em, 16px); }
 }
 
 @media (min-width: 900px) { .story-stagebox { font-size: var(--u); } }
@@ -290,9 +289,6 @@
   /* Replies belong to the phone, so they fade where they were while the device moves on. */
   .story-reply { --shift: var(--phone); --lift: 0em; }
   .story[data-side='business'] { --shift: 0em; --lift: 3.6em; }
-  /* The sky starts under the title; only the phone rises beside it. */
-  .story .story-blob, .story[data-stage] .story-blob { height: 34.8em; margin-top: -13.8em; }
-  .story[data-side='business'] .story-blob { height: 33.5em; margin-top: -13.15em; }
   .story-moment span { top: calc(50% + 3.6em); width: calc(68cqi - 13em); }
   .story-moment b { font-size: 5.6em; }
   .story-stagebox .story-moment small { font-size: max(1.5em, 16px); }
@@ -303,7 +299,7 @@
   /* The caption closes the title's row, over the screen's right corner. */
   .story-moment span:nth-child(n+5) { inset: 0 0 auto auto; display: flex; flex-direction: column; justify-content: flex-end; width: auto; height: 6.1em; color: #eef3ff; text-align: right; translate: none; }
   .story-moment span:nth-child(n+5) b { font-size: 2.3em; line-height: 1.1; letter-spacing: -.03em; }
-  .story-stagebox .story-moment span:nth-child(n+5) small { margin: 0 0 .1em; color: #a9b9e2; font-size: max(1.15em, 15px); }
+  .story-stagebox .story-moment span:nth-child(n+5) small { margin: 0 0 .1em; color: var(--city-soft); font-size: max(1.15em, 15px); }
 
   .story-side { inset: 0 auto 0 0; display: block; width: 10.8em; height: auto; padding: 1.3em .8em; }
   .story-side p { margin-bottom: 1.6em; padding-left: .5em; }
@@ -350,8 +346,6 @@
 
 @media (max-width: 700px) {
   .system-section .perspective-study { padding: 92px 20px 96px; }
-  .system-orbit-transition { height: 72px; }
-  .system-orbit-stars span:nth-child(n+86) { display: none; }
 }
 /* Without JavaScript every stage stays readable beside the first scene. */
 @media (scripting: none) {
@@ -361,7 +355,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .story *, .story *::before, .story *::after { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) {
-  .system-orbit-stars, .system-orbit-transition, .story-scene { display: none; }
+  .system-city, .story-scene { display: none; }
   .story { grid-template-columns: 1fr; }
   .story-title, .story-stages :is(button, p, li), .story-note { color: CanvasText; }
   .story-stages [data-active] button { text-decoration: underline; text-underline-offset: 6px; }
