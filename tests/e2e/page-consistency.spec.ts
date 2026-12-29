@@ -97,6 +97,33 @@ for (const path of scrollable) {
   });
 }
 
+for (const path of scrollable) {
+  test(`en una pantalla táctil las imágenes de ${path} siguen al dedo sin redibujarse`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 760 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.route(/hubspot|hs-scripts|hs-analytics|hs-banner|hscollectedforms/, route => route.abort());
+    await page.goto(path);
+    expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(true);
+    await centre(page, '[data-lens-image]');
+    await page.waitForTimeout(700);
+    await page.evaluate(() => new MutationObserver(() => {
+      if (document.querySelector('[data-lens-bent]')) document.documentElement.dataset.sawBend = '';
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-lens-bent'] }));
+    const start = await page.evaluate(() => scrollY);
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 600 }] });
+    for (let y = 580; y >= 300; y -= 20) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 150);
+    await expect(page.locator('html')).not.toHaveAttribute('data-saw-bend');
+    await expect(page.locator('.image-lens-canvas')).toHaveCount(0);
+    await context.close();
+  });
+}
+
 for (const path of ['/trabajos/brios-veterinaria/', '/trabajos/laumann-asociados/']) test(`el rompecabezas de ${path} se arma solo al llegar, sin seguir el scroll`, async ({ page }) => {
   await page.goto(path);
   const pieces = page.locator('[data-work-puzzle-piece]');

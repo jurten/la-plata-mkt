@@ -1,5 +1,7 @@
 # Efecto de scroll en los retratos
 
+Actualización del 29 de diciembre de 2026: la lente no se usa en pantallas táctiles, donde las imágenes redibujadas quedaban atrasadas respecto del dedo. Ahí los retratos se ven sin deformación.
+
 Actualización del 28 de diciembre de 2026: la lente es ahora el único efecto de scroll de las imágenes en todas las páginas internas y vive en `src/scripts/image-lens.ts`. Reemplaza a `about-portrait-scroll.ts` y a la curva inferior de Trabajos. Conserva la lente, el radio y la intensidad descritos abajo. Cambia el reposo: al detenerse se ve la imagen HTML original y el canvas se oculta. La comprueba `tests/e2e/page-consistency.spec.ts`, que reemplaza a `scripts/audit-portrait-scroll.mjs`.
 
 ## Alcance

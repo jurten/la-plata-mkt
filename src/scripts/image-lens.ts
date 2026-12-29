@@ -4,6 +4,8 @@ import { Renderer, Program, Mesh, Triangle, Texture, Transform } from 'ogl';
 // viewport bends them while the page moves and lets go when it stops. The radial
 // falloff follows the Monopo reference. At rest the ordinary <img> is what shows,
 // so nothing stays distorted, resampled or hidden. Native scrolling is untouched.
+// Touch screens keep the ordinary images: they scroll the page ahead of scripts, so a
+// redrawn image trails the finger and slides over the text around it.
 const vertex = `
 attribute vec2 position;
 attribute vec2 uv;
@@ -41,13 +43,14 @@ function initImageLens(root: HTMLElement) {
   if (!images.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
+  const touch = matchMedia('(pointer: coarse)');
   const viewport = new Float32Array(2);
   const visible = new Set<Element>();
   const entries = new Map<HTMLImageElement, { mesh: Mesh; program: Program }>();
   let renderer: Renderer | undefined, scene: Transform | undefined, geometry: Triangle | undefined;
   let failed = false, leaving = false;
   let frame = 0, lastTime = 0, smoothScroll = scrollY, strength = 0;
-  const allowed = () => !failed && !leaving && !reduced.matches && !forced.matches && !document.hidden;
+  const allowed = () => !failed && !leaving && !reduced.matches && !forced.matches && !touch.matches && !document.hidden;
 
   function rest() {
     cancelAnimationFrame(frame);
@@ -150,6 +153,7 @@ function initImageLens(root: HTMLElement) {
   document.addEventListener('visibilitychange', settle);
   reduced.addEventListener('change', settle);
   forced.addEventListener('change', settle);
+  touch.addEventListener('change', settle);
   // A project zoom photographs the real image, never the canvas.
   window.addEventListener('pageswap', () => { leaving = true; rest(); });
   window.addEventListener('pageshow', event => { if (event.persisted) { leaving = false; settle(); } });
