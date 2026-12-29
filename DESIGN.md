@@ -202,7 +202,7 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 | Trigger | Response |
 | --- | --- |
 | Changing page | The curtain. The image zoom is only for a project whose image carries over (Trabajos ↔ its case) |
-| Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`) |
+| Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`). On touch screens they stay flat, because a redrawn image trails the finger |
 | A scene arriving | It plays once on its own clock: the Nosotros chrome, the puzzle in each case, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
 | Pointing | Only things that can be clicked react |
 | First scroll | The floating WhatsApp button appears. It is absent where the page already ends in a contact action (Contacto, Privacidad, 404) |
