@@ -67,7 +67,7 @@ test('los enlaces del pie llegan a una sección que existe', async ({ page }) =>
 for (const path of scrollable) {
   test(`las imágenes se curvan solo mientras ${path} se mueve`, async ({ page }) => {
     await page.goto(path);
-    const image = path === '/nosotros/' ? '.about-person img' : path === '/trabajos/' ? '.work-project-image img' : '.work-piece img';
+    const image = path === '/nosotros/' ? '.about-person img' : path === '/trabajos/' ? '.work-project-image img' : '.work-case-media-pair img';
     const bent = page.locator('[data-lens-bent]');
     await centre(page, image);
     await expect(page.locator('.image-lens-canvas')).toHaveCount(1);
@@ -124,58 +124,8 @@ for (const path of scrollable) {
   });
 }
 
-for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757 }]) {
-  test(`las piezas de Brios entran en la ventana y no mueven la página al elegir a ${viewport.width}×${viewport.height}`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/trabajos/brios-veterinaria/');
-    const section = page.locator('#alcance');
-    const shown = section.locator('figure:visible');
-    await section.evaluate(el => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
-    const size = () => section.evaluate(el => [el.getBoundingClientRect().height, document.documentElement.scrollHeight, scrollY].map(Math.round));
-    const before = await size();
-    expect(before[0]).toBeLessThanOrEqual(viewport.height);
-    for (const [index, name] of ['Servicios y atención a domicilio', 'Urgencias 24 h', 'Galería de pacientes', 'Alimento y productos', 'Contacto por WhatsApp'].entries()) {
-      await page.getByRole('radio', { name, exact: true }).check();
-      await expect(shown).toHaveCount(1);
-      const image = shown.locator('img');
-      await expect(image).toHaveAttribute('src', new RegExp(`piece-${index + 1}\\.webp$`));
-      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-      await expect(image).toBeInViewport({ ratio: .99 });
-      expect(await size()).toEqual(before);
-      // Every name stays on one line, inside its column.
-      expect(await section.locator('label').evaluateAll(items => items.every(item => item.scrollWidth <= item.clientWidth))).toBe(true);
-    }
-    await page.keyboard.press('ArrowUp');
-    await expect(page.getByRole('radio', { name: 'Alimento y productos' })).toBeChecked();
-    await expect(section.getByText('Fotos de muestra')).toBeHidden();
-  });
-}
-
-for (const width of [320, 390]) test(`en un teléfono de ${width}px cada pieza se abre bajo su nombre, que queda en su lugar`, async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
-  const page = await context.newPage();
-  await page.goto('/trabajos/brios-veterinaria/');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-  for (const name of ['Galería de pacientes', 'Contacto por WhatsApp', 'Urgencias 24 h']) {
-    const label = page.locator('.work-piece label', { hasText: name });
-    await label.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await page.waitForTimeout(300);
-    const top = () => label.evaluate(el => Math.round(el.getBoundingClientRect().top));
-    const before = await top();
-    await label.tap();
-    await page.waitForTimeout(300);
-    expect(Math.abs(await top() - before), name).toBeLessThanOrEqual(1);
-    const image = page.locator('.work-piece', { hasText: name }).locator('img');
-    await expect(page.locator('.work-piece figure:visible')).toHaveCount(1);
-    expect(await image.evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.currentSrc; })).toMatch(/-phone\.webp$/);
-    expect(await image.evaluate(img => img.getBoundingClientRect().top)).toBeGreaterThan(before);
-    expect(await label.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  }
-  await context.close();
-});
-
-test('el rompecabezas se arma solo al llegar, sin seguir el scroll', async ({ page }) => {
-  await page.goto('/trabajos/laumann-asociados/');
+for (const path of ['/trabajos/brios-veterinaria/', '/trabajos/laumann-asociados/']) test(`el rompecabezas de ${path} se arma solo al llegar, sin seguir el scroll`, async ({ page }) => {
+  await page.goto(path);
   const pieces = page.locator('[data-work-puzzle-piece]');
   await expect(pieces).toHaveCount(5);
   await expect(page.locator('[data-work-puzzle-label]')).toHaveCount(5);

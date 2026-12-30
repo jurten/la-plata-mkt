@@ -18,7 +18,7 @@ body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :f
 .work-chapters a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; text-decoration: none; }
 .work-chapters a:is(:hover,[aria-current]) { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .work-case-section { display: grid; grid-template-columns: 3fr 7fr 2fr; gap: 32px; padding: 72px var(--page-gutter) 88px; scroll-margin-top: 180px; }
-:is(.work-case-section, .work-case-intro) + .work-case-section { border-top: 1px solid var(--line); }
+.work-case-section + .work-case-section { border-top: 1px solid var(--line); }
 .work-case-section > div { grid-column: 2 / 3; }
 .work-case-section p { max-width: 65ch; line-height: 1.65; }
 .work-case-section .work-case-problem { max-width: 36ch; font-size: clamp(24px, 2.4vw, 42px); line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }

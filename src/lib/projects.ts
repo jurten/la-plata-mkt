@@ -44,26 +44,9 @@ export function projectImage(project: Project, variant: 'cover' | 'type' = 'cove
 export function projectMotion(project: Project) {
   return { video: `/work/${project.type}-transition.mp4`, poster: `/work/${project.type}-transition.webp` };
 }
-// Captures of each part of the delivered site, one per entry in `pieces`, in order. A case that has
-// them shows those instead of the puzzle. `npm run assets:work -- veterinary --pieces` retakes them.
-export interface PieceCapture { name: string; image: string; alt: string; note?: string }
-const pieceCaptures: Partial<Record<Project['type'], { alt: string; note?: string }[]>> = {
-  veterinary: [
-    { alt: 'Tarjeta del sitio que presenta la veterinaria a domicilio' },
-    { alt: 'Tarjeta del sitio que presenta las urgencias las 24 horas' },
-    // The clinic's own patients are still pending; remove the note when its photos arrive.
-    { alt: 'Galería del sitio con fotos de perros y gatos', note: 'Fotos de muestra' },
-    { alt: 'Tarjeta del sitio que presenta alimento y productos' },
-    { alt: 'Cierre del sitio con un botón para escribir por WhatsApp' },
-  ],
-};
-export function projectPieceCaptures(project: Project): PieceCapture[] | null {
-  const captures = pieceCaptures[project.type];
-  return captures ? projectDetails[project.type].pieces.map((name, index) => ({ name, image: `/work/${project.type}-site/piece-${index + 1}`, ...captures[index] })) : null;
-}
 // 3D puzzle pieces (generated with Higgsfield), one per entry in `pieces`, in order.
 // Every piece shares one outline (socket left, tab right), so they chain at a fixed pitch.
-const projectPuzzles: Partial<Record<Project['type'], string>> = { legal: '/work/legal-pieces' };
+const projectPuzzles: Partial<Record<Project['type'], string>> = { veterinary: '/work/veterinary-pieces', legal: '/work/legal-pieces' };
 export function projectPuzzle(project: Project) {
   const base = projectPuzzles[project.type];
   return base ? projectDetails[project.type].pieces.map((_, index) => `${base}/piece-${index + 1}.webp`) : null;

@@ -1,13 +1,5 @@
 # Portfolio con índice y fichas de proyecto
 
-## Actualización del 30 de diciembre de 2026
-
-En la ficha de Brios, «Las piezas» muestra partes reales del sitio del cliente (`WorkPieces.astro`): cinco nombres y la captura del elegido. Reemplaza al rompecabezas, al par de imágenes y a la barra de capítulos de esa ficha. Laumann los conserva hasta tener sus capturas.
-
-- Una ficha usa las capturas cuando su tipo está en `pieceCaptures` (`src/lib/projects.ts`).
-- `npm run assets:work -- veterinary --pieces` vuelve a tomarlas. Hay que hacerlo cuando el sitio de Brios esté terminado: la galería lleva la nota «Fotos de muestra» y el equipo no se muestra porque faltan sus nombres.
-- La elección usa botones de opción nativos, así que funciona con teclado y sin JavaScript.
-
 ## Actualización del 28 de diciembre de 2026
 
 A pedido del usuario, `/trabajos/` y `/en/work/` muestran solo trabajos entregados: Brios Clínica Veterinaria, con su diseño nuevo, y Laumann & Asociados. Se quitaron los tres estudios conceptuales, sus fichas, sus PNG y el generador de esos PNG. Después el usuario pidió sumarlos también a la landing: `PortfolioReveal` usa los mismos datos y capturas en lugar de los mockups conceptuales, y conserva el recorrido Trionn, Coverflow y el equipo. El recorrido horizontal se calcula según la cantidad de paneles. Esta sección reemplaza lo que el resto del documento dice sobre estudios conceptuales, cantidad de fichas, columnas y filtros.
