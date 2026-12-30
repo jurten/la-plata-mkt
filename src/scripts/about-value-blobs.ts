@@ -1,4 +1,3 @@
-import { createValueSound } from './about-value-sound';
 import { Renderer, Program, Mesh, Triangle, RenderTarget, Texture } from 'ogl';
 import { vertex, fragment as heroWarpFragment } from './warp-text-shaders';
 
@@ -268,7 +267,6 @@ export function initValueBlobs(root: HTMLElement) {
   const staticMode = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const stacked = matchMedia('(max-width: 760px)');
   const hosts = [...root.querySelectorAll<HTMLElement>('[data-value-visual]')];
-  const sound = createValueSound();
   const scenes = hosts.map((host, i) => createValueBlob(host, i, refresh, refresh));
   const visible = hosts.map(() => false);
   // Time since each scene started. Negative while it waits for its turn or
@@ -296,8 +294,7 @@ export function initValueBlobs(root: HTMLElement) {
     elapsed += dt;
     scenes.forEach((scene, i) => {
       if (!active(i)) return;
-      // Stagger simultaneous mobile starts so the endings stay distinct,
-      // even if audio is unlocked halfway through the animation.
+      // Stagger simultaneous mobile starts so the endings stay distinct.
       if (clocks[i] === null) {
         if (stacked.matches) {
           if (elapsed < nextStartAt) { scene.draw(-1, dt); return; }
@@ -311,9 +308,6 @@ export function initValueBlobs(root: HTMLElement) {
       setReplayable(i, position >= playTime);
       // Play once and hold the final shape. Only a click or tap replays it.
       scene.draw(replaying[i] ? cycle + position : Math.min(position, playTime + .5), dt);
-      // Each sound spans the whole movement and resolves with the shape. It
-      // follows the animation clock, so it can join after a pause or click.
-      if (position >= 0 && position < playTime && scene.available()) sound.play(i, position);
     });
   }
 
@@ -328,30 +322,19 @@ export function initValueBlobs(root: HTMLElement) {
     if (!run) {
       cancelAnimationFrame(frame);
       last = frame = 0;
-      sound.silence();
     } else if (!frame) frame = requestAnimationFrame(tick);
-    visible.forEach((_, i) => { if (!active(i)) sound.stop(i); });
   }
   const events = new AbortController();
   const options = { signal: events.signal };
-  // Same-origin navigation can carry the visitor's click into this document.
-  // If the browser requires a fresh gesture, retry within the next real click.
-  const unlock = () => { if (!staticMode.matches) sound.unlock(); };
-  // A click or tap on a finished illustration replays it with its sound.
+  // A click or tap on a finished illustration replays it.
   // Interacting while it waits or moves never restarts it.
   hosts.forEach((host, i) => host.addEventListener('pointerdown', event => {
     if (!event.isTrusted || event.button !== 0 || !active(i) || staticMode.matches) return;
     const position = clocks[i];
     if (position === null || position < playTime) return;
-    unlock();
-    sound.rearm(i);
     clocks[i] = -rewind;
     replaying[i] = true;
   }, options));
-  if (navigator.userActivation?.hasBeenActive) unlock();
-  document.addEventListener('click', event => {
-    if (event.isTrusted) unlock();
-  }, { ...options, capture: true, passive: true });
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) visible[hosts.indexOf(entry.target as HTMLElement)] = entry.intersectionRatio >= .25;
     refresh();
@@ -371,6 +354,5 @@ export function initValueBlobs(root: HTMLElement) {
     state.disconnect();
     events.abort();
     scenes.forEach(scene => scene.destroy());
-    sound.destroy();
   };
 }

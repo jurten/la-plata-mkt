@@ -8,7 +8,7 @@ Reemplaza las secuencias de luz de neón (historial en Git). El usuario aprobó 
 - **Entender el problema:** una gota cerrada se abre en una lupa.
 - **Articular soluciones:** tres gotas encuentran su lugar y engranan.
 
-Cada escena se reproduce una vez al llegar, sostiene el objeto y se repite solo con un clic. Los tiempos, el sonido y la lente del cursor son los que ya tenía la página.
+Cada escena se reproduce una vez al llegar, sostiene el objeto y se repite solo con un clic. Los tiempos y la lente del cursor son los que ya tenía la página.
 
 ## Cómo funciona
 
@@ -25,4 +25,4 @@ Las escenas visibles esperan a que cargue su metal y arrancan juntas, para conse
 
 Los tres objetos se generaron en Higgsfield (Nano Banana 3) con los objetos de Enfoque como referencia de material, y se recortaron del fondo. Las cinco piezas de `public/work/legal-pieces/` se generaron con GPT Image 2.6 a partir de las de Brios y comparten su contorno.
 
-`tests/e2e/about-motion.spec.ts` revisa la reproducción, el sonido, la repetición y las alternativas fijas.
+`tests/e2e/about-motion.spec.ts` revisa la reproducción sin sonido, la repetición y las alternativas fijas.
