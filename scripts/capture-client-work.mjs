@@ -1,8 +1,10 @@
 // Capture the delivered client sites for /trabajos/: two stills and a short reel with its poster.
-// Usage: node scripts/capture-client-work.mjs [veterinary] [legal]   (needs ffmpeg in PATH)
+// Also one still per piece for “Las piezas”, for the sites that list `pieces`.
+// Usage: node scripts/capture-client-work.mjs [veterinary] [legal] [--pieces]   (needs ffmpeg in PATH)
+//        --pieces retakes only the piece stills.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -14,6 +16,15 @@ const sites = {
     url: 'https://jurten.github.io/brios-preview/',
     cover: 1750, type: 3380, poster: 2.9,
     reel: [[0, 0], [.7, 0], [2.9, 1750], [4.1, 1900], [5.2, 2720], [7.6, 4700], [8.5, 5560], [10.5, 7300], [11.1, 7300]],
+    // In the order of `pieces` in src/lib/projects.ts. `hide` clears text the frame would cut.
+    pieces: [
+      { target: '.service-card', index: 1 },
+      { target: '.service-card', index: 3 },
+      { target: '.gallery-section .hg-card', index: 1, section: '.gallery-section', left: 0, hide: '.gallery-section *', show: '.hg-card, .hg-card *' },
+      { target: '.service-card', index: 2 },
+      // A narrower window, so the wide card fills more of the frame.
+      { target: '.cta-section h2', parent: true, window: 960, frame: 800, hide: '.location-section *' },
+    ],
   },
   legal: {
     url: 'https://laumannasociados.com.ar/',
@@ -66,5 +77,62 @@ async function capture(name) {
     await rm(frames, { recursive: true, force: true });
   }
 }
-const names = process.argv.slice(2);
-await Promise.all((names.length ? names : Object.keys(sites)).map(capture));
+// Frames each piece once it sits still: cards that stick while scrolling are taken as they settle,
+// before the next one covers them.
+async function capturePieces(name) {
+  const { url, pieces } = sites[name];
+  if (!pieces) return;
+  const frames = await mkdtemp(join(tmpdir(), `lpm-${name}-pieces-`));
+  const folder = `public/work/${name}-site`;
+  await mkdir(folder, { recursive: true });
+  const shoot = async (browser, piece, index, phone) => {
+    const width = phone ? 390 : piece.window ?? 1120, height = phone ? 800 : 860;
+    const frame = phone ? { width: 390, height: 474 } : { width: piece.frame ?? 1060, height: Math.round((piece.frame ?? 1060) * 560 / 1060) };
+    const output = phone ? 1080 : 2120;
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: Math.ceil(output / frame.width), isMobile: phone, hasTouch: phone });
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    await page.addStyleTag({ content: `header, header *${piece.hide ? `, ${piece.hide}` : ''} { visibility: hidden !important }${piece.show ? ` ${piece.show} { visibility: visible !important }` : ''}` });
+    const place = () => page.evaluate(({ target, index = 0, parent, section }) => {
+      const found = document.querySelectorAll(target)[index], element = parent ? found.parentElement : found;
+      const pageTop = item => item.getBoundingClientRect().top + scrollY;
+      const sticky = item => { while (item && getComputedStyle(item).position !== 'sticky') item = item.parentElement; return item; };
+      const own = section ? null : sticky(element);
+      let top = section ? pageTop(document.querySelector(section)) - 10 : pageTop(element) - (innerHeight - element.offsetHeight) / 2;
+      if (own) {
+        const all = [...document.querySelectorAll(target)].map(sticky).filter(Boolean);
+        all.forEach(item => item.style.setProperty('position', 'static', 'important'));
+        top = pageTop(own);
+        all.forEach(item => item.style.removeProperty('position'));
+        top -= parseFloat(getComputedStyle(own).top);
+      }
+      window.scrollTo({ top, behavior: 'instant' });
+    }, piece);
+    await place(); await page.waitForTimeout(700);
+    await place(); await page.waitForTimeout(2000);
+    const box = await page.evaluate(({ target, index = 0, parent }) => {
+      const found = document.querySelectorAll(target)[index], { top, height } = (parent ? found.parentElement : found).getBoundingClientRect();
+      return top + height / 2;
+    }, piece);
+    const y = Math.max(0, Math.min(height - frame.height, Math.round(box - frame.height / 2)));
+    const still = join(frames, `${index}${phone ? '-phone' : ''}.png`);
+    await page.screenshot({ path: still, clip: { x: phone ? 0 : piece.left ?? (width - frame.width) / 2, y, ...frame } });
+    await page.close();
+    const save = (size, suffix) => ffmpeg('-i', still, '-vf', `scale=${size}:-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', '82', `${folder}/piece-${index + 1}${suffix}.webp`);
+    if (phone) save(output, '-phone');
+    else { save(output, ''); save(output / 2, '-1060'); }
+  };
+  try {
+    // One browser per size: ten pages in the same one starve each other and the screenshots time out.
+    await Promise.all([false, true].map(async phone => {
+      const browser = await chromium.launch();
+      try { await Promise.all(pieces.map((piece, index) => shoot(browser, piece, index, phone))); } finally { await browser.close(); }
+    }));
+  } finally {
+    await rm(frames, { recursive: true, force: true });
+  }
+}
+const names = process.argv.slice(2).filter(name => name !== '--pieces');
+const chosen = names.length ? names : Object.keys(sites);
+if (!process.argv.includes('--pieces')) await Promise.all(chosen.map(capture));
+await Promise.all(chosen.map(capturePieces));

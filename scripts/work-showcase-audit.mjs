@@ -30,7 +30,7 @@ for (const [label, width, height] of [['desktop',1440,1000],['tablet',820,1180],
   });
   await captureStatic(page, `${label}-detail`);
   if (label === 'desktop') {
-    await page.locator('.work-case-media-pair').evaluate(el => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 450, behavior: 'instant' }));
+    await page.locator('.work-pieces').evaluate(el => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 450, behavior: 'instant' }));
     await page.waitForTimeout(200);
     await page.screenshot({ path: `${out}/desktop-curve.png` });
     await page.emulateMedia({ colorScheme: 'dark' });
