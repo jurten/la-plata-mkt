@@ -5,8 +5,7 @@
 En las dos fichas, «Las piezas» es un acordeón de cinco paneles (`WorkPieces.astro`). Reemplaza al rompecabezas, al par de imágenes y a la barra de capítulos.
 
 - Las imágenes están en `public/work/<tipo>-photos/piece-N.webp`. Al cambiar una, `npm run assets:grain` vuelve a imprimir su copia en grano azul; el tamaño y el punto que debe quedar a la vista se anotan en `piecePhotos` (`src/lib/projects.ts`).
-- Brios usa las fotos de su sitio, generadas con IA. Hay que reemplazarlas, junto con la nota, cuando la clínica entregue las suyas.
-- Laumann usa las ilustraciones de su sitio, ampliadas sobre sus colores.
+- Las diez son fotos ilustrativas generadas con IA para estas fichas, una escena por pieza, y la nota al pie lo dice. Hay que reemplazarlas, junto con la nota, cuando los clientes entreguen las suyas.
 - La elección usa botones de opción nativos, así que funciona con teclado y sin JavaScript. El script solo agrega que el mouse abra al señalar.
 
 ## Actualización del 28 de diciembre de 2026

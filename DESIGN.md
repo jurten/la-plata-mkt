@@ -216,7 +216,7 @@ The user rejected the clay puzzle and then a list with captures of the site, cho
 
 - Five panels; the open one takes 46% of the row. The section fits in one window at 1366×650 and 1920×757. Up to 1180px the panels stack.
 - Closed panels are printed in grain in the cobalt of the light palette, in both appearances: LPM's voice around the client's image, which appears in full colour when open.
-- The images come from the client's site: photos for Brios, the firm's drawings for Laumann. A line under the panels says what they are, including when they were generated with AI.
+- Ten photos generated for these pages, approved one by one by the user: one scene per piece, in the same warm light, with lilac and yellow for Brios and navy, sand and wood for Laumann. No text or logos in them. A line under the panels says they are illustrative and generated with AI.
 - The image pair and the chapter bar left the cases with it.
 
 ## Full spaces, 2026-12-28
