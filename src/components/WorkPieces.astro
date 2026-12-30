@@ -1,0 +1,23 @@
+---
+import { getTranslator } from '../lib/i18n';
+import type { PiecePhoto } from '../lib/projects';
+import '../styles/work-pieces.css';
+interface Props { photos: PiecePhoto[]; note: string }
+const { photos, note } = Astro.props;
+const t = getTranslator(Astro.url.pathname);
+---
+{/* After the React Bits Accordion Gallery. Radios, so choosing a piece works by keyboard, touch and without JavaScript. */}
+<section class="work-pieces" id="alcance" aria-labelledby="work-pieces-title">
+  <h2 id="work-pieces-title">{t('Las piezas')}</h2>
+  <div class="work-pieces-panels" role="radiogroup" aria-labelledby="work-pieces-title" data-work-pieces>
+    {photos.map((photo, index) => <label class="work-piece" style={{ '--x': photo.focus[0], '--y': `${photo.focus[1]}%`, '--eyes': photo.focus[2] }}>
+      <input type="radio" name="work-piece" value={index + 1} checked={index === 0} aria-label={t(photo.name)} />
+      <img src={`${photo.image}.webp`} alt={t(photo.alt)} width={photo.size[0]} height={photo.size[1]} loading="lazy" decoding="async" />
+      <img class="work-piece-grain" src={`${photo.image}-grain.webp`} alt="" width={photo.size[0]} height={photo.size[1]} loading="lazy" decoding="async" />
+      <span class="work-piece-name" aria-hidden="true">{t(photo.name)}</span>
+      <span class="work-piece-title" aria-hidden="true">{t(photo.name)}</span>
+    </label>)}
+  </div>
+  <p>{t(note)}</p>
+</section>
+<script>import '../scripts/work-pieces';</script>

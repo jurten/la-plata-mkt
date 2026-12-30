@@ -2,7 +2,12 @@ import { expect, test, type Page } from '@playwright/test';
 
 // One role, one look: the inner pages share title, margin, image corner and effects.
 const pages = ['/trabajos/', '/trabajos/brios-veterinaria/', '/trabajos/laumann-asociados/', '/nosotros/', '/contacto/', '/privacidad/', '/no-existe/'];
-const scrollable = ['/trabajos/', '/trabajos/brios-veterinaria/', '/nosotros/'];
+// Cases have no still images of their own: their photos live inside the accordion, which moves by itself.
+const scrollable = ['/trabajos/', '/nosotros/'];
+const pieces = {
+  '/trabajos/brios-veterinaria/': ['Servicios y atención a domicilio', 'Urgencias 24 h', 'Galería de pacientes', 'Alimento y productos', 'Contacto por WhatsApp'],
+  '/trabajos/laumann-asociados/': ['Servicios explicados por situación', 'El proceso en tres pasos', 'Preguntas frecuentes', 'Formulario de consulta', 'Contacto por WhatsApp'],
+};
 
 test.beforeEach(async ({ page }) => {
   await page.route(/hubspot|hs-scripts|hs-analytics|hs-banner|hscollectedforms/, route => route.abort());
@@ -24,7 +29,7 @@ for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757
           title: `${look(title)} x${Math.round(title.getBoundingClientRect().left)}`,
           visible: title.getBoundingClientRect().bottom < innerHeight,
           blocks: [...document.querySelectorAll('main .block-title')].map(look),
-          corners: [...document.querySelectorAll('main :is(img:not([data-work-puzzle-piece], .about-value__still), video)')].map(el => getComputedStyle(el).borderRadius),
+          corners: [...document.querySelectorAll('main :is(img:not(.work-piece img, .about-value__still), video)')].map(el => getComputedStyle(el).borderRadius),
           overflow: document.documentElement.scrollWidth - innerWidth,
         };
       });
@@ -67,7 +72,7 @@ test('los enlaces del pie llegan a una sección que existe', async ({ page }) =>
 for (const path of scrollable) {
   test(`las imágenes se curvan solo mientras ${path} se mueve`, async ({ page }) => {
     await page.goto(path);
-    const image = path === '/nosotros/' ? '.about-person img' : path === '/trabajos/' ? '.work-project-image img' : '.work-case-media-pair img';
+    const image = path === '/nosotros/' ? '.about-person img' : '.work-project-image img';
     const bent = page.locator('[data-lens-bent]');
     await centre(page, image);
     await expect(page.locator('.image-lens-canvas')).toHaveCount(1);
@@ -124,22 +129,93 @@ for (const path of scrollable) {
   });
 }
 
-for (const path of ['/trabajos/brios-veterinaria/', '/trabajos/laumann-asociados/']) test(`el rompecabezas de ${path} se arma solo al llegar, sin seguir el scroll`, async ({ page }) => {
-  await page.goto(path);
-  const pieces = page.locator('[data-work-puzzle-piece]');
-  await expect(pieces).toHaveCount(5);
-  await expect(page.locator('[data-work-puzzle-label]')).toHaveCount(5);
-  const whole = () => pieces.evaluateAll(items => items.every(item => getComputedStyle(item).opacity === '1' && Math.abs(new DOMMatrix(getComputedStyle(item).transform).m42) < .5));
-  expect(await whole()).toBe(false);
-  await centre(page, '.work-puzzle-board');
-  const at = await page.evaluate(() => scrollY);
-  await expect.poll(whole).toBe(true);
-  expect(await page.evaluate(() => scrollY)).toBe(at);
-  // Scrolling back does not take it apart.
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForTimeout(300);
-  expect(await whole()).toBe(true);
-});
+for (const [path, names] of Object.entries(pieces)) {
+  for (const viewport of [{ width: 1366, height: 650 }, { width: 1920, height: 757 }]) test(`las piezas de ${path} entran en la ventana y se abren de a una a ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(path);
+    const section = page.locator('#alcance'), panels = section.locator('.work-piece');
+    await section.evaluate(el => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
+    const size = () => section.evaluate(el => [el.getBoundingClientRect().height, document.documentElement.scrollHeight].map(Math.round));
+    const before = await size();
+    expect(before[0]).toBeLessThanOrEqual(viewport.height);
+    const widths = () => panels.evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().width)));
+    for (const [index, name] of names.entries()) {
+      await page.getByRole('radio', { name, exact: true }).check();
+      await expect.poll(async () => { const all = await widths(); return all.every((width, i) => i === index || width * 3 < all[index]); }).toBe(true);
+      const open = panels.nth(index);
+      await expect(open.locator('.work-piece-grain')).toHaveCSS('opacity', '0');
+      await expect(open.locator('.work-piece-title')).toHaveCSS('opacity', '1');
+      expect(await open.locator('img').evaluateAll(async (images: HTMLImageElement[]) => { await Promise.all(images.map(image => image.decode())); return images.every(image => image.naturalWidth >= 800); })).toBe(true);
+      expect(await size()).toEqual(before);
+      // Names stay inside their panels.
+      expect(await panels.evaluateAll(items => items.every(item => {
+        const text = document.createRange();
+        text.selectNodeContents(item.querySelector(item.querySelector('input')!.checked ? '.work-piece-title' : '.work-piece-name')!);
+        const name = text.getBoundingClientRect(), panel = item.getBoundingClientRect();
+        return name.left >= panel.left + 8 && name.right <= panel.right - 8 && name.top >= panel.top;
+      }))).toBe(true);
+    }
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('radio', { name: names[3], exact: true })).toBeChecked();
+    // A mouse only has to point.
+    await panels.nth(0).hover();
+    await expect(page.getByRole('radio', { name: names[0], exact: true })).toBeChecked();
+    // At rest it does not fight the keyboard.
+    await page.getByRole('radio', { name: names[0], exact: true }).focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForTimeout(800);
+    await expect(page.getByRole('radio', { name: names[4], exact: true })).toBeChecked();
+    // Crossing the row opens only where the mouse stops, and no photo ever leaves its panel uncovered.
+    await page.evaluate(() => {
+      const row = document.querySelector<HTMLElement>('[data-work-pieces]')!;
+      const watch = () => {
+        for (const panel of row.children) {
+          const box = panel.getBoundingClientRect(), photo = panel.querySelector('img')!.getBoundingClientRect();
+          const gap = Math.max(photo.left - box.left, box.right - photo.right);
+          row.dataset.gap = String(Math.max(Number(row.dataset.gap ?? 0), gap));
+        }
+        requestAnimationFrame(watch);
+      };
+      watch();
+    });
+    for (const index of [1, 3, 0, 4]) {
+      const box = (await panels.nth(index).boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
+      await page.waitForTimeout(120);
+    }
+    await page.waitForTimeout(800);
+    await panels.nth(2).hover();
+    await expect(page.getByRole('radio', { name: names[2], exact: true })).toBeChecked();
+    await page.waitForTimeout(700);
+    expect(Number(await page.locator('[data-work-pieces]').getAttribute('data-gap'))).toBeLessThanOrEqual(1);
+    // The floating WhatsApp button stays off the panels.
+    await page.mouse.wheel(0, 40);
+    await section.evaluate(el => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
+    const button = page.locator('[data-floating-whatsapp]');
+    await expect(button).toBeVisible();
+    const last = (await panels.nth(4).boundingBox())!, whatsapp = (await button.boundingBox())!;
+    expect(whatsapp.y >= last.y + last.height || whatsapp.x >= last.x + last.width).toBe(true);
+  });
+
+  for (const width of [320, 390]) test(`en un teléfono de ${width}px las piezas de ${path} se abren al tocarlas sin mover la página`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.route(/hubspot|hs-scripts|hs-analytics|hs-banner|hscollectedforms/, route => route.abort());
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.locator('.work-pieces-panels').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (const index of [2, 4, 1]) {
+      const panel = page.locator('.work-piece').nth(index);
+      await panel.tap();
+      await expect(page.getByRole('radio', { name: names[index], exact: true })).toBeChecked();
+      await expect.poll(() => panel.evaluate(el => Math.round(el.getBoundingClientRect().height))).toBe(300);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+      expect(await panel.locator('.work-piece-title').evaluate(el => el.getBoundingClientRect().right <= el.parentElement!.getBoundingClientRect().right - 8)).toBe(true);
+    }
+    await context.close();
+  });
+}
 
 test('el zoom queda para la misma imagen y la cortina para el resto', async ({ page }) => {
   await page.goto('/trabajos/brios-veterinaria/');

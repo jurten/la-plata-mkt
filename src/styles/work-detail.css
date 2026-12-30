@@ -11,43 +11,17 @@
 .work-case-intro dl > div { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 24px; }
 .work-case-intro dt { color: var(--muted); }
 .work-case-intro dd { margin: 0; }
-.work-chapters { position: sticky; top: 92px; z-index: 9; display: flex; gap: 32px; padding: 16px var(--page-gutter); border-bottom: 1px solid var(--line); background: var(--bg); }
-.work-chapters { transition: top 220ms var(--motion-ease-out); }
-/* The masthead slides away while scrolling down; the chapter bar takes its place instead of leaving a gap. */
-body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :focus-visible)) .work-chapters { top: 0; }
-.work-chapters a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; text-decoration: none; }
-.work-chapters a:is(:hover,[aria-current]) { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .work-case-section { display: grid; grid-template-columns: 3fr 7fr 2fr; gap: 32px; padding: 72px var(--page-gutter) 88px; scroll-margin-top: 180px; }
-.work-case-section + .work-case-section { border-top: 1px solid var(--line); }
+:is(.work-case-section, .work-case-intro, .work-pieces) + .work-case-section { border-top: 1px solid var(--line); }
 .work-case-section > div { grid-column: 2 / 3; }
 .work-case-section p { max-width: 65ch; line-height: 1.65; }
 .work-case-section .work-case-problem { max-width: 36ch; font-size: clamp(24px, 2.4vw, 42px); line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .work-case-problem + p { margin-top: 32px; color: var(--muted); }
-.work-case-media-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; padding-inline: var(--page-gutter); }
-.work-case-media-pair > div { min-width: 0; }
-.work-case-media-pair :is(img, video) { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--image-radius); }
-.work-piece-list { list-style: none; padding: 0; margin: 0; counter-reset: piece; }
-.work-piece-list li { display: flex; align-items: baseline; gap: 24px; border-top: 1px solid var(--line); padding-block: 20px; font-size: clamp(20px,2.2vw,30px); counter-increment: piece; }
-.work-piece-list li:first-child { border-top: 0; padding-top: 0; }
-.work-piece-list li::before { content: counter(piece, decimal-leading-zero); color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-/* 3D puzzle: all pieces share one outline. The body spans 3.9%–77.4% of each image, so
-   pieces chain at a 73.53% pitch: 5 pieces = 4 pitches + 1 width, i.e. 25.37% of the row each.
-   Earlier pieces sit on top so each tab shows over its neighbour's socket. */
-.work-case-section--puzzle > div { grid-column: 2 / -1; }
-.work-puzzle-board { display: flex; }
-.work-puzzle-board img { display: block; width: 25.37%; height: auto; flex: none; position: relative; filter: drop-shadow(0 18px 22px rgb(48 33 63 / .18)); will-change: transform; }
-.work-puzzle-board img + img { margin-left: -6.715%; }
-.work-puzzle-board img:nth-child(1) { z-index: 5; } .work-puzzle-board img:nth-child(2) { z-index: 4; } .work-puzzle-board img:nth-child(3) { z-index: 3; } .work-puzzle-board img:nth-child(4) { z-index: 2; } .work-puzzle-board img:nth-child(5) { z-index: 1; }
-.work-puzzle-labels { display: grid; grid-template-columns: repeat(5, 18.66%); padding: 0 0 0 1%; margin: 28px 0 0; list-style: none; counter-reset: piece; }
-.work-puzzle-labels li { counter-increment: piece; padding-inline: 8px; text-align: center; font-size: 16px; line-height: 1.35; text-wrap: balance; }
-.work-puzzle-labels li::before { content: counter(piece, decimal-leading-zero); display: block; margin-bottom: 6px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .work-external-links { display: flex; flex-wrap: wrap; gap: 24px; }
 .work-case-end { padding: 72px var(--page-gutter) var(--page-end); border-top: 1px solid var(--line); }
 .work-case-end > p { max-width: 20ch; font: 700 clamp(36px,5vw,72px)/1.08 var(--display); letter-spacing: -.035em; }
 .work-case-end > .button { margin-top: 32px; }
 .work-case-end > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 40px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
-.work-case .work-chapters a:focus-visible { outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .work-chapters { transition: none; } }
 @media (max-width: 900px) {
   .work-case-intro { grid-template-columns: 1fr; gap: 40px; }
   .work-case-section { grid-template-columns: 3fr 7fr; }
@@ -55,14 +29,8 @@ body:has(.television-nav[data-scroll-hidden='true']):not(:has(.television-nav :f
 @media (max-width: 700px) {
   .work-case-intro { padding-block: 32px; }
   .work-case-reel video { max-height: none; }
-  .work-chapters { top: 72px; flex-wrap: wrap; gap: 0 20px; padding-block: 10px; }
-  .work-chapters a { white-space: nowrap; font-size: 13px; }
   .work-case-section { grid-template-columns: 1fr; gap: 28px; padding-block: 56px 64px; scroll-margin-top: 160px; }
   .work-case-section > div { grid-column: auto; }
-  .work-case-media-pair { grid-template-columns: 1fr; gap: 20px; }
-  .work-puzzle-labels { grid-template-columns: 1fr; padding: 0; margin-top: 24px; }
-  .work-puzzle-labels li { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); text-align: left; font-size: 18px; }
-  .work-puzzle-labels li::before { margin: 0; }
   .work-case-end { padding-top: 56px; }
   .work-case-end > div { flex-direction: column; align-items: flex-start; margin-top: 56px; }
   .work-next-name { display: none; }

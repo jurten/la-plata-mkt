@@ -188,12 +188,12 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 **Styles**
 
 - **Page title** (`.page-title`): one size everywhere, 5.6% of the window's width, limited by its height so the content below shows. Always on the shared left margin.
-- **Block title** (`.block-title`): sections, projects, people and values. Only “Conocé al equipo” is larger.
+- **Block title** (`.block-title`): sections, projects, people and values. Only “Conocé al equipo” and “Las piezas” in a case are larger.
 - **Lead** (`.page-lead`): the grey introduction under a title. Grey explains, dark states.
 - **Actions:** everything that does something is a `.button`: solid (`.button-primary`) for the main step, outlined (`.button-outline`) for the rest, same shape and type. Plain text never sits in ruled rows beside an action. `.text-link` is only for an address to read or copy. Enfoque on the landing follows this rule too.
 - **Arrows:** → another page here, ← back, ↗ leaves the site, ↓ further down.
-- **Images:** 4px corners, on the page margins.
-- **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. The clay puzzle belongs to the cases, in each client's colours.
+- **Images:** 4px corners, on the page margins. Only the panels of a case's pieces have 16px, as in the approved mockup.
+- **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. The cases show the client's own images instead; see “The pieces of a case” below.
 - **Focus:** one 2px outline, 4px away.
 - **Cases** open with the client's name, the same words as the card in Trabajos, and the site directly under it.
 
@@ -203,11 +203,21 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 | --- | --- |
 | Changing page | The curtain. The image zoom is only for a project whose image carries over (Trabajos ↔ its case) |
 | Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`). On touch screens they stay flat, because a redrawn image trails the finger |
-| A scene arriving | It plays once on its own clock: the Nosotros chrome, the puzzle in each case, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
+| A scene arriving | It plays once on its own clock: the Nosotros chrome, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
 | Pointing | Only things that can be clicked react |
+| Choosing a piece of a case | Its panel opens in colour while the previous one closes into blue grain. Pointing with a mouse, tapping or the arrow keys. One is always open and none advances alone |
 | First scroll | The floating WhatsApp button appears. It is absent where the page already ends in a contact action (Contacto, Privacidad, 404) |
 
 Reduced motion and forced colours show every scene finished and every image flat. `tests/e2e/page-consistency.spec.ts` checks these rules.
+
+## The pieces of a case, 2026-12-30
+
+The user rejected the clay puzzle and then a list with captures of the site, chose the React Bits [Accordion Gallery](https://reactbits.dev/components/accordion-gallery) and approved it in LPM blue. `WorkPieces.astro` follows it without its tilt, which made the gaps uneven:
+
+- Five panels; the open one takes 46% of the row. The section fits in one window at 1366×650 and 1920×757. Up to 1180px the panels stack.
+- Closed panels are printed in grain in the cobalt of the light palette, in both appearances: LPM's voice around the client's image, which appears in full colour when open.
+- The images come from the client's site: photos for Brios, the firm's drawings for Laumann. A line under the panels says what they are, including when they were generated with AI.
+- The image pair and the chapter bar left the cases with it.
 
 ## Full spaces, 2026-12-28
 
@@ -468,7 +478,7 @@ Reading text and editable fields use the retro I-beam PNG with the native `text`
 - **Don't** add fake telemetry, arbitrary coordinates, terminal styling, sound, cursor followers, trails, `cursor: none`, or hijacked scrolling.
 - **Don't** apply glass to reading or form surfaces.
 - **Don't** reintroduce decorative yellow, tilted service cards, or unrelated colored chapters into this approved refinement.
-- **Don't** add looping autoplay or unrelated animation sequences beyond the approved scenes above: the approach films, the client story, the case puzzles, the Nosotros values, the footer landscape and the finite television transitions.
+- **Don't** add looping autoplay or unrelated animation sequences beyond the approved scenes above: the approach films, the client story, the Nosotros values, the footer landscape and the finite television transitions.
 - **Don't** present concept imagery as approved client projects, results, or testimonials.
 - **Don't** promote miniature text inside decorative concept artwork into a reading or control type role.
 

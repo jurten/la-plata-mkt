@@ -1,5 +1,14 @@
 # Portfolio con índice y fichas de proyecto
 
+## Actualización del 30 de diciembre de 2026
+
+En las dos fichas, «Las piezas» es un acordeón de cinco paneles (`WorkPieces.astro`). Reemplaza al rompecabezas, al par de imágenes y a la barra de capítulos.
+
+- Las imágenes están en `public/work/<tipo>-photos/piece-N.webp`. Al cambiar una, `npm run assets:grain` vuelve a imprimir su copia en grano azul; el tamaño y el punto que debe quedar a la vista se anotan en `piecePhotos` (`src/lib/projects.ts`).
+- Brios usa las fotos de su sitio, generadas con IA. Hay que reemplazarlas, junto con la nota, cuando la clínica entregue las suyas.
+- Laumann usa las ilustraciones de su sitio, ampliadas sobre sus colores.
+- La elección usa botones de opción nativos, así que funciona con teclado y sin JavaScript. El script solo agrega que el mouse abra al señalar.
+
 ## Actualización del 28 de diciembre de 2026
 
 A pedido del usuario, `/trabajos/` y `/en/work/` muestran solo trabajos entregados: Brios Clínica Veterinaria, con su diseño nuevo, y Laumann & Asociados. Se quitaron los tres estudios conceptuales, sus fichas, sus PNG y el generador de esos PNG. Después el usuario pidió sumarlos también a la landing: `PortfolioReveal` usa los mismos datos y capturas en lugar de los mockups conceptuales, y conserva el recorrido Trionn, Coverflow y el equipo. El recorrido horizontal se calcula según la cantidad de paneles. Esta sección reemplaza lo que el resto del documento dice sobre estudios conceptuales, cantidad de fichas, columnas y filtros.

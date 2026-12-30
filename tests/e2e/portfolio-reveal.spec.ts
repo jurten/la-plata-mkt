@@ -31,9 +31,7 @@ test('project opens a full case, retains its language and returns to its source'
   await expect(page.locator('h1')).toHaveText('Laumann & Asociados');
   await expect(page.locator('.work-case-reel video[data-work-motion]')).toHaveAttribute('src', /legal-transition.mp4$/);
   await expect.poll(() => page.locator('.work-case-reel video').evaluate(v => !(v as HTMLVideoElement).paused)).toBe(true);
-  await page.locator('.work-chapters a[href="#problema"]').click();
-  await expect(page.locator('#problema')).toBeInViewport();
-  await expect(page.locator('#alcance li')).toHaveCount(5);
+  await expect(page.locator('#alcance input[type="radio"]')).toHaveCount(5);
   await expect(page.locator('#enlaces a')).toHaveAttribute('href', 'https://laumannasociados.com.ar/');
   await expect(page.locator('[data-language-switcher] a[lang="en"]')).toHaveAttribute('href', /\/en\/work\/laumann-asociados\//);
   await page.locator('[data-work-back]').first().click();
@@ -54,22 +52,12 @@ test('a case names its client first, then shows the site and the pieces', async 
   await expect(page.locator('.work-case-statement')).toHaveText('Cuidado cercano, a un mensaje de distancia');
   await expect(page.locator('.work-case-opening + .work-case-reel video[data-work-motion]')).toHaveAttribute('src', /veterinary-transition.mp4$/);
   await expect(page.locator('#enlaces')).toHaveCount(0);
-  await expect(page.locator('.work-case-media-pair img').first()).toHaveAttribute('src', /veterinary.webp$/);
   await expect.poll(() => page.locator('.work-case-reel video').evaluate(v => !(v as HTMLVideoElement).paused)).toBe(true);
   await expect(page.locator('#propuesta')).toHaveCount(0);
-  // The pieces are a 3D puzzle that locks together when it arrives; the labels stay plain text.
-  await expect(page.locator('[data-work-puzzle-piece]')).toHaveCount(5);
-  await expect(page.locator('.work-puzzle-labels li')).toHaveCount(5);
-  await expect(page.locator('.work-puzzle-labels a, .work-puzzle-labels .icon')).toHaveCount(0);
-  await page.locator('#alcance').scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollBy(0, 200));
-  await expect.poll(() => page.locator('[data-work-puzzle-piece]').evaluateAll(pieces => pieces.every(p => (p as HTMLImageElement).naturalWidth > 0 && getComputedStyle(p).opacity === '1'))).toBe(true);
-  await page.evaluate(() => scrollTo(0, 0));
-  for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 150); await page.waitForTimeout(40); }
-  await expect(page.locator('.television-nav')).toHaveAttribute('data-scroll-hidden', 'true');
-  await expect.poll(() => page.locator('.work-chapters').evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
+  await expect(page.locator('#alcance input[type="radio"]')).toHaveCount(5);
   await page.goto('/en/work/brios-veterinaria/');
   await expect(page.locator('[data-language-switcher] a[lang="es-AR"]')).toHaveAttribute('href', /\/trabajos\/brios-veterinaria\//);
+  await expect(page.getByRole('radio', { name: 'Patient gallery' })).toHaveCount(1);
 });
 
 test('native project zoom is enabled on supporting browsers', async ({ page, browserName }) => {
@@ -92,7 +80,10 @@ test('no-JavaScript visitors can read the gallery and open complete cases', asyn
   await page.locator('[data-work-link]').last().click();
   await expect(page.locator('h1')).toHaveText('Laumann & Asociados');
   await expect(page.locator('#alcance')).toContainText('Formulario de consulta');
-  await expect(page.locator('[data-lens-bent]')).toHaveCount(0);
+  // Choosing a piece needs no script. Opened directly, so the click does not land on the page transition.
+  await page.goto('/trabajos/laumann-asociados/');
+  await page.getByRole('radio', { name: 'Preguntas frecuentes' }).check();
+  await expect(page.locator('.work-piece').nth(2).locator('.work-piece-grain')).toHaveCSS('opacity', '0');
   await context.close();
 });
 
