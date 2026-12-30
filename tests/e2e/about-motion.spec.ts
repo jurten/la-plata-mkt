@@ -1,31 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader', '--autoplay-policy=document-user-activation-required'] } });
+test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 
-type Cue = { time: number; offset: number; peak: number; duration: number; stages: string[] };
-const cues = (page: Page): Promise<Cue[]> => page.locator('html').evaluate(el => JSON.parse(el.dataset.cues ?? '[]'));
+const audioContexts = (page: Page) => page.locator('html').evaluate(el => Number(el.dataset.audioContexts ?? 0));
 
 test.beforeEach(async ({ page }) => {
   await page.route(/hubspot|hs-scripts|hs-analytics|hs-banner|hscollectedforms/, route => route.abort());
-  // Observe actual playback and the visual state on that exact frame.
+  // The page must stay silent: count every audio context it opens.
   await page.addInitScript(() => {
-    const start = AudioBufferSourceNode.prototype.start;
-    AudioBufferSourceNode.prototype.start = function (when, offset, duration) {
-      if (this.context instanceof AudioContext && this.buffer) {
+    window.AudioContext = new Proxy(window.AudioContext, {
+      construct(target, args) {
         const root = document.documentElement;
-        const records = JSON.parse(root.dataset.cues ?? '[]');
-        const stages = [...document.querySelectorAll<HTMLElement>('.about-value__canvas')].map(el =>
-          el.dataset.animationState + ':' + el.dataset.sceneStage);
-        const peak = this.buffer.getChannelData(0).reduce((v, sample) => Math.max(v, Math.abs(sample)), 0);
-        records.push({ time: this.context.currentTime, offset: offset ?? 0, peak, duration: this.buffer.duration, stages });
-        root.dataset.cues = JSON.stringify(records);
-      }
-      start.call(this, when, offset, duration);
-    };
+        root.dataset.audioContexts = String(Number(root.dataset.audioContexts ?? 0) + 1);
+        return Reflect.construct(target, args);
+      },
+    });
   });
 });
 
-test('las escenas suenan una vez y solo se repiten con un clic al terminar', async ({ page }) => {
+test('las escenas se reproducen una vez en silencio y solo se repiten con un clic al terminar', async ({ page }) => {
   test.setTimeout(60000);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -43,63 +36,31 @@ test('las escenas suenan una vez y solo se repiten con un clic al terminar', asy
   await visuals.first().click();
   await expect(scenes.first()).not.toHaveAttribute('data-animation-state', 'resetting');
   await page.screenshot({ path: 'artifacts/optical/desktop.png' });
-  await expect.poll(() => cues(page), { timeout: 6500 }).toHaveLength(3);
-  const firstPass = await cues(page);
-  // Each sound starts with its scene and lasts the whole movement plus a tail.
-  expect(firstPass.map((cue, index) => cue.stages[index].split(':')[0])).toEqual(['playing', 'playing', 'playing']);
-  expect(firstPass.every(cue => cue.peak > .05 && cue.peak < .14)).toBeTruthy();
-  // Every cue fades out; the closing one rings out longer.
-  expect(firstPass.slice(0, 2).every(cue => cue.duration > 4.2 && cue.duration < 4.4)).toBeTruthy();
-  expect(firstPass[2].duration).toBeGreaterThan(4.9);
-  expect(firstPass[1].offset).toBeLessThan(.15);
-  expect(firstPass[2].offset).toBeLessThan(.15);
-  expect(firstPass[2].time - firstPass[2].offset - (firstPass[1].time - firstPass[1].offset)).toBeCloseTo(2.2, 0);
   await expect(visuals.last()).not.toHaveAttribute('data-value-replayable');
-  await expect(scenes.last()).toHaveAttribute('data-animation-state', 'holding', { timeout: 6000 });
+  // The staggered sequence takes 7.7 s to finish.
+  await expect(scenes.last()).toHaveAttribute('data-animation-state', 'holding', { timeout: 12000 });
   await expect(visuals.last()).toHaveAttribute('data-value-replayable');
   for (const target of [visuals.last(), scenes.last()]) {
     expect(await target.evaluate(el => getComputedStyle(el).cursor)).toMatch(/retro-hand\.png.*pointer/);
   }
   expect(await visuals.first().evaluate(el => getComputedStyle(el).cursor)).toMatch(/retro-hand\.png/);
   await page.screenshot({ path: 'artifacts/optical/complete.png' });
-  // No automatic loop: the final shapes stay and no sound repeats.
+  // No automatic loop: the final shapes stay.
   await page.waitForTimeout(8000);
   for (const state of await scenes.evaluateAll(els => els.map(el => (el as HTMLElement).dataset.animationState))) expect(state).toBe('holding');
-  expect(await cues(page)).toEqual(firstPass);
-  // A click on a finished scene replays only that scene, with its sound.
+  // A click on a finished scene replays only that scene.
   await visuals.nth(1).click();
   await expect(scenes.nth(1)).toHaveAttribute('data-animation-state', 'resetting');
   await expect(visuals.nth(1)).not.toHaveAttribute('data-value-replayable');
   await expect(scenes.first()).toHaveAttribute('data-animation-state', 'holding');
-  await expect.poll(() => cues(page)).toHaveLength(4);
-  const replayed = (await cues(page))[3];
-  expect(replayed.offset).toBeLessThan(.15);
-  expect(replayed.stages[1]).toMatch(/^(resetting|playing):/);
   await expect(scenes.nth(1)).toHaveAttribute('data-animation-state', 'playing');
   await visuals.nth(1).click();
   await expect(scenes.nth(1)).toHaveAttribute('data-animation-state', 'holding', { timeout: 5000 });
-  expect(await cues(page)).toHaveLength(4);
+  expect(await audioContexts(page)).toBe(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(scenes.first()).toBeHidden();
   await expect(page.locator('.about-value__still').first()).toBeVisible();
   expect(errors).toEqual([]);
-});
-
-test('la visita directa espera un clic real y se une a la animación en curso', async ({ page }) => {
-  await page.goto('/nosotros/');
-  const scenes = page.locator('.about-value__canvas');
-  await expect(scenes.first()).toHaveAttribute('data-animation-state', 'playing');
-  await page.locator('main h1').dispatchEvent('click');
-  await page.waitForTimeout(600);
-  expect(await cues(page)).toHaveLength(0);
-  // A real click unlocks audio without restarting the scenes.
-  await page.locator('main h1').click();
-  await expect.poll(() => cues(page)).not.toHaveLength(0);
-  const [joined] = await cues(page);
-  expect(joined.offset).toBeGreaterThan(.05);
-  expect(joined.stages.some(stage => stage.startsWith('playing:'))).toBeTruthy();
-  await expect(scenes.last()).toHaveAttribute('data-animation-state', 'holding', { timeout: 8000 });
-  expect((await cues(page)).every(cue => cue.stages.some(stage => stage.startsWith('playing:')))).toBeTruthy();
 });
 
 test('mobile only plays visible illustrations and respects the menu and static preferences', async ({ page }) => {
@@ -126,15 +87,25 @@ test('mobile only plays visible illustrations and respects the menu and static p
 
 test('dos ilustraciones visibles en móvil siguen cada una su propio reloj', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 1040 });
+  // Record when each scene starts, since polling is too slow to see the gap.
+  await page.addInitScript(() => {
+    const starts = new Map<Element, number>();
+    new MutationObserver(records => {
+      for (const { target } of records) {
+        const scene = target as HTMLElement;
+        if (scene.dataset.animationState !== 'playing' || starts.has(scene)) continue;
+        starts.set(scene, performance.now());
+        document.documentElement.dataset.sceneStarts = JSON.stringify([...starts.values()]);
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-animation-state'] });
+  });
   await page.goto('/nosotros/');
   await expect(page.locator('.about-value__canvas')).toHaveCount(2);
+  const starts = (): Promise<number[]> => page.locator('html').evaluate(el => JSON.parse(el.dataset.sceneStarts ?? '[]'));
+  await expect.poll(starts, { timeout: 6500 }).toHaveLength(2);
+  const [first, second] = await starts();
+  // The starts are 600 ms apart.
+  expect(second - first).toBeGreaterThan(350);
   await page.locator('main h1').click();
-  await expect.poll(() => cues(page), { timeout: 6500 }).toHaveLength(2);
-  const [first, second] = await cues(page);
-  expect(first.stages[0]).toMatch(/^playing:/);
-  // The canvas label can lag one frame behind the clock at the very start.
-  expect(second.stages[1]).toMatch(/^(waiting|playing):/);
-  expect(second.offset).toBeLessThan(.15);
-  // Both sounds align with their own scene starts, which are 600 ms apart.
-  expect(second.time - second.offset - (first.time - first.offset)).toBeGreaterThan(.35);
+  expect(await audioContexts(page)).toBe(0);
 });
