@@ -49,26 +49,26 @@ export function projectMotion(project: Project) {
 // phone. `npm run assets:grain` prints the blue copy of each one.
 export interface PiecePhoto { name: string; image: string; alt: string; size: readonly [number, number]; focus: readonly [x: number, y: number, eyes: number] }
 const piecePhotos: Record<Project['type'], { note: string; photos: Omit<PiecePhoto, 'name' | 'image'>[] }> = {
-  // The site's own photos, which it labels as generated. Replace them when the clinic sends real ones.
+  // Generated for this page. Replace them when the clinic sends real ones.
   veterinary: {
-    note: 'Imágenes ilustrativas del sitio, generadas con IA',
+    note: 'Imágenes ilustrativas, generadas con IA',
     photos: [
-      { alt: 'Una veterinaria acaricia a un perro en el living de su casa', size: [1440, 960], focus: [.57, 60, .47] },
-      { alt: 'Un conejo en la camilla del consultorio', size: [1440, 960], focus: [.6, 55, .45] },
-      { alt: 'Un border collie mira a cámara', size: [800, 800], focus: [.47, 30, .42] },
-      { alt: 'Dos platos con alimento para mascotas', size: [800, 800], focus: [.4, 62, .5] },
-      { alt: 'Un perro y un gato recostados juntos', size: [1600, 1067], focus: [.71, 55, .5] },
+      { alt: 'Un beagle espera en la puerta de su casa junto al maletín violeta de la veterinaria', size: [1600, 1066], focus: [.505, 50, .34] },
+      { alt: 'Una ambulancia veterinaria llega de noche con las luces encendidas y un perro a bordo', size: [1600, 1066], focus: [.5, 50, .36] },
+      { alt: 'Fotos de perros, gatos, un loro, un conejo y un cobayo colgadas de dos cordeles con broches', size: [1600, 1066], focus: [.43, 50, .33] },
+      { alt: 'Un gato naranja se asoma sobre un plato amarillo con alimento', size: [1600, 1066], focus: [.5, 50, .42] },
+      { alt: 'Una mano sostiene un teléfono con un chat abierto y un beagle espera en el sillón', size: [1600, 1066], focus: [.5, 50, .52] },
     ],
   },
-  // The firm's own drawings, enlarged from its site onto its colours.
+  // Generated for this page, in the same light and with the colours of the firm.
   legal: {
-    note: 'Ilustraciones del sitio del estudio',
+    note: 'Imágenes ilustrativas, generadas con IA',
     photos: [
-      { alt: 'Ilustración de una pareja mayor que lee un papel en su sillón', size: [1600, 1060], focus: [.52, 50, .3] },
-      { alt: 'Ilustración de una calculadora sobre dos planillas', size: [1600, 1060], focus: [.48, 50, .5] },
-      { alt: 'Ilustración de un hombre mayor con un documento en la mano', size: [1600, 1060], focus: [.5, 50, .36] },
-      { alt: 'Ilustración de una carpeta y una lapicera', size: [1600, 1060], focus: [.5, 50, .5] },
-      { alt: 'Ilustración de una mujer que habla por teléfono', size: [1600, 1060], focus: [.5, 50, .42] },
+      { alt: 'Una pareja mayor lee una carta en la mesa de la cocina, con el mate al lado', size: [1600, 1066], focus: [.41, 50, .4] },
+      { alt: 'Tres tarjetas en fila con uno, dos y tres puntos, y una mano que señala la segunda', size: [1600, 1066], focus: [.5, 50, .5] },
+      { alt: 'Un hombre mayor con anteojos apoya la cara en la mano y mira a cámara', size: [1600, 1066], focus: [.44, 50, .37] },
+      { alt: 'Dos manos completan un formulario en una notebook, con el mate al lado', size: [1600, 1066], focus: [.5, 50, .42] },
+      { alt: 'Una mujer sonríe al leer un mensaje en su teléfono', size: [1600, 1066], focus: [.52, 50, .3] },
     ],
   },
 };

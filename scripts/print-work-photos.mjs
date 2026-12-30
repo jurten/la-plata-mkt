@@ -6,12 +6,10 @@ import sharp from 'sharp';
 
 const PAPER = [0xed, 0xf1, 0xff], INK = [0x15, 0x36, 0xf1]; // --blue in the light palette
 const ROWS = 430, CELL = 2; // dots from top to bottom, and pixels per dot
-// Photos need sharpening. Drawings are sharp already: they need clean paper, and dark areas light
-// enough for the lines on them to show.
-const LOOK = { veterinary: { lift: .7, sharpen: 1.1, paper: 1 }, legal: { lift: .4, sharpen: 0, paper: .9 } };
+const LIFT = .7, SHARPEN = 1.1;
 const TONES = 4; // few flat tones keep the noise small enough to download
 
-async function print(source, target, { lift, sharpen, paper }) {
+async function print(source, target) {
   const { width, height } = await sharp(source).metadata();
   const h = ROWS, w = Math.round(h * width / height), W = w * CELL, H = h * CELL;
   const rgb = await sharp(source).resize(w, h, { fit: 'fill' }).removeAlpha().toColourspace('srgb').raw().toBuffer();
@@ -26,8 +24,8 @@ async function print(source, target, { lift, sharpen, paper }) {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const value = at(i, j), around = (at(i - 2, j) + at(i + 2, j) + at(i, j - 2) + at(i, j + 2)) / 4;
     // Stretched to the full range and sharpened, so faces survive the dots.
-    const level = (value + (value - around) * sharpen - low) / (high - low);
-    const tone = level >= paper ? 1 : Math.max(0, level) ** lift;
+    const level = (value + (value - around) * SHARPEN - low) / (high - low);
+    const tone = Math.max(0, Math.min(1, level)) ** LIFT;
     const radius = CELL * .76 * Math.sqrt(1 - tone);
     const cx = (i + .5 + (random() - .5) * .6) * CELL, cy = (j + .5 + (random() - .5) * .6) * CELL;
     if (radius < .17) continue;
@@ -49,6 +47,6 @@ const types = process.argv.slice(2).length ? process.argv.slice(2) : ['veterinar
 await Promise.all(types.map(async type => {
   const folder = `public/work/${type}-photos`;
   const photos = (await readdir(folder)).filter(file => /^piece-\d+\.webp$/.test(file));
-  await Promise.all(photos.map(file => print(`${folder}/${file}`, `${folder}/${file.replace('.webp', '-grain.webp')}`, LOOK[type])));
+  await Promise.all(photos.map(file => print(`${folder}/${file}`, `${folder}/${file.replace('.webp', '-grain.webp')}`)));
   console.log(`${type}: ${photos.length} photos printed`);
 }));
