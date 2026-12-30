@@ -188,12 +188,12 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 **Styles**
 
 - **Page title** (`.page-title`): one size everywhere, 5.6% of the window's width, limited by its height so the content below shows. Always on the shared left margin.
-- **Block title** (`.block-title`): sections, projects, people and values. Only “Conocé al equipo” and the list of a case's pieces are larger.
+- **Block title** (`.block-title`): sections, projects, people and values. Only “Conocé al equipo” is larger.
 - **Lead** (`.page-lead`): the grey introduction under a title. Grey explains, dark states.
 - **Actions:** everything that does something is a `.button`: solid (`.button-primary`) for the main step, outlined (`.button-outline`) for the rest, same shape and type. Plain text never sits in ruled rows beside an action. `.text-link` is only for an address to read or copy. Enfoque on the landing follows this rule too.
 - **Arrows:** → another page here, ← back, ↗ leaves the site, ↓ further down.
 - **Images:** 4px corners, on the page margins.
-- **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. A case shows its pieces as captures of the client's site (Brios); the clay puzzle remains in Laumann until it has its own.
+- **Illustration:** one material. Ideas are solid chrome objects, recognisable by their silhouette, standing on the page without a box: Enfoque on the landing, the three values in Nosotros. They form from liquid metal and hold still. The clay puzzle belongs to the cases, in each client's colours.
 - **Focus:** one 2px outline, 4px away.
 - **Cases** open with the client's name, the same words as the card in Trabajos, and the site directly under it.
 
@@ -203,9 +203,8 @@ The user asked for coherence across pages, in layout, styles and effects. These 
 | --- | --- |
 | Changing page | The curtain. The image zoom is only for a project whose image carries over (Trabajos ↔ its case) |
 | Scrolling | Still images bend through one lens while the page moves and settle flat (`image-lens.ts`). On touch screens they stay flat, because a redrawn image trails the finger |
-| A scene arriving | It plays once on its own clock: the Nosotros chrome, the puzzle in Laumann, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
+| A scene arriving | It plays once on its own clock: the Nosotros chrome, the puzzle in each case, the footer. Scrolling starts a scene, never drives it. Only a site capture on video loops |
 | Pointing | Only things that can be clicked react |
-| Choosing a piece of a case | Its capture fades in over the previous one, in a frame that never changes size. Up to 900px it opens under its name, which stays where it was tapped. One is always open and none advances alone |
 | First scroll | The floating WhatsApp button appears. It is absent where the page already ends in a contact action (Contacto, Privacidad, 404) |
 
 Reduced motion and forced colours show every scene finished and every image flat. `tests/e2e/page-consistency.spec.ts` checks these rules.
