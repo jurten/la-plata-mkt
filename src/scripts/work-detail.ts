@@ -9,16 +9,6 @@ try {
   }
 } catch { /* The server-rendered index link is the fallback. */ }
 
-// Native anchors retain a useful current chapter without taking over scrolling.
-const chapterLinks = [...document.querySelectorAll<HTMLAnchorElement>('.work-chapters a')];
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) if (entry.isIntersecting) chapterLinks.forEach(link => {
-    if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}, { rootMargin: '-15% 0px -65% 0px' });
-chapterLinks.forEach(link => { const target = document.querySelector(link.hash); if (target) observer.observe(target); });
-
 // Site captures in motion play only while on screen, and never with reduced motion (the poster stays).
 const motions = [...document.querySelectorAll<HTMLVideoElement>('video[data-work-motion]')];
 const motionObserver = new IntersectionObserver(entries => {
@@ -29,4 +19,4 @@ const motionObserver = new IntersectionObserver(entries => {
   }
 }, { threshold: 0.25 });
 motions.forEach(video => motionObserver.observe(video));
-document.addEventListener('astro:before-swap', () => { observer.disconnect(); motionObserver.disconnect(); }, { once: true });
+document.addEventListener('astro:before-swap', () => { motionObserver.disconnect(); }, { once: true });

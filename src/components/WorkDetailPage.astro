@@ -1,8 +1,9 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 import Icon from './Icon.astro';
+import WorkPieces from './WorkPieces.astro';
 import { getTranslator, getLocale } from '../lib/i18n';
-import { projects, projectDetails, projectPath, projectImage, projectMotion, projectPuzzle, type Project } from '../lib/projects';
+import { projects, projectDetails, projectPath, projectMotion, projectPieces, type Project } from '../lib/projects';
 import { contact } from '../lib/navigation';
 import '../styles/work-showcase.css';
 import '../styles/work-detail.css';
@@ -14,31 +15,20 @@ const detail = projectDetails[project.type];
 const indexHref = `${locale === 'en' ? '/en/work/' : '/trabajos/'}#${project.id}`;
 const nextProject = projects[(projects.findIndex(item => item.id === project.id) + 1) % projects.length];
 const motion = projectMotion(project);
-const puzzle = projectPuzzle(project);
 const links = [...detail.links, ...(project.url ? [{ label: 'Ver el sitio', url: project.url }] : [])];
 ---
 <SiteLayout title={`${t(project.category)} | La Plata Marketing`} description={t(project.summary)}>
-  <article class="work-case" data-work-case data-image-lens>
+  <article class="work-case" data-work-case>
     <header class="work-case-opening">
       <a href={indexHref} class="button button-outline work-back" data-work-back data-no-transition><Icon name="right" class="icon--back" />{t('Volver a trabajos')}</a>
       <h1 class="page-title">{t(project.category)}</h1>
     </header>
     <div class="work-case-reel" style={`view-transition-name: work-${project.type}`}><video src={motion.video} poster={motion.poster} width="1440" height="810" muted loop playsinline preload="auto" aria-label={t('Recorrido por el sitio entregado')} data-work-motion></video></div>
     <div class="work-case-intro"><div><p class="work-case-statement">{t(project.title)}</p><p class="page-lead">{t(project.summary)}</p></div><dl><div><dt>{t('Rubro')}</dt><dd>{t(detail.industry)}</dd></div><div><dt>{t('Servicios')}</dt><dd>{detail.services.map(service => t(service)).join(' · ')}</dd></div></dl></div>
-    <nav class="work-chapters" aria-label={t('En este proyecto')}><a href="#problema">{t('El problema')}</a><a href="#alcance">{t('Las piezas')}</a>{links.length > 0 && <a href="#enlaces">{t('Ver el trabajo')}</a>}</nav>
     <section class="work-case-section" id="problema"><h2 class="block-title">{t('El problema')}</h2><div><p class="work-case-problem">{t(detail.problem)}</p><p>{t(detail.context)}</p></div></section>
-    <div class="work-case-media-pair">
-      <div><img data-skeleton src={projectImage(project)} alt={t('Detalle visual del sitio entregado')} width="1440" height="810" loading="lazy" data-lens-image /></div>
-      <div><img data-skeleton src={projectImage(project, 'type')} alt={t('Detalle visual del sitio entregado')} width="1440" height="810" loading="lazy" data-lens-image /></div>
-    </div>
-    {puzzle
-      ? <section class="work-case-section work-case-section--puzzle" id="alcance"><h2 class="block-title">{t('Las piezas')}</h2><div class="work-puzzle" data-work-puzzle>
-          <div class="work-puzzle-board" aria-hidden="true">{puzzle.map(src => <img src={src} alt="" width="544" height="480" loading="lazy" decoding="async" data-work-puzzle-piece />)}</div>
-          <ol class="work-puzzle-labels">{detail.pieces.map(piece => <li data-work-puzzle-label>{t(piece)}</li>)}</ol>
-        </div></section>
-      : <section class="work-case-section" id="alcance"><h2 class="block-title">{t('Las piezas')}</h2><div><ul class="work-piece-list">{detail.pieces.map(piece => <li>{t(piece)}</li>)}</ul></div></section>}
+    <WorkPieces {...projectPieces(project)} />
     {links.length > 0 && <section class="work-case-section" id="enlaces"><h2 class="block-title">{t('Ver el trabajo')}</h2><div class="work-external-links">{links.map(link => <a class="button button-outline" href={link.url} target="_blank" rel="noopener noreferrer">{t(link.label)}<Icon name="arrow" /></a>)}</div></section>}
     <footer class="work-case-end"><p>{t('Cada negocio necesita una conexión distinta')}</p><a class="button button-primary" href={contact.whatsappHref}>{t('Tengo un proyecto parecido')}<Icon name="arrow" /></a><div><a class="button button-outline" href={indexHref} data-work-back data-no-transition><Icon name="right" class="icon--back" />{t('Todos los trabajos')}</a><a class="button button-outline" href={projectPath(nextProject, locale)}><span>{t('Siguiente proyecto')}<span class="work-next-name">: {t(nextProject.category)}</span></span><Icon name="right" /></a></div></footer>
   </article>
 </SiteLayout>
-<script>import '../scripts/work-detail'; import '../scripts/image-lens'; import '../scripts/work-puzzle';</script>
+<script>import '../scripts/work-detail';</script>

@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 for (const route of ['/', '/en/', '/contacto/', '/en/contact/', '/trabajos/', '/en/work/',
-  '/trabajos/laumann-asociados/', '/en/work/laumann-asociados/']) {
+  '/trabajos/brios-veterinaria/', '/en/work/brios-veterinaria/', '/trabajos/laumann-asociados/', '/en/work/laumann-asociados/']) {
   test(`controls fit narrow screens on ${route}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
-    const controls = page.locator('.button:visible, .liquid-glass-button:visible, .work-filters button:visible, .work-chapters a:visible');
+    const controls = page.locator('.button:visible, .liquid-glass-button:visible, .work-filters button:visible');
     // The work index has no controls of its own while no filter would narrow it.
     if (!['/trabajos/', '/en/work/'].includes(route)) await expect(controls.first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

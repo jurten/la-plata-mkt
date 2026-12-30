@@ -44,10 +44,35 @@ export function projectImage(project: Project, variant: 'cover' | 'type' = 'cove
 export function projectMotion(project: Project) {
   return { video: `/work/${project.type}-transition.mp4`, poster: `/work/${project.type}-transition.webp` };
 }
-// 3D puzzle pieces (generated with Higgsfield), one per entry in `pieces`, in order.
-// Every piece shares one outline (socket left, tab right), so they chain at a fixed pitch.
-const projectPuzzles: Partial<Record<Project['type'], string>> = { veterinary: '/work/veterinary-pieces', legal: '/work/legal-pieces' };
-export function projectPuzzle(project: Project) {
-  const base = projectPuzzles[project.type];
-  return base ? projectDetails[project.type].pieces.map((_, index) => `${base}/piece-${index + 1}.webp`) : null;
+// One photo per entry in `pieces`, in order, with the point that must stay in view when its panel is
+// closed: x from 0 to 1, y in percent, and the height of the eyes from 0 to 1 for the low strips of a
+// phone. `npm run assets:grain` prints the blue copy of each one.
+export interface PiecePhoto { name: string; image: string; alt: string; size: readonly [number, number]; focus: readonly [x: number, y: number, eyes: number] }
+const piecePhotos: Record<Project['type'], { note: string; photos: Omit<PiecePhoto, 'name' | 'image'>[] }> = {
+  // The site's own photos, which it labels as generated. Replace them when the clinic sends real ones.
+  veterinary: {
+    note: 'Imágenes ilustrativas del sitio, generadas con IA',
+    photos: [
+      { alt: 'Una veterinaria acaricia a un perro en el living de su casa', size: [1440, 960], focus: [.57, 60, .47] },
+      { alt: 'Un conejo en la camilla del consultorio', size: [1440, 960], focus: [.6, 55, .45] },
+      { alt: 'Un border collie mira a cámara', size: [800, 800], focus: [.47, 30, .42] },
+      { alt: 'Dos platos con alimento para mascotas', size: [800, 800], focus: [.4, 62, .5] },
+      { alt: 'Un perro y un gato recostados juntos', size: [1600, 1067], focus: [.71, 55, .5] },
+    ],
+  },
+  // The firm's own drawings, enlarged from its site onto its colours.
+  legal: {
+    note: 'Ilustraciones del sitio del estudio',
+    photos: [
+      { alt: 'Ilustración de una pareja mayor que lee un papel en su sillón', size: [1600, 1060], focus: [.52, 50, .3] },
+      { alt: 'Ilustración de una calculadora sobre dos planillas', size: [1600, 1060], focus: [.48, 50, .5] },
+      { alt: 'Ilustración de un hombre mayor con un documento en la mano', size: [1600, 1060], focus: [.5, 50, .36] },
+      { alt: 'Ilustración de una carpeta y una lapicera', size: [1600, 1060], focus: [.5, 50, .5] },
+      { alt: 'Ilustración de una mujer que habla por teléfono', size: [1600, 1060], focus: [.5, 50, .42] },
+    ],
+  },
+};
+export function projectPieces(project: Project) {
+  const { note, photos } = piecePhotos[project.type];
+  return { note, photos: photos.map((photo, index): PiecePhoto => ({ ...photo, name: projectDetails[project.type].pieces[index], image: `/work/${project.type}-photos/piece-${index + 1}` })) };
 }

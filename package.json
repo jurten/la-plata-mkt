@@ -14,6 +14,7 @@
     "assets:favicon": "python scripts/generate-favicon.py",
     "assets:og": "node scripts/generate-og.mjs",
     "assets:work": "node scripts/capture-client-work.mjs",
+    "assets:grain": "node scripts/print-work-photos.mjs",
     "assets:brand": "npm run assets:favicon && npm run assets:og",
     "test": "vitest run",
     "test:watch": "vitest",
